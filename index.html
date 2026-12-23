@@ -477,7 +477,7 @@ function save(){
 const $ = id => document.getElementById(id);
 let data = load();
 let view = "today", flow = null, session = null, picked = null, erasing = false, fineDraft = "", restoreDraft = "", noteDraft = "", ownDraft = "", nightDraft = "";
-const openBits = new Set();
+const openBits = new Set(["notes"]);
 const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const byId = id => data.items.find(i => i.id === id);
 
@@ -559,7 +559,9 @@ const HINTS = {
 const guessTopic = t => Object.keys(HINTS).find(k => HINTS[k].test(t)) || "other";
 const topicOf = i => i.topic || guessTopic(i.text);
 const WEIGHTS = ["Barely there","Light","Medium","Heavy","Very heavy"];
-const allNotes = () => [...BUILT_IN_NOTES, ...data.notes];
+/* Comes with the app: always listed first on the Shore page, on any phone. */
+const GIFT_NOTES = ["Merry Christmas, Mom, love you"];
+const allNotes = () => [...BUILT_IN_NOTES, ...GIFT_NOTES, ...data.notes];
 let noteAt = Math.floor(Math.random()*1000);
 function noteBox(){ const n = allNotes(); return n.length ? el("div",{class:"before",style:{marginTop:"22px"}}, el("p",{class:"quiet"},"A note for you"), el("p",{class:"quote overwrap"}, n[noteAt++ % n.length])) : null; }
 const canSpeak = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
@@ -1291,7 +1293,7 @@ function renderShore(focus){
   time.value = data.worryTime;
   kids.push(el("div",{class:"panel"}, el("div",{class:"set"}, el("h2",{}, el("label",{for:"worryTime"},"Daily worry time")), time),
     el("p",{class:"quiet",style:{marginTop:"12px"}}, "Parked worries wait until then. Pick a time that isn't close to bedtime. This page can't send reminders, so set an alarm on your phone if you'd like a nudge.")));
-  kids.push(ownPanel("notes","Notes from people who love you","They show up on the Calm page, the night screen and after you let a worry go.","You raised us well. We've got this."),
+  kids.push(ownPanel("notes","Notes from people who love you","They show up on the Calm page, the night screen and after you let a worry go.","Write another note here"),
     ownPanel("own","Your own things to leave alone","These take turns with the daily ones on the Today page.","Let everyone pack their own bag"), pillsPanel(), backupPanel());
   kids.push(el("div",{class:"foot",id:"s-foot",tabIndex:-1}, el("p",{}, "Verses shown here are from the King James Version. The NIV links open Bible Gateway. What you write stays in this browser on this device. Nobody else can read it, and clearing your browser's data erases it."),
     erasing ? el("div",{class:"row"}, btn("Erase everything for good, photos too", () => { artStore("readwrite", s => s.clear()).catch(() => {}); data = Object.assign(blank(),{big:data.big}); session = null; picked = null; erasing = hasArt = false; save(); renderShore("s-foot"); }), btn("Keep it", () => { erasing = false; renderShore("s-foot"); }))
@@ -1305,9 +1307,10 @@ const applyBig = () => document.documentElement.classList.toggle("big", !!data.b
 function ownPanel(key, title, why, ph){
   const drafts = {notes:() => noteDraft, own:() => ownDraft}, note = el("p",{class:"say",role:"status"});
   const setDraft = v => { if (key === "notes") noteDraft = v; else ownDraft = v; };
+  const given = key === "notes" ? GIFT_NOTES : [], count = given.length+data[key].length;
   const t = el("textarea",{id:"new-"+key,rows:2,maxLength:240,placeholder:ph,style:{minHeight:"84px"},on:{input(){ setDraft(t.value); note.textContent = ""; }}}); t.value = drafts[key]();
-  const d = el("details",{class:"panel",id:"p-"+key,tabIndex:-1,on:{toggle(){ d.open ? openBits.add(key) : openBits.delete(key); }}}, el("summary",{}, el("span",{}, el("strong",{},title), el("small",{}, data[key].length ? data[key].length+" added" : "None added yet"))),
-    el("div",{class:"inner"}, el("label",{for:"new-"+key,class:"quiet",style:{display:"block",marginBottom:"10px"}}, why), t, note,
+  const d = el("details",{class:"panel",id:"p-"+key,tabIndex:-1,on:{toggle(){ d.open ? openBits.add(key) : openBits.delete(key); }}}, el("summary",{}, el("span",{}, el("strong",{},title), el("small",{}, given.length ? count+(count === 1 ? " note" : " notes") : count ? count+" added" : "None added yet"))),
+    el("div",{class:"inner"}, given.map(x => el("p",{class:"quote overwrap",style:{margin:"0 0 20px"}}, x)), el("label",{for:"new-"+key,class:"quiet",style:{display:"block",marginBottom:"10px"}}, why), t, note,
       el("div",{class:"row"}, btn("Add it", () => { const v = t.value.trim(); if (!v){ note.textContent = "Write something first."; t.focus(); return; } data[key].push(v); setDraft(""); save(); renderShore("p-"+key); })),
       data[key].length ? el("ul",{class:"list"}, data[key].map((x,i) => el("li",{}, el("span",{class:"overwrap"},x), el("button",{type:"button",class:"link","aria-label":"Remove: "+x,on:{click(){ data[key].splice(i,1); save(); renderShore("p-"+key); }}}, "Remove")))) : null));
   d.open = openBits.has(key); return d;
