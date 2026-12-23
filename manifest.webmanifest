@@ -1,0 +1,36 @@
+{
+ "name": "Set it down",
+ "short_name": "Set it down",
+ "description": "A quiet place to set your worries down.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#E5EEEC",
+ "theme_color": "#C4DBDA",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

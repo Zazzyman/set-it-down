@@ -6,8 +6,10 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Set it down">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#C4DBDA">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Averia+Serif+Libre:wght@300;400;700&display=swap">
@@ -48,7 +50,7 @@
 html{-webkit-text-size-adjust:100%}
 html.big{font-size:118%}
 html.big .lake{height:424px}
-body{margin:0;background:var(--mist);color:var(--ink);font:400 1.125rem/1.5 var(--body);padding-bottom:104px}
+body{margin:0;background:var(--mist);color:var(--ink);font:400 1.125rem/1.5 var(--body);padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 h1,h2,h3,p,ul,ol{margin:0}
 ul,ol{padding:0;list-style:none}
 h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;line-height:1.15}
@@ -60,21 +62,21 @@ button{cursor:pointer;touch-action:manipulation}
 /* Lake header */
 .lake{position:relative;height:376px;overflow:hidden}
 .lake canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.lake-in{position:relative;max-width:1040px;margin:0 auto;padding:18px 20px 0}
+.lake-in{position:relative;max-width:1040px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left))}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:40px}
 .brand{font:700 1.125rem/1 var(--display)}
 .lake h1{font-size:clamp(2.35rem,10.5vw,3.5rem);font-weight:300;letter-spacing:-.01em;margin-top:22px;line-height:1.04}
 .lake p{margin-top:12px;max-width:33ch}
 
 /* Navigation: thumb bar on phones, header row on wide screens */
-nav{position:fixed;z-index:5;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 12px 10px}
+nav{position:fixed;z-index:5;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 12px max(10px,env(safe-area-inset-bottom))}
 nav a{flex:1;max-width:150px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:14px;color:var(--muted);text-decoration:none;font-size:1rem;line-height:1.2}
 nav svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav a[aria-current]{color:var(--ink);font-weight:700}
 nav a[aria-current] svg{fill:var(--lichen)}
 nav a[aria-current] svg .open{fill:none}
 
-main{position:relative;max-width:1040px;margin:-74px auto 0;padding:0 16px}
+main{position:relative;max-width:1040px;margin:-74px auto 0;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
 .cols,.stack{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);align-items:start}
 
 .panel{background:var(--card);border-radius:22px;padding:22px 20px}
@@ -156,8 +158,12 @@ button.peb:hover{filter:brightness(1.07)}
 .k-faded{background:repeating-linear-gradient(160deg,var(--quartz-lo) 0 5px,var(--quartz) 5px 9px)}
 .k-out{background:transparent;border:2.5px dashed var(--ink)}
 .key{margin-top:18px}
-.key li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
-.key li:first-child{border-top:0}
+.key summary{display:grid;grid-template-columns:30px minmax(0,1fr) auto 22px;gap:12px;align-items:center;padding:11px 0;border-radius:0}
+.key>li{border-top:1px solid var(--line)}
+.key>li:first-child{border-top:0}
+.key .said{padding:0 0 14px 42px}
+.key .said li{padding:8px 0;border-top:1px solid var(--line)}
+.key .said small{display:block;font-size:1rem;color:var(--muted)}
 .key .peb{width:30px;height:23px;border-radius:58% 42% 47% 53%/55% 52% 48% 45%;box-shadow:0 0 0 1px var(--line)}
 .key b{font-variant-numeric:tabular-nums}
 .pick{margin-top:18px;padding:16px 18px;border-radius:16px;background:var(--mist)}
@@ -168,7 +174,7 @@ button.peb:hover{filter:brightness(1.07)}
 /* Setting one down */
 dialog{width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;background:var(--mist);color:var(--ink)}
 dialog[open]{display:flex;flex-direction:column}
-.flow{width:100%;max-width:600px;margin:0 auto;padding:14px 20px 28px}
+.flow{width:100%;max-width:600px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 20px max(28px,env(safe-area-inset-bottom))}
 .flow .top{display:flex;justify-content:flex-end}
 .flow h2{font-size:clamp(1.875rem,8vw,2.5rem);font-weight:300;margin-top:8px}
 .flow h2+p,.flow p+p{margin-top:12px}
@@ -222,6 +228,36 @@ dialog[open]{display:flex;flex-direction:column}
 .spot{width:58px;height:46px;border-radius:58% 42% 47% 53%/55% 52% 48% 45%;box-shadow:0 0 0 1.5px var(--line)}
 .spot:last-child{width:82px;height:64px}
 .hide{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.sect{border-top:1px solid var(--line);padding:22px 0}
+.sect:last-child{padding-bottom:0}
+.sect h3,.inner>h3{font-size:1.25rem}
+.inner>h3{margin-top:22px}
+.inner>h3:first-child{margin-top:0}
+.sect h3+p{margin-top:8px}
+.sect .pills{margin-top:0}
+.sect .pills legend{font:400 1.25rem/1.15 var(--display);color:var(--ink);margin-bottom:12px}
+.people li{border-top:1px solid var(--line);padding:16px 0}
+.people li:first-child{border-top:0;padding-top:4px}
+.people strong{font:400 1.375rem/1.2 var(--display);display:block}
+.people .row{margin-top:12px;align-items:center;gap:6px 18px}
+.people .btn{min-height:48px;padding:10px 20px}
+.did{font-weight:700;padding:10px 0}
+.nudge{border-left:5px solid var(--lichen)}
+.wall button{display:block;width:100%;background:none;border:0;padding:0;text-align:left}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px;margin:22px 0 28px}
+.pair img{display:block;width:100%;height:auto;border-radius:3px;box-shadow:0 0 0 5px #FBF8F0,0 0 0 6px var(--line)}
+.pair figure{margin:0;padding:5px}
+.pair figcaption{margin-top:12px;color:var(--muted);font-size:1rem}
+.study{display:block;width:100%;height:auto;border-radius:8px;margin-top:18px}
+#pdlg .flow{max-width:760px}
+#pdlg img{display:block;max-width:100%;max-height:62vh;margin:14px auto 18px;border-radius:4px;box-shadow:0 0 0 7px #FBF8F0,0 0 0 8px var(--line),0 16px 30px -10px rgba(8,28,34,.6)}
+#wdlg{color-scheme:dark;--mist:#0D1D23;--card:#152B33;--ink:#EEF5F3;--muted:#B4C8C8;--line:#35535C;--btn:#93CBC8;--btn-ink:#0B1A20;--focus:#E9BC52;--sky-1:#081319;--sky-2:#234953;--hill-1:#1A3841;--hill-2:#102A32;--water-1:#234A54;--water-2:#0D1D23;--glint:190,226,222;background:var(--mist);color:var(--ink)}
+#wlake{display:block;width:100%;height:min(46vh,380px);flex:none}
+#welcome{text-align:center;padding-top:8px}
+@media (max-height:740px){#wlake{height:26vh}#welcome h2{margin-bottom:14px}}
+#welcome h2{font-size:clamp(2.25rem,10vw,3.25rem);font-weight:300;line-height:1.1;margin:0 0 22px}
+#welcome .pills,#welcome .row{justify-content:center}
+#welcome .pills legend{width:100%;text-align:center}
 .foot{max-width:62ch;margin:28px auto 0;padding:0 4px;font-size:1rem;color:var(--muted)}
 
 @media (min-width:780px){
@@ -260,9 +296,10 @@ dialog[open]{display:flex;flex-direction:column}
 <main>
   <section id="v-today" class="cols">
     <div class="stack">
+      <div class="panel nudge" id="tipSlot" hidden></div>
       <div class="panel lead">
         <label class="big" for="draft">I'm worried that&hellip;</label>
-        <textarea id="draft" maxlength="140" rows="3" placeholder="the roads will be icy when they drive home"></textarea>
+        <textarea id="draft" maxlength="280" rows="3" placeholder="the roads will be icy when they drive home"></textarea>
         <p class="say" id="say" role="status"></p>
         <div class="row" id="composeBtns">
           <button class="btn main" type="button" id="goSort">Set it down</button>
@@ -296,8 +333,12 @@ dialog[open]{display:flex;flex-direction:column}
       <p class="say" id="bSay" role="status"></p>
     </div>
     <div class="stack">
-      <div class="panel" id="voiceBox" hidden><div class="set"><h2>Read aloud</h2><button class="btn" type="button" id="voiceBtn" aria-pressed="false">Turn on</button></div><p class="quiet" style="margin-top:10px">Close your eyes and listen. This uses your device's own voice.</p></div>
+      <div class="panel">
+        <div id="waterBox"><div class="set"><h2>Water sound</h2><button class="btn" type="button" id="waterBtn" aria-pressed="false" aria-label="Water sound">Turn on</button></div><p class="quiet" style="margin-top:10px">Slow waves while you breathe, here and on the night screen. If you can't hear them, check that your phone isn't on silent.</p></div>
+        <div id="voiceBox" hidden><div class="set" style="margin-top:22px"><h2>Read aloud</h2><button class="btn" type="button" id="voiceBtn" aria-pressed="false" aria-label="Read aloud">Turn on</button></div><p class="quiet" style="margin-top:10px">Close your eyes and listen. This uses your device's own voice.</p></div>
+      </div>
       <div id="noteSlot"></div>
+      <details class="panel" id="dPeople"><summary><span><strong>People I'm praying for</strong><small id="peopleCount"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="inner" id="peopleBox"></div></details>
       <details class="panel" id="dPray"><summary><span><strong>Pray it through</strong><small>Four short steps to give it to Jesus</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="inner" id="prayBox"></div></details>
       <details class="panel" id="dStory"><summary><span><strong>Sit with Jesus</strong><small>Short stories for a worried heart</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="inner" id="storyBox"></div></details>
       <details class="panel" id="dSense"><summary><span><strong>Come back to the room</strong><small>For when your mind is racing ahead</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="inner" id="sense"></div></details>
@@ -314,8 +355,9 @@ dialog[open]{display:flex;flex-direction:column}
     <div class="stack">
       <div class="panel" id="idea"></div>
       <div class="panel" id="rule"></div>
+      <details class="panel" id="dStudy"><summary><span><strong>Turn a photo into something to paint</strong><small>A pet, a garden, a favorite place</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="inner" id="studyBox"></div></details>
       <details class="panel"><summary><span><strong>What do these colors make?</strong><small>Try a mix before you use up paint</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="inner" id="mixBox"></div></details>
-      <details class="panel"><summary><span><strong id="tipTitle">Paint basics</strong><small>Three things worth knowing</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="inner" id="tips"></div></details>
+      <details class="panel"><summary><span><strong id="tipTitle">Paint basics</strong><small>Setting up, painting and cleaning up</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="inner" id="tips"></div></details>
     </div>
   </section>
 
@@ -328,6 +370,10 @@ dialog[open]{display:flex;flex-direction:column}
 </dialog>
 
 <dialog id="ndlg" aria-labelledby="nHead"><div class="flow" id="night"></div></dialog>
+
+<dialog id="wdlg" aria-labelledby="wHead"><canvas id="wlake" aria-hidden="true"></canvas><div class="flow" id="welcome"></div></dialog>
+
+<dialog id="pdlg" aria-labelledby="pHead"><div class="flow" id="picture"></div></dialog>
 
 <script>
 "use strict";
@@ -350,44 +396,113 @@ const BUILT_IN_CHALLENGES = [
   "Take one hour off from being in charge.",
   "Pray about one worry once today. When it comes back, say “I already gave that to God.”"
 ];
-/* King James Version. The second line is a plain-words note, not Scripture. */
-const VERSES = [
-  ["Casting all your care upon him; for he careth for you.","1 Peter 5:7","You can hand it over because he cares about you."],
-  ["Come unto me, all ye that labour and are heavy laden, and I will give you rest.","Matthew 11:28","Jesus asks you to come tired. You don't need to sort it out first."],
-  ["Take therefore no thought for the morrow: for the morrow shall take thought for the things of itself.","Matthew 6:34","Today is all you've been given to carry."],
-  ["Which of you by taking thought can add one cubit unto his stature?","Matthew 6:27","Jesus says it kindly: worrying doesn't change the outcome."],
-  ["Peace I leave with you, my peace I give unto you: not as the world giveth, give I unto you. Let not your heart be troubled, neither let it be afraid.","John 14:27","His peace doesn't depend on how today goes."],
-  ["Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God.","Philippians 4:6","“Careful” here means anxious. Tell God, and thank him."],
-  ["Cast thy burden upon the LORD, and he shall sustain thee.","Psalm 55:22","He holds you up as well as the burden."],
-  ["Trust in the LORD with all thine heart; and lean not unto thine own understanding.","Proverbs 3:5","You don't have to understand it to trust him with it."],
-  ["Fear thou not; for I am with thee: be not dismayed; for I am thy God.","Isaiah 41:10","You aren't facing this by yourself."],
-  ["Thou wilt keep him in perfect peace, whose mind is stayed on thee: because he trusteth in thee.","Isaiah 26:3","When your mind wanders off, bring it back to him. Do that as often as you need."],
-  ["What time I am afraid, I will trust in thee.","Psalm 56:3","You can be afraid and trust him at the same time."],
-  ["In the multitude of my thoughts within me thy comforts delight my soul.","Psalm 94:19","Even the Psalms know about a crowded mind."],
-  ["Behold the fowls of the air: for they sow not, neither do they reap, nor gather into barns; yet your heavenly Father feedeth them. Are ye not much better than they?","Matthew 6:26","If he looks after the birds, he's looking after you."],
-  ["They are new every morning: great is thy faithfulness.","Lamentations 3:23","His mercy starts fresh tomorrow, so you can stop for today."]
-];
-const TOPIC_VERSE = {
-  family:["And all thy children shall be taught of the LORD; and great shall be the peace of thy children.","Isaiah 54:13"],
-  health:["My flesh and my heart faileth: but God is the strength of my heart, and my portion for ever.","Psalm 73:26"],
-  money:["But my God shall supply all your need according to his riches in glory by Christ Jesus.","Philippians 4:19"],
-  home:["Except the LORD build the house, they labour in vain that build it.","Psalm 127:1"],
-  work:["And whatsoever ye do, do it heartily, as to the Lord, and not unto men.","Colossians 3:23"],
-  people:["If it be possible, as much as lieth in you, live peaceably with all men.","Romans 12:18"],
-  travel:["The LORD shall preserve thy going out and thy coming in from this time forth, and even for evermore.","Psalm 121:8"],
-  other:["Casting all your care upon him; for he careth for you.","1 Peter 5:7"]
+/* Scripture: Berean Standard Bible first, King James Version second. Both are in the public domain. */
+const BIBLE = {
+  "1 Peter 5:7":["Cast all your anxiety on Him, because He cares for you.","Casting all your care upon him; for he careth for you."],
+  "Matthew 11:28":["Come to Me, all you who are weary and burdened, and I will give you rest.","Come unto me, all ye that labour and are heavy laden, and I will give you rest."],
+  "Matthew 6:34":["Therefore do not worry about tomorrow, for tomorrow will worry about itself. Today has enough trouble of its own.","Take therefore no thought for the morrow: for the morrow shall take thought for the things of itself."],
+  "Matthew 6:27":["Who of you by worrying can add a single hour to his life?","Which of you by taking thought can add one cubit unto his stature?"],
+  "John 14:27":["Peace I leave with you; My peace I give to you. I do not give to you as the world gives. Do not let your hearts be troubled; do not be afraid.","Peace I leave with you, my peace I give unto you: not as the world giveth, give I unto you. Let not your heart be troubled, neither let it be afraid."],
+  "Philippians 4:6":["Be anxious for nothing, but in everything, by prayer and petition, with thanksgiving, present your requests to God.","Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God."],
+  "Philippians 4:7":["And the peace of God, which surpasses all understanding, will guard your hearts and your minds in Christ Jesus.","And the peace of God, which passeth all understanding, shall keep your hearts and minds through Christ Jesus."],
+  "Psalm 55:22":["Cast your burden upon the LORD and He will sustain you.","Cast thy burden upon the LORD, and he shall sustain thee."],
+  "Proverbs 3:5":["Trust in the LORD with all your heart, and lean not on your own understanding.","Trust in the LORD with all thine heart; and lean not unto thine own understanding."],
+  "Isaiah 41:10":["Do not fear, for I am with you; do not be afraid, for I am your God.","Fear thou not; for I am with thee: be not dismayed; for I am thy God."],
+  "Isaiah 26:3":["You will keep in perfect peace the steadfast of mind, because he trusts in You.","Thou wilt keep him in perfect peace, whose mind is stayed on thee: because he trusteth in thee."],
+  "Psalm 56:3":["When I am afraid, I put my trust in You.","What time I am afraid, I will trust in thee."],
+  "Psalm 94:19":["When anxiety overwhelms me, Your consolation delights my soul.","In the multitude of my thoughts within me thy comforts delight my soul."],
+  "Matthew 6:26":["Look at the birds of the air: They do not sow or reap or gather into barns, and yet your heavenly Father feeds them. Are you not much more valuable than they?","Behold the fowls of the air: for they sow not, neither do they reap, nor gather into barns; yet your heavenly Father feedeth them. Are ye not much better than they?"],
+  "Lamentations 3:22-23":["His mercies never fail. They are new every morning; great is Your faithfulness!","His compassions fail not. They are new every morning: great is thy faithfulness."],
+  "Psalm 23:1-2":["The LORD is my shepherd; I shall not want. He makes me lie down in green pastures; He leads me beside quiet waters.","The LORD is my shepherd; I shall not want. He maketh me to lie down in green pastures: he leadeth me beside the still waters."],
+  "Psalm 46:1":["God is our refuge and strength, an ever-present help in times of trouble.","God is our refuge and strength, a very present help in trouble."],
+  "Psalm 46:10":["Be still and know that I am God.","Be still, and know that I am God."],
+  "Psalm 34:4":["I sought the LORD, and He answered me; He delivered me from all my fears.","I sought the LORD, and he heard me, and delivered me from all my fears."],
+  "Psalm 118:24":["This is the day that the LORD has made; we will rejoice and be glad in it.","This is the day which the LORD hath made; we will rejoice and be glad in it."],
+  "Psalm 131:1":["I do not aspire to great things or matters too lofty for me.","Neither do I exercise myself in great matters, or in things too high for me."],
+  "Psalm 37:5":["Commit your way to the LORD; trust in Him, and He will do it.","Commit thy way unto the LORD; trust also in him; and he shall bring it to pass."],
+  "Psalm 127:1":["Unless the LORD builds the house, its builders labor in vain.","Except the LORD build the house, they labour in vain that build it."],
+  "Psalm 127:2":["In vain you rise early and stay up late, toiling for bread to eat—for He gives sleep to His beloved.","It is vain for you to rise up early, to sit up late, to eat the bread of sorrows: for so he giveth his beloved sleep."],
+  "Proverbs 16:9":["A man’s heart plans his course, but the LORD determines his steps.","A man’s heart deviseth his way: but the LORD directeth his steps."],
+  "Isaiah 40:31":["Those who wait upon the LORD will renew their strength; they will mount up with wings like eagles; they will run and not grow weary, they will walk and not faint.","They that wait upon the LORD shall renew their strength; they shall mount up with wings as eagles; they shall run, and not be weary; and they shall walk, and not faint."],
+  "Isaiah 43:2":["When you pass through the waters, I will be with you; and when you go through the rivers, they will not overwhelm you.","When thou passest through the waters, I will be with thee; and through the rivers, they shall not overflow thee."],
+  "Zephaniah 3:17":["He will quiet you with His love; He will rejoice over you with singing.","He will rest in his love, he will joy over thee with singing."],
+  "Romans 8:28":["And we know that God works all things together for the good of those who love Him.","And we know that all things work together for good to them that love God."],
+  "Romans 15:13":["Now may the God of hope fill you with all joy and peace as you believe in Him.","Now the God of hope fill you with all joy and peace in believing."],
+  "2 Corinthians 12:9":["My grace is sufficient for you, for My power is perfected in weakness.","My grace is sufficient for thee: for my strength is made perfect in weakness."],
+  "2 Timothy 1:7":["For God has not given us a spirit of fear, but of power, love, and self-control.","For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind."],
+  "Exodus 14:14":["The LORD will fight for you; you need only to be still.","The LORD shall fight for you, and ye shall hold your peace."],
+  "John 16:33":["In the world you will have tribulation. But take courage; I have overcome the world!","In the world ye shall have tribulation: but be of good cheer; I have overcome the world."],
+  "Proverbs 14:26":["He who fears the LORD is secure in confidence, and his children shall have a place of refuge.","In the fear of the LORD is strong confidence: and his children shall have a place of refuge."],
+  "Psalm 73:26":["My flesh and my heart may fail, but God is the strength of my heart and my portion forever.","My flesh and my heart faileth: but God is the strength of my heart, and my portion for ever."],
+  "Philippians 4:19":["And my God will supply all your needs according to His glorious riches in Christ Jesus.","But my God shall supply all your need according to his riches in glory by Christ Jesus."],
+  "Colossians 3:23":["Whatever you do, work at it with your whole being, as for the Lord and not for men.","And whatsoever ye do, do it heartily, as to the Lord, and not unto men."],
+  "Romans 12:18":["If it is possible on your part, live at peace with everyone.","If it be possible, as much as lieth in you, live peaceably with all men."],
+  "Psalm 121:8":["The LORD will watch over your coming and going, both now and forevermore.","The LORD shall preserve thy going out and thy coming in from this time forth, and even for evermore."],
+  "Psalm 4:8":["I will lie down and sleep in peace, for You alone, O LORD, make me dwell in safety.","I will both lay me down in peace, and sleep: for thou, LORD, only makest me dwell in safety."],
+  "Mark 4:39":["‘Silence!’ He commanded. ‘Be still!’ And the wind died down, and it was perfectly calm.","Peace, be still. And the wind ceased, and there was a great calm."],
+  "Luke 10:41-42":["‘Martha, Martha,’ the Lord replied, ‘you are worried and upset about many things. But only one thing is necessary.’","Martha, Martha, thou art careful and troubled about many things: But one thing is needful."],
+  "Luke 2:10":["Do not be afraid! For behold, I bring you good news of great joy that will be for all the people.","Fear not: for, behold, I bring you good tidings of great joy, which shall be to all people."],
+  "Isaiah 9:6":["For unto us a child is born, unto us a son is given, and the government will be upon His shoulders. And He will be called Wonderful Counselor, Mighty God, Everlasting Father, Prince of Peace.","For unto us a child is born, unto us a son is given: and the government shall be upon his shoulder: and his name shall be called Wonderful, Counsellor, The mighty God, The everlasting Father, The Prince of Peace."],
+  "John 6:9":["But what difference will these make among so many?","But what are they among so many?"],
+  "John 21:12":["‘Come, have breakfast,’ Jesus said to them.","Jesus saith unto them, Come and dine."],
+  "Luke 15:6":["Rejoice with me, for I have found my lost sheep!","Rejoice with me; for I have found my sheep which was lost."]
 };
+/* The words after each verse are a plain note, not Scripture. A third entry is the note for the King James wording. */
+const VERSES = [
+  ["1 Peter 5:7","You can hand it over because he cares about you."],
+  ["Matthew 11:28","Jesus asks you to come tired. You don't need to sort it out first."],
+  ["Matthew 6:34","Today is all you've been given to carry."],
+  ["Matthew 6:27","Jesus says it kindly: worrying doesn't change the outcome."],
+  ["John 14:27","His peace doesn't depend on how today goes."],
+  ["Philippians 4:6","Tell God about it, and thank him.","“Careful” here means anxious. Tell God, and thank him."],
+  ["Psalm 55:22","He holds you up as well as the burden."],
+  ["Proverbs 3:5","You don't have to understand it to trust him with it."],
+  ["Isaiah 41:10","You aren't facing this by yourself."],
+  ["Isaiah 26:3","When your mind wanders off, bring it back to him. Do that as often as you need."],
+  ["Psalm 56:3","You can be afraid and trust him at the same time."],
+  ["Psalm 94:19","Even the Psalms know about a crowded mind."],
+  ["Matthew 6:26","If he looks after the birds, he's looking after you."],
+  ["Lamentations 3:22-23","His mercy starts fresh tomorrow, so you can stop for today."],
+  ["Psalm 23:1-2","Sheep don't plan the route. The shepherd does."],
+  ["Psalm 46:1","He's already here. You don't have to go and find him."],
+  ["Psalm 34:4","You can tell him every fear, one at a time."],
+  ["Psalm 118:24","He made this day too, dirty dishes and all."],
+  ["Psalm 131:1","Some things are too big for you, and that's allowed."],
+  ["Psalm 37:5","Hand him the whole thing, including how it turns out."],
+  ["Psalm 127:2","Sleep is a gift. You don't have to earn it first."],
+  ["Proverbs 16:9","Make your plan, then hold it loosely."],
+  ["Isaiah 40:31","Waiting on him is how you get your strength back."],
+  ["Isaiah 43:2","There may be deep water. You won't be in it alone."],
+  ["Zephaniah 3:17","God sings over you. You don't have to do anything to make him."],
+  ["Romans 8:28","Putting it all together is his job."],
+  ["Romans 15:13","Ask him to fill you up today."],
+  ["2 Corinthians 12:9","You don't have to be the strong one today."],
+  ["2 Timothy 1:7","The fear didn't come from him."],
+  ["Exodus 14:14","Your part is to be still.","To hold your peace is to be still. That's your part."],
+  ["John 16:33","Trouble is real, and he is bigger than it."]
+];
+/* month-day */
+const DAY_VERSE = {
+  "12-24":["Isaiah 9:6","The Prince of Peace is here tonight. The world is on his shoulders, not yours."],
+  "12-25":["Luke 2:10","The first thing anyone heard about Christmas was “don't be afraid.”"]
+};
+const TOPIC_VERSE = {family:"Proverbs 14:26", health:"Psalm 73:26", money:"Philippians 4:19", home:"Psalm 127:1", work:"Colossians 3:23", people:"Romans 12:18", travel:"Psalm 121:8", other:"1 Peter 5:7"};
 const PRAYER = [
   ["Tell him","Jesus, this is what's on my mind. Say it plainly. He already knows, and he wants to hear it from you."],
   ["Thank him","Name one thing he has already brought you through."],
   ["Ask him","Ask for what you want to happen. Then ask for peace whatever happens."],
   ["Leave it with him","Jesus, I've been trying to carry this myself. I'm giving it to you. Show me if there's a part that's mine, and help me leave the rest. Amen."]
 ];
+/* title, where it is, the story in our own words, the line to quote, a question */
 const STORIES = [
-  ["Jesus calms the storm","Mark 4:35-41","The storm was filling the boat, and Jesus was asleep on a cushion. His friends woke him and asked if he even cared. He got up and spoke to the wind and the water.","Peace, be still. And the wind ceased, and there was a great calm.","He was in the boat the whole time. Where might he be in yours?"],
-  ["Martha and Mary","Luke 10:38-42","Martha had a house full of guests and too much to do. Her sister Mary sat listening to Jesus. Martha asked him to make Mary help, and he answered her gently, using her name twice.","Martha, Martha, thou art careful and troubled about many things: But one thing is needful.","What could stay undone today so you can sit down with him?"],
+  ["Jesus calms the storm","Mark 4:35-41","The storm was filling the boat, and Jesus was asleep on a cushion. His friends woke him and asked if he even cared. He got up and spoke to the wind and the water.","Mark 4:39","He was in the boat the whole time. Where might he be in yours?"],
+  ["Martha and Mary","Luke 10:38-42","Martha had a house full of guests and too much to do. Her sister Mary sat listening to Jesus. Martha asked him to make Mary help, and he answered her gently, using her name twice.","Luke 10:41-42","What could stay undone today so you can sit down with him?"],
   ["Peter on the water","Matthew 14:22-33","Peter got out of the boat and walked toward Jesus. Then he noticed the wind, got scared and began to sink. He called out, and Jesus reached out his hand straight away and caught him.",null,"Peter's prayer was only three words: “Lord, save me.” A short prayer is enough."],
-  ["Jesus in the garden","Matthew 26:36-46","The night before he died, Jesus was deeply troubled. He asked his friends to stay close, asked his Father if it could go another way, and then left it in his Father's hands.",null,"Jesus knows what dread feels like. You can tell him about yours."]
+  ["Jesus in the garden","Matthew 26:36-46","The night before he died, Jesus was deeply troubled. He asked his friends to stay close, asked his Father if it could go another way, and then left it in his Father's hands.",null,"Jesus knows what dread feels like. You can tell him about yours."],
+  ["The shepherds at night","Luke 2:8-14","Shepherds were out in the fields one night, watching their sheep. Suddenly an angel stood in front of them with light all around, and they were terrified. This is the first thing the angel said.","Luke 2:10","If an angel said that to you tonight, which worry would you think of first?"],
+  ["One boy's lunch","John 6:5-13","Thousands of people were hungry, and all anyone could find was a boy's lunch: five loaves and two small fish. Andrew couldn't see how it would help. Jesus took it, thanked God for it, and everybody ate until they were full.","John 6:9","You don't have to have enough. What small thing could you hand him today?"],
+  ["Breakfast on the shore","John 21:1-14","After Jesus rose from the dead, his friends fished all night and caught nothing. When morning came he was standing on the shore, with a fire lit, fish cooking and bread ready for them.","John 21:12","He had it ready before they got there. What might he already be taking care of for you?"],
+  ["The one lost sheep","Luke 15:3-7","Jesus told a story about a shepherd with a hundred sheep. One got lost. The shepherd left the others and went looking until he found it. Then he put it on his shoulders and carried it home, full of joy.","Luke 15:6","If someone you love has wandered off, he has already gone looking. You don't have to be the shepherd."]
 ];
 /* ---------- words ---------- */
 const PRACTICE = [
@@ -439,7 +554,7 @@ const LOOSE = [
 ];
 const KINDS = {
   never:"Never happened", through:"Happened, and you got through it",
-  handled:"You took your one step", faded:"Stopped mattering while it was parked", out:"Still waiting to see"
+  handled:"You took your one step", faded:"Stopped mattering by itself", out:"Still waiting to see"
 };
 
 /* ---------- time ---------- */
@@ -463,7 +578,7 @@ const isNight = now => { const h = new Date(now).getHours(); return h >= 22 || h
 
 /* ---------- what is saved (this browser only) ---------- */
 const KEY = "set-it-down.v1";
-const blank = () => ({v:1, worryTime:"17:00", items:[], done:{}, skip:0, fine:{}, big:false, voice:false, pray:true, notes:[], own:[], weekSeen:"", art:{medium:"acrylic",p:null,s:0}});
+const blank = () => ({v:1, worryTime:"17:00", items:[], done:{}, skip:0, fine:{}, big:false, voice:false, pray:true, notes:[], own:[], weekSeen:"", art:{medium:"acrylic",p:null,s:0}, people:[], bible:"bsb", theme:"auto", water:false, welcomed:"", homeTip:""});
 let canSave = true;
 function load(){
   try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.items)) return Object.assign(blank(), s); }
@@ -473,9 +588,16 @@ function load(){
 function save(){
   try { localStorage.setItem(KEY, JSON.stringify(data)); canSave = true; } catch(e){ canSave = false; }
   $("noSave").hidden = canSave;
+  if (HOSTED && !askedToKeep && navigator.storage && navigator.storage.persist && !/Firefox/.test(navigator.userAgent)){ askedToKeep = true; navigator.storage.persist().catch(() => {}); }
 }
 const $ = id => document.getElementById(id);
-let data = load();
+/* true on the GitHub page, where it can sit on a home screen and open without internet */
+const HOSTED = true;
+/* what is typed in the worry box survives a reload */
+const DRAFT = KEY+".draft";
+function keepDraft(){ try { draft.value.trim() ? localStorage.setItem(DRAFT,draft.value) : localStorage.removeItem(DRAFT); } catch(e){} }
+const short = (t,n) => t.length > n ? t.slice(0,n).replace(/\s+\S*$/,"")+"…" : t;
+let data = load(), askedToKeep = false;
 let view = "today", flow = null, session = null, picked = null, erasing = false, fineDraft = "", restoreDraft = "", noteDraft = "", ownDraft = "", nightDraft = "";
 const openBits = new Set(["notes"]);
 const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,7);
@@ -513,6 +635,7 @@ function readCode(code){
       for (const k of ["worst","likely"]) if (!str(i[k])) delete i[k];
       if (!Object.hasOwn(TOPICS,i.topic)) delete i.topic; if (!["worst","likely","neither"].includes(i.closer)) delete i.closer; });
     for (const k of ["notes","own"]) d[k] = (Array.isArray(d[k]) ? d[k] : []).filter(str);
+    d.people = (Array.isArray(d.people) ? d.people : []).filter(p => p && str(p.id) && str(p.name) && num(p.at)).map(p => ({id:p.id, name:p.name.slice(0,60), ask:str(p.ask) ? p.ask.slice(0,280) : "", at:p.at, last:str(p.last) ? p.last : "", ans:num(p.ans) ? p.ans : 0}));
     return d;
   } catch(e){ return null; }
 }
@@ -522,6 +645,7 @@ function restore(code){
   data.items.push(...fresh); data.items.sort((a,b) => a.at-b.at);
   data.done = Object.assign({}, d.done, data.done); data.fine = Object.assign({}, d.fine, data.fine);
   for (const k of ["notes","own"]) data[k] = [...new Set([...data[k], ...d[k]])];
+  const known = new Set(data.people.map(p => p.id)); data.people.push(...d.people.filter(p => !known.has(p.id)));
   save(); return fresh.length;
 }
 
@@ -571,11 +695,12 @@ function speak(t){ if (!canSpeak || !data.voice) return; hush(); const u = new S
 /* ---------- the lake ---------- */
 function seeded(a){ return () => { a = a+0x6D2B79F5|0; let t = Math.imul(a^a>>>15,1|a); t = t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
 const lakes = [];
-function Lake(canvas, horizon){
+function Lake(canvas, horizon, snow){
   const cx = canvas.getContext("2d"), r = seeded(11);
   const glints = Array.from({length:84}, () => ({u:r(), x:r(), s:.25+r()*.6, p:r()*6.28, l:r()}));
+  const flakes = snow ? Array.from({length:90}, () => ({x:r(), y:r(), s:.4+r(), z:.7+r()*1.9})) : [];
   let w = 0, h = 0, c = {}, rings = [], last = 0, seen = true;
-  const colors = () => { const s = getComputedStyle(document.documentElement); for (const k of ["sky-1","sky-2","hill-1","hill-2","water-1","water-2","glint"]) c[k] = s.getPropertyValue("--"+k).trim(); };
+  const colors = () => { const s = getComputedStyle(canvas); for (const k of ["sky-1","sky-2","hill-1","hill-2","water-1","water-2","glint"]) c[k] = s.getPropertyValue("--"+k).trim(); };
   function hill(col, amp, f, p, hz){
     cx.fillStyle = col; cx.beginPath(); cx.moveTo(0,hz);
     for (let x = 0; x <= w+8; x += 8) cx.lineTo(x, hz-amp*(.55+.3*Math.sin(x*f+p)+.15*Math.sin(x*f*2.7+p*2)));
@@ -598,6 +723,13 @@ function Lake(canvas, horizon){
       const x = q.x*(w+120)-60+Math.sin(t/2600*q.s+q.p)*10;
       cx.beginPath(); cx.moveTo(x-len/2,y); cx.lineTo(x+len/2,y); cx.stroke();
     }
+    if (snow){
+      const x = w*.5, y = h*.2; g = cx.createRadialGradient(x,y,0,x,y,46); g.addColorStop(0,"rgba(255,244,205,.95)"); g.addColorStop(.09,"rgba(255,240,196,.6)"); g.addColorStop(1,"rgba(255,240,196,0)");
+      cx.fillStyle = g; cx.fillRect(x-46,y-46,92,92);
+      cx.fillStyle = "#FFFFFF";
+      for (const f of flakes){ cx.globalAlpha = .45+.2*f.s; cx.beginPath(); cx.arc((f.x*w+Math.sin(t/1900*f.s+f.y*9)*12+w)%w, (f.y*h+t/1000*(9+15*f.s))%h, f.z, 0, 6.29); cx.fill(); }
+      cx.globalAlpha = 1;
+    }
     rings = rings.filter(k => t-k.t < 5200);
     for (const k of rings) for (let i = 0; i < 5; i++){
       const age = (t-k.t)/1000-i*.34; if (age <= 0 || age > 3.6) continue;
@@ -618,14 +750,14 @@ function Lake(canvas, horizon){
   const me = {recolor(){ colors(); paint(performance.now()); }, drop(x,y){ rings.push({x,y,t:performance.now()}); }, get h(){ return h; }};
   lakes.push(me); return me;
 }
-const topLake = Lake($("lake"), .68), deepLake = Lake($("deep"), .16);
-const recolor = () => lakes.forEach(l => l.recolor());
+const topLake = Lake($("lake"), .68), deepLake = Lake($("deep"), .16); Lake($("wlake"), .74, true);
+const recolor = () => { lakes.forEach(l => l.recolor()); document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue("--sky-1").trim(); };
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", recolor);
 new MutationObserver(recolor).observe(document.documentElement, {attributes:true, attributeFilter:["data-theme"]});
 
 /* ---------- views ---------- */
 function show(v){
-  view = ["today","calm","paint","shore"].includes(v) ? v : "today";
+  view = ["today","calm","paint","shore"].includes(v) ? v : "today"; awake(0);
   for (const k of ["today","calm","paint","shore"]) $("v-"+k).hidden = k !== view;
   document.querySelectorAll("nav a").forEach(a => a.dataset.v === view ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
   if (view !== "calm"){ stopBreath(""); clearTimeout(looseTimer); hush(); } else renderCalm();
@@ -638,7 +770,7 @@ function renderHead(){
   const now = Date.now(), night = isNight(now);
   const t = {
     today: night ? ["What's keeping you up?","Write it here. It will keep until daylight."] : ["What are you carrying?","Write one worry. Decide whose it is. Give God the rest."],
-    calm: ["Be still","“Be still, and know that I am God.” Psalm 46:10"],
+    calm: ["Be still","“"+verse("Psalm 46:10")+"” Psalm 46:10"],
     paint: ["Make something","It doesn't have to be good. Nobody is grading it."],
     shore: ["Your shore","Stones to remember what God has brought you through, like the ones in Joshua 4."]
   }[view];
@@ -652,9 +784,76 @@ addEventListener("hashchange", () => { show(location.hash.slice(1)); scrollTo(0,
 $("goCalm").addEventListener("click", () => { location.hash = "calm"; });
 $("goPaint").addEventListener("click", () => { location.hash = "paint"; });
 
+/* ---------- keep the screen on while breathing or painting ---------- */
+let lock = null, lockUntil = 0;
+async function awake(ms){
+  lockUntil = ms ? Date.now()+ms : 0;
+  if (!ms){ const l = lock; lock = null; if (l) l.release().catch(() => {}); return; }
+  if (lock || !navigator.wakeLock) return;
+  try { const l = await navigator.wakeLock.request("screen"); if (!lockUntil || lock){ l.release().catch(() => {}); return; } lock = l; l.addEventListener("release", () => { if (lock === l) lock = null; }); } catch(e){}
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden && lockUntil > Date.now()) awake(lockUntil-Date.now()); });
+
+/* ---------- water: ten-second waves, rising for 4 and falling for 6, like the breathing ---------- */
+let ac = null, sea = null;
+function waves(ctx){
+  const sr = ctx.sampleRate, n = Math.round(sr*10), x = Math.round(sr*.3), b = ctx.createBuffer(2,n,sr);
+  for (let ch = 0; ch < 2; ch++){
+    const d = b.getChannelData(ch), raw = new Float32Array(n+x); let low = 0, mid = 0;
+    for (let i = 0; i < n+x; i++){
+      const w = Math.random()*2-1, s = (i/sr)%10, e = s < 4 ? .5-.5*Math.cos(Math.PI*s/4) : .5+.5*Math.cos(Math.PI*(s-4)/6);
+      low += .04*(w-low); mid += .3*(w-mid); raw[i] = low*1.4*(.3+.7*e)+mid*(.05+.33*e*e);
+    }
+    for (let i = 0; i < n; i++) d[i] = i < x ? raw[i]*(i/x)+raw[n+i]*(1-i/x) : raw[i];
+  }
+  return b;
+}
+function seaOn(){
+  seaOff(); const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+  try { ac = ac || new AC(); ac.resume(); const s = ac.createBufferSource(), g = ac.createGain(), now = ac.currentTime;
+    s.buffer = ac.sea = ac.sea || waves(ac); s.loop = true; g.gain.setValueAtTime(0,now); g.gain.linearRampToValueAtTime(.85,now+1.2); s.connect(g); g.connect(ac.destination); s.start(); sea = {s,g}; } catch(e){ sea = null; }
+}
+function seaOff(){ if (!sea) return; const {s,g} = sea, now = ac.currentTime; sea = null; try { g.gain.cancelScheduledValues(now); g.gain.setValueAtTime(g.gain.value,now); g.gain.linearRampToValueAtTime(0,now+.7); s.stop(now+.8); } catch(e){} }
+
+/* ---------- first time it is opened ---------- */
+const wdlg = $("wdlg");
+function closeWelcome(){ data.welcomed = dayKey(Date.now()); save(); if (wdlg.open) wdlg.close(); homeTip(); renderHead(); }
+wdlg.addEventListener("cancel", e => { e.preventDefault(); closeWelcome(); });
+function openWelcome(){
+  if (!wdlg.open) wdlg.showModal();
+  $("welcome").replaceChildren(el("h2",{id:"wHead",tabIndex:-1}, GIFT_NOTES[0]),
+    el("p",{}, "This is a quiet place to set your worries down and give them to God. What you write stays on this device."),
+    pills("wsize","Is this easy to read?",[["std","Yes"],["big","Make it larger"]], data.big ? "big" : "std", v => { data.big = v === "big"; save(); applyBig(); }),
+    el("div",{class:"row"}, btn("Come in", closeWelcome, true)));
+  wdlg.scrollTop = 0; $("wHead").focus({preventScroll:true});
+}
+
+/* ---------- a place on the home screen ---------- */
+const UA = navigator.userAgent, isApple = /iPhone|iPad|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1), isDroid = /Android/.test(UA);
+const insideApp = /FBAN|FBAV|Instagram|; wv\)/.test(UA) || (isApple && !/Safari\//.test(UA));
+const asIcon = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+let installAsk = null, tipOpen = false;
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); installAsk = e; homeTip(); });
+addEventListener("appinstalled", () => { installAsk = null; data.homeTip = "done"; save(); homeTip(); });
+function homeTip(){
+  const box = $("tipSlot"), want = HOSTED && (isApple || isDroid) && !asIcon() && !data.homeTip;
+  box.hidden = !want; if (!want) return;
+  const li = (n,x) => el("li",{}, el("span",{},n), el("div",{},x)), own = isApple ? "Safari" : "Chrome";
+  const steps = isApple ? ["Tap the Share button, a square with an arrow. If you don't see it, tap the three dots first.","Scroll down and tap Add to Home Screen, then Add.","From now on, open it from that picture."]
+    : ["Tap the three dots at the top right.","Tap Add to Home screen, then confirm.","From now on, open it from that picture."];
+  const later = btn("Not now", () => { data.homeTip = "no"; save(); homeTip(); draft.focus({preventScroll:true}); });
+  if (!tipOpen) return box.replaceChildren(el("h2",{},"Put this on your home screen first"), el("p",{}, "Then it opens with one tap and your phone is more likely to keep what you write."),
+    el("div",{class:"row"}, installAsk ? btn("Add it now", async () => { const p = installAsk; installAsk = null; try { await p.prompt(); } catch(e){} homeTip(); }) : btn("Show me how", () => { tipOpen = true; homeTip(); $("tipHead").focus({preventScroll:true}); }), later));
+  box.replaceChildren(...[el("h2",{id:"tipHead",tabIndex:-1},"Put this on your home screen"),
+    insideApp ? el("p",{}, el("strong",{}, "You're looking at this inside another app. Open the link in "+own+" first.")) : null,
+    el("ol",{class:"how"}, steps.map((x,i) => li(String(i+1),x))),
+    data.items.length || data.people.length ? el("p",{class:"quiet"}, "The one on your home screen may start empty. To bring your stones along, copy a backup code first: Shore, then Settings and backup.") : null,
+    el("div",{class:"row"}, btn("Close", () => { tipOpen = false; homeTip(); }), later)].filter(Boolean));
+}
+
 /* ---------- today: writing ---------- */
 const draft = $("draft"), say = $("say");
-draft.addEventListener("input", () => { say.textContent = ""; });
+draft.addEventListener("input", () => { say.textContent = ""; keepDraft(); });
 function takeDraft(){
   const t = draft.value.trim().replace(/\s+/g," ");
   if (!t){ say.textContent = "Write the worry first. Two words is enough."; draft.focus(); }
@@ -666,7 +865,7 @@ $("goPark").addEventListener("click", () => {
   const t = takeDraft(); if (!t) return;
   const now = Date.now(), until = nextWorry(now, data.worryTime);
   data.items.push({id:uid(), text:t, at:now, kind:"parked", until, outcome:null}); save();
-  draft.value = ""; renderCards();
+  draft.value = ""; keepDraft(); renderCards();
   say.textContent = "Parked until "+whenLabel(until,now)+". It will keep. You can stop thinking about it.";
 });
 
@@ -706,7 +905,7 @@ function weekLines(now){
   const eased = data.items.filter(i => on(i.at) && i.after < i.before).length;
   const out = [say(set,"worry set down","worries set down"), say(n("never"),"never happened","never happened"), say(n("through"),"happened, and you got through it","happened, and you got through them"),
     say(n("faded"),"stopped mattering by itself","stopped mattering by themselves"), say(eased,"felt lighter once you let go","felt lighter once you let go"),
-    say(keys(data.done),"thing left alone","things left alone"), say(keys(data.fine),"thing went fine without you","things went fine without you")].filter(Boolean);
+    say(data.people.filter(p => on(p.ans)).length,"prayer answered","prayers answered"), say(keys(data.done),"thing left alone","things left alone"), say(keys(data.fine),"thing went fine without you","things went fine without you")].filter(Boolean);
   return out.length ? out : null;
 }
 function closerAsk(i){
@@ -768,7 +967,7 @@ function stepsCard(list, now){
   return el("section",{class:"panel steps",id:"c-steps",tabIndex:-1}, el("h2",{}, list.length === 1 ? "Your one step" : "Your steps"),
     el("ul",{}, list.map(i => el("li",{},
       el("button",{type:"button",class:"tick","aria-label":"Mark done: "+i.stepText,on:{click(){ i.outcome = "handled"; i.closedAt = Date.now(); save(); renderCards("c-steps"); }}}, tickIcon()),
-      el("div",{class:"overwrap"}, el("strong",{}, i.stepText), el("small",{}, stepWhen(i,now)))))));
+      el("div",{class:"overwrap"}, el("strong",{}, i.stepText), el("small",{}, stepWhen(i,now)), el("button",{type:"button",class:"link",style:{padding:"8px 0 0"},"aria-label":"Not needed any more: "+i.stepText,on:{click(){ i.outcome = "faded"; i.closedAt = Date.now(); save(); renderCards("c-steps"); }}}, "Not needed any more"))))));
 }
 function stepWhen(i, now){
   if (i.when === "week") return "Some time this week";
@@ -777,10 +976,11 @@ function stepWhen(i, now){
 }
 const nivLink = ref => el("a",{class:"niv",href:"https://www.biblegateway.com/passage/?search="+encodeURIComponent(ref)+"&version=NIV",target:"_blank",rel:"noopener noreferrer","aria-label":"Read "+ref+" in the NIV"}, "Read it in the NIV");
 const refLine = ref => el("p",{class:"quiet"}, ref, el("br"), nivLink(ref));
-const scripture = (t,ref) => [el("p",{class:"quote"}, "“"+t+"”"), refLine(ref)];
+const verse = ref => BIBLE[ref][data.bible === "kjv" ? 1 : 0];
+const scripture = ref => [el("p",{class:"quote"}, "“"+verse(ref)+"”"), refLine(ref)];
 function verseCard(now){
-  const [y,m,d] = dayKey(now).split("-").map(Number), v = VERSES[Math.round(Date.UTC(y,m-1,d)/DAY)%VERSES.length];
-  return card("c-verse","Today's verse", ...scripture(v[0],v[1]), el("p",{style:{marginTop:"12px"}}, v[2]));
+  const [y,m,d] = dayKey(now).split("-").map(Number), special = DAY_VERSE[m+"-"+d], v = special || VERSES[Math.round(Date.UTC(y,m-1,d)/DAY)%VERSES.length];
+  return card("c-verse","Today's verse", ...scripture(v[0]), el("p",{style:{marginTop:"12px"}}, data.bible === "kjv" && v[2] || v[1]));
 }
 function practiceCard(now){
   const k = dayKey(now), done = data.done[k];
@@ -811,13 +1011,13 @@ function openFlow(f){ flow = f; if (!dlg.open) dlg.showModal(); renderFlow(); }
 function closeFlow(){
   const finished = flow && flow.saved;
   flow = null; if (dlg.open) dlg.close();
-  if (finished) draft.value = finished === "draft" ? "" : draft.value;
+  if (finished === "draft"){ draft.value = ""; keepDraft(); }
   renderHead(); renderCards(session ? "c-session" : undefined);
 }
 dlg.addEventListener("cancel", e => { e.preventDefault(); closeFlow(); });
 function commit(patch){
   let i = flow.id && byId(flow.id);
-  if (!i){ i = {id:uid(), text:flow.text, at:Date.now(), outcome:null}; data.items.push(i); flow.id = i.id; flow.saved = "draft"; draft.value = ""; }
+  if (!i){ i = {id:uid(), text:flow.text, at:Date.now(), outcome:null}; data.items.push(i); flow.id = i.id; flow.saved = "draft"; draft.value = ""; keepDraft(); }
   else if (!flow.saved) flow.saved = "parked";
   for (const k of ["before","after","worst","likely","topic"]) if (flow[k]) i[k] = flow[k];
   Object.assign(i, patch); save(); return i;
@@ -896,7 +1096,7 @@ function renderFlow(){
     if (f.step === "theirs") kids.push(head("Then they get to handle it."), el("p",{}, "God loves them even more than you do. If they bring it up, you could say:"), el("p",{class:"quote"}, LISTEN[f.phrase||0]), el("p",{}, "Pray: Jesus, please look after them. I trust you with them."));
     else kids.push(head("Then it's in God's hands."), el("p",{}, "Going over it again won't change how it turns out. You're allowed to stop."), el("p",{class:"quote"}, "Jesus, I can't control this. I'm giving it to you."));
     kids.push(el("p",{class:"hint",id:"hint",role:"status",style:{marginTop:"18px"}}, "Press and hold the stone while you breathe in. Let go as you breathe out."));
-    released = false; stone.textContent = f.text; stone.getAnimations().forEach(a => a.cancel()); stone.classList.remove("held");
+    released = false; stone.textContent = short(f.text,130); stone.style.fontSize = f.text.length > 80 ? "1.0625rem" : ""; stone.getAnimations().forEach(a => a.cancel()); stone.classList.remove("held");
     stone.setAttribute("aria-label", "Let go of: "+f.text);
   }
   if (f.step === "after"){
@@ -905,7 +1105,8 @@ function renderFlow(){
     if (f.before) kids.push(pills("now","How heavy is it now?", WEIGHTS.map((w,i) => [String(i+1),w]), String(f.after||""), v => { f.after = +v; if (it){ it.after = +v; save(); } $("eased").textContent = +v < f.before ? "Lighter than when you started." : "That's all right. It can take a few tries."; }), el("p",{class:"say",id:"eased",role:"status"}));
     kids.push(pills("ask","Ask me",[["1","Tomorrow"],["7","In a week"],["30","In a month"]], f.ask || "7", v => { f.ask = v; if (it){ it.checkOn = addDays(Date.now(), +v); save(); } }));
     const tv = TOPIC_VERSE[it ? topicOf(it) : "other"];
-    kids.push(el("div",{class:"before",style:{marginTop:"22px"}}, ...scripture(tv[0],tv[1])), about(), noteBox(), el("div",{class:"row"}, btn("Done", closeFlow, true)));
+    if (it && it.kind === "theirs") kids.push(keepPraying(it));
+    kids.push(el("div",{class:"before",style:{marginTop:"22px"}}, ...scripture(tv)), about(), noteBox(), el("div",{class:"row"}, btn("Done", closeFlow, true)));
   }
   box.replaceChildren(...kids.filter(Boolean));
   dlg.scrollTop = 0;
@@ -920,7 +1121,7 @@ function letGo(){
   released = true; held = false; stone.classList.remove("held");
   const n = $("hint"); if (n) n.textContent = "Breathe out.";
   commit({kind:flow.step, checkOn:addDays(Date.now(),7)}); flow.ask = "7";
-  const next = () => { if (flow && (flow.step === "theirs" || flow.step === "nobody")){ flow.step = "after"; renderFlow(); } };
+  const mine = flow, next = () => { if (flow === mine && (flow.step === "theirs" || flow.step === "nobody")){ flow.step = "after"; renderFlow(); } };
   if (calmMotion.matches){ stone.animate([{opacity:1},{opacity:0}],{duration:500,fill:"forwards"}); setTimeout(next,700); return; }
   const w = $("water").getBoundingClientRect(), s = stone.getBoundingClientRect();
   const x = s.left-w.left+s.width/2, y = Math.min(w.height-50, s.top-w.top+s.height/2+110), dy = y-(s.top-w.top+s.height/2);
@@ -942,7 +1143,7 @@ stone.addEventListener("click", () => { if (!held) letGo(); });
 
 /* ---------- the night screen ---------- */
 const ndlg = $("ndlg"); let nightTimer = 0, nightStep = null;
-function closeNight(){ clearTimeout(nightTimer); hush(); nightStep = null; if (ndlg.open) ndlg.close(); renderHead(); renderCards(); }
+function closeNight(){ clearTimeout(nightTimer); hush(); seaOff(); awake(0); nightStep = null; if (ndlg.open) ndlg.close(); renderHead(); renderCards(); }
 ndlg.addEventListener("cancel", e => { e.preventDefault(); closeNight(); });
 $("goNight").addEventListener("click", () => { nightDraft = draft.value; openNight("write"); });
 function openNight(step){ if (!ndlg.open) ndlg.showModal(); nightStep = step; renderNight(); }
@@ -951,45 +1152,87 @@ function renderNight(){
   const box = $("night"), head = t => el("h2",{id:"nHead",tabIndex:-1},t), leave = () => el("button",{type:"button",class:"link",on:{click:closeNight}}, "Leave the night screen");
   if (nightStep === "write"){
     const until = whenLabel(nextWorry(Date.now(),data.worryTime),Date.now());
-    const t = el("textarea",{id:"nightText",rows:3,maxLength:140,"aria-label":"What's on your mind",placeholder:"What's on your mind",on:{input(){ nightDraft = t.value; }}}); t.value = nightDraft;
+    const t = el("textarea",{id:"nightText",rows:3,maxLength:280,"aria-label":"What's on your mind",placeholder:"What's on your mind",on:{input(){ nightDraft = t.value; }}}); t.value = nightDraft;
     box.replaceChildren(head("Nothing has to be solved tonight."), el("p",{}, "Write it down and it waits until "+until+"."), el("div",{class:"field"}, t),
-      el("div",{class:"row"}, btn("Park it and breathe", () => { const v = t.value.trim().replace(/\s+/g," "); if (v){ const n = Date.now(); data.items.push({id:uid(),text:v,at:n,kind:"parked",until:nextWorry(n,data.worryTime),outcome:null}); save(); draft.value = ""; say.textContent = ""; } nightDraft = ""; openNight("breathe"); }, true)), leave());
+      el("div",{class:"row"}, btn("Park it and breathe", () => { const v = t.value.trim().replace(/\s+/g," "); if (v){ const n = Date.now(); data.items.push({id:uid(),text:v,at:n,kind:"parked",until:nextWorry(n,data.worryTime),outcome:null}); save(); draft.value = ""; keepDraft(); say.textContent = ""; } nightDraft = ""; openNight("breathe"); }, true)), leave());
   } else if (nightStep === "breathe"){
-    const word = el("h2",{id:"nHead",tabIndex:-1,style:{textAlign:"center"}}), moon = el("div",{class:"moon","aria-hidden":"true"}), ends = Date.now()+5*60e3;
-    box.replaceChildren(moon, word, el("p",{class:"quiet",style:{textAlign:"center"}}, (data.pray ? "Breathe in as the circle grows, out as it shrinks." : "In for 4, out for 6.")+" Five minutes, or until you're sleepy."), el("div",{class:"row",style:{justifyContent:"center"}}, btn("That's enough", () => openNight("end"))));
+    const word = el("h2",{id:"nHead",tabIndex:-1,style:{textAlign:"center"}}), moon = el("div",{class:"moon","aria-hidden":"true"}), label = () => data.water ? "Turn off the water sound" : "Turn on the water sound", wbtn = el("button",{type:"button",class:"link",on:{click(){ data.water = !data.water; save(); wbtn.textContent = label(); data.water ? seaOn() : seaOff(); }}}, label()), ends = Date.now()+5*60e3;
+    box.replaceChildren(moon, word, el("p",{class:"quiet",style:{textAlign:"center"}}, (data.pray ? "Breathe in as the circle grows, out as it shrinks." : "In for 4, out for 6.")+" Five minutes, or until you're sleepy."), el("div",{class:"row",style:{justifyContent:"center"}}, btn("That's enough", () => openNight("end"))),
+      el("p",{style:{textAlign:"center"}}, wbtn));
+    awake(5*60e3+15e3); if (data.water) seaOn();
     const lines = data.pray ? ["Lord Jesus","I trust you"] : ["Breathe in","Breathe out"];
     const turn = inn => { if (Date.now() >= ends && inn) return openNight("end");
       word.textContent = lines[inn ? 0 : 1]; speak(word.textContent);
       if (!calmMotion.matches){ moon.style.transition = "transform "+(inn ? 4 : 6)+"s ease-in-out"; moon.style.transform = "scale("+(inn ? 1 : .5)+")"; }
       nightTimer = setTimeout(turn, inn ? 4000 : 6000, !inn); };
     nightTimer = setTimeout(turn, 60, true);
-  } else { hush(); box.replaceChildren(...[head("You're done for tonight."), el("p",{}, "Put the phone down. God is awake, so you don't have to be."), ...scripture("I will both lay me down in peace, and sleep: for thou, LORD, only makest me dwell in safety.","Psalm 4:8"), noteBox(), el("div",{class:"row"}, btn("Close", closeNight, true))].filter(Boolean)); }
+  } else { hush(); seaOff(); awake(0); box.replaceChildren(...[head("You're done for tonight."), el("p",{}, "Put the phone down. God is awake, so you don't have to be."), ...scripture("Psalm 4:8"), noteBox(), el("div",{class:"row"}, btn("Close", closeNight, true))].filter(Boolean)); }
   $("nHead").focus({preventScroll:true});
 }
 
 /* ---------- prayer and stories ---------- */
 function pray(i, focus){
-  const box = $("prayBox"), end = i >= PRAYER.length, s = PRAYER[i];
-  box.replaceChildren(...(end ? scripture("And the peace of God, which passeth all understanding, shall keep your hearts and minds through Christ Jesus.","Philippians 4:7") : [el("p",{class:"quote",style:{marginTop:"0"}}, s[0]), el("p",{style:{marginTop:"10px"}}, s[1])]),
+  const box = $("prayBox"), end = i >= PRAYER.length, s = PRAYER[i]; prayAt = i;
+  box.replaceChildren(...(end ? scripture("Philippians 4:7") : [el("p",{class:"quote",style:{marginTop:"0"}}, s[0]), el("p",{style:{marginTop:"10px"}}, s[1])]),
     el("div",{class:"row"}, end ? btn("Pray again", () => pray(0,true)) : btn(i === PRAYER.length-1 ? "Amen" : "Next", () => pray(i+1,true), true)));
   if (focus){ speak(end ? "The peace of God keep your heart and mind, through Christ Jesus." : s[0]+". "+s[1]); box.querySelector("button").focus({preventScroll:true}); }
 }
+let storyAt = new Date().getMonth() === 11 ? 4 : 0, prayAt = 0;
+const storyWords = s => s[0]+". "+s[2]+" "+(s[3] ? verse(s[3]) : "")+" "+s[4];
 function story(i, focus){
-  const box = $("storyBox"), s = STORIES[i];
-  box.replaceChildren(el("p",{class:"quote",style:{marginTop:"0"}}, s[0]), refLine(s[1]), el("p",{style:{marginTop:"10px"}}, s[2]), ...(s[3] ? [el("p",{class:"quote"}, "“"+s[3]+"”")] : []), el("p",{style:{marginTop:"12px"}}, el("strong",{}, s[4])),
+  const box = $("storyBox"), s = STORIES[i]; storyAt = i;
+  box.replaceChildren(el("p",{class:"quote",style:{marginTop:"0"}}, s[0]), refLine(s[1]), el("p",{style:{marginTop:"10px"}}, s[2]), ...(s[3] ? [el("p",{class:"quote"}, "“"+verse(s[3])+"”")] : []), el("p",{style:{marginTop:"12px"}}, el("strong",{}, s[4])),
     el("div",{class:"row"}, btn("Next story", () => story((i+1)%STORIES.length,true))));
-  if (focus){ speak(s[0]+". "+s[2]+" "+(s[3]||"")+" "+s[4]); $("dStory").scrollIntoView({block:"start"}); box.querySelector("button").focus({preventScroll:true}); }
+  if (focus){ speak(storyWords(s)); $("dStory").scrollIntoView({block:"start"}); box.querySelector("button").focus({preventScroll:true}); }
 }
+$("dStory").addEventListener("toggle", () => { if ($("dStory").open) speak(storyWords(STORIES[storyAt])); });
+$("dPray").addEventListener("toggle", () => { const s = PRAYER[prayAt]; if ($("dPray").open && s) speak(s[0]+". "+s[1]); });
 for (const n of ["bp0","bp1"]) $(n).addEventListener("change", () => { data.pray = $("bp1").checked; save(); });
+
+/* ---------- people to pray for, instead of people to fix ---------- */
+let personName = "", personAsk = "", dropPerson = null;
+const praying = () => data.people.filter(p => !p.ans), prayedToday = p => p.last === dayKey(Date.now());
+function addPerson(name, ask){ data.people.push({id:uid(), name:name.trim().slice(0,60), ask:(ask||"").trim().slice(0,280), at:Date.now(), last:"", ans:0}); save(); }
+function renderPeople(focus){
+  const list = praying().sort((a,b) => prayedToday(a)-prayedToday(b) || a.at-b.at), n = list.length, done = list.filter(prayedToday).length;
+  $("peopleCount").textContent = !n ? "For when you want to fix it for them" : (n === 1 ? "1 person" : n+" people")+(done === n ? ", all prayed for today" : done ? ", "+done+" prayed for today" : "");
+  const note = el("p",{class:"say",role:"status"});
+  const name = el("input",{type:"text",id:"pName",maxLength:60,autocomplete:"off",placeholder:"A name",on:{input(){ personName = name.value; note.textContent = ""; }}}); name.value = personName;
+  const ask = el("input",{type:"text",id:"pAsk",maxLength:140,autocomplete:"off",placeholder:"The new job",on:{input(){ personAsk = ask.value; }}}); ask.value = personAsk;
+  const link = (label, aria, f) => el("button",{type:"button",class:"link","aria-label":aria,on:{click:f}}, label);
+  $("peopleBox").replaceChildren(...[
+    n ? el("ul",{class:"people"}, list.map(p => el("li",{"data-p":p.id}, el("strong",{class:"overwrap"},p.name), p.ask ? el("p",{class:"quiet overwrap"},p.ask) : null, el("div",{class:"row"},
+      prayedToday(p) ? el("span",{class:"did"},"Prayed today") : btn("I prayed today", () => { p.last = dayKey(Date.now()); save(); renderPeople("next"); }),
+      link("God answered this","God answered this: "+p.name,() => { p.ans = Date.now(); save(); renderPeople("said"); }),
+      link(dropPerson === p.id ? "Tap again to remove" : "Remove",(dropPerson === p.id ? "Tap again to remove " : "Remove ")+p.name,() => { if (dropPerson !== p.id){ dropPerson = p.id; return renderPeople("sure"); } dropPerson = null; data.people = data.people.filter(x => x.id !== p.id); save(); renderPeople("gone"); })))))
+      : el("p",{}, "You can't fix everything for the people you love, and you can always pray for them. Add someone here and hand them to God, one day at a time."),
+    focus === "said" ? el("p",{class:"quote",role:"status",tabIndex:-1,style:{margin:"6px 0 18px"}}, "Thank you, Lord. It's saved on your shore.") : null,
+    el("form",{style:{marginTop:"14px"},on:{submit(e){ e.preventDefault(); if (!name.value.trim()){ note.textContent = "Write a name first."; name.focus(); return; } addPerson(name.value, ask.value); personName = personAsk = ""; renderPeople("added"); }}},
+      el("label",{for:"pName",class:"quiet",style:{display:"block",marginBottom:"8px"}}, n ? "Add someone else" : "Who is on your mind?"), name,
+      el("label",{for:"pAsk",class:"quiet",style:{display:"block",margin:"14px 0 8px"}}, "What for? You can leave this empty."), ask, note,
+      el("div",{class:"row"}, el("button",{class:"btn"+(n ? "" : " main")}, "Add to my list")))].filter(Boolean));
+  const to = focus === "said" ? $("peopleBox").querySelector(".quote") : focus === "gone" ? $("dPeople").firstElementChild : focus === "sure" ? $("peopleBox").querySelector('[data-p="'+dropPerson+'"] .link:last-child') : focus ? $("peopleBox").querySelector(".btn") : null;
+  if (to) to.focus({preventScroll:true});
+}
+function keepPraying(it){
+  const box = el("div",{class:"before",style:{marginTop:"22px"}}), note = el("p",{class:"say",role:"status"});
+  const name = el("input",{type:"text",id:"kName",maxLength:60,autocomplete:"off",placeholder:"Their name",on:{input(){ note.textContent = ""; }}});
+  box.append(el("form",{on:{submit(e){ e.preventDefault(); const v = name.value.trim(); if (!v){ note.textContent = "Write their name first."; name.focus(); return; }
+      addPerson(v, it.text); box.replaceChildren(el("p",{role:"status"}, el("strong",{class:"overwrap"},v), " is on your prayer list. You'll find it on the Calm page.")); }}},
+    el("label",{for:"kName",style:{display:"block",marginBottom:"10px"}}, "Want to keep praying for them instead?"), name, note, el("div",{class:"row"}, el("button",{class:"btn"}, "Add to my prayer list"))));
+  return box;
+}
 
 /* ---------- calm ---------- */
 let looseTimer = 0;
 function renderCalm(){
   $("bp"+(data.pray ? 1 : 0)).checked = true;
   $("voiceBox").hidden = !canSpeak; $("voiceBtn").textContent = data.voice ? "Turn off" : "Turn on"; $("voiceBtn").setAttribute("aria-pressed", String(!!data.voice));
+  $("waterBtn").textContent = data.water ? "Turn off" : "Turn on"; $("waterBtn").setAttribute("aria-pressed", String(!!data.water)); renderPeople();
   const n = noteBox(), slot = $("noteSlot"); slot.hidden = !n; slot.replaceChildren(...(n ? [n] : [])); if (n) n.style.margin = "0";
 }
 $("voiceBtn").addEventListener("click", () => { data.voice = !data.voice; save(); renderCalm(); if (data.voice) speak("I'll read to you."); else { clearTimeout(looseTimer); hush(); } });
+$("waterBtn").addEventListener("click", () => { data.water = !data.water; save(); renderCalm(); data.water ? seaOn() : seaOff(); });
 let breath = null;
 const rings = [...document.querySelectorAll(".pool i")];
 const ease = p => .5-.5*Math.cos(Math.PI*p);
@@ -998,10 +1241,11 @@ function startBreath(){
   const mins = +document.querySelector("input[name=mins]:checked").value;
   breath = {t0:performance.now(), total:mins*60e3, mins};
   $("bLen").hidden = $("bPray").hidden = true; $("bGo").textContent = "Stop"; $("bSay").textContent = "";
+  awake(mins*60e3+5e3); if (data.water) seaOn();
   requestAnimationFrame(tickBreath);
 }
 function stopBreath(msg){
-  breath = null; $("bLen").hidden = $("bPray").hidden = false; $("bGo").textContent = "Start breathing";
+  breath = null; seaOff(); awake(0); $("bLen").hidden = $("bPray").hidden = false; $("bGo").textContent = "Start breathing";
   $("bWord").textContent = "In for 4, out for 6"; $("bNum").textContent = ""; $("bSay").textContent = msg; ringTo(.24);
 }
 function tickBreath(t){
@@ -1110,8 +1354,55 @@ const PAINTINGS = [
     ["Add more green to the mix and paint down one side. That's the side away from the light.", k => { k.c.save(); k.c.beginPath(); k.c.moveTo(160,48); k.c.bezierCurveTo(192,48,180,92,200,118); k.c.bezierCurveTo(222,152,196,180,160,180); k.c.lineTo(160,48); k.c.clip(); for (let i = 0; i < 46; i++){ const y = 56+i*2.7; dab(k,blend("#8C9A40","#6C7C34",k.r()),174+(y > 104 ? Math.min(20,(y-104)*.6) : 0)+k.r()*12,y,20,7,1.35); } k.c.restore(); }],
     ["Paint a soft gray-blue shadow on the table next to the green side.", k => { for (let i = 0; i < 16; i++) dab(k,blend("#8D8A80","#A89C84",k.r()),222+(k.r()-.5)*40,174+(k.r()-.5)*12,48,4,-.05); }],
     ["Add a brown stem and one small white dab where the light hits. One pear, finished.", k => { dab(k,"#5A3E2A",164,38,28,4,-1.2,3); for (let i = 0; i < 3; i++) dab(k,"#FFF6D2",140+i*3,126+i*5,16,3,1.9); }, "Add a brown stem. For the light, wet one small spot, wait a moment and dab it with a tissue. One pear, finished."]
+  ]},
+  {name:"Cardinal in the snow", time:"About 35 minutes", note:"For a winter's day", colors:[["Red","#C5302B"],["Brown","#5F4636"],["Black","#23211F"],["Blue","#9DB6C4"],["Orange","#E08A34"],["White","#FFFFFF"]], steps:[
+    ["Cover everything in pale blue-gray, lighter at the bottom. That's a sky with snow in it.", k => wash(k,0,220,"#AFC4D1","#E9EFF1")],
+    ["Paint one brown branch across the lower half, sloping up to the right. Add two or three thin twigs.", k => { for (let x = -6; x < 330; x += 20) dab(k,blend("#5F4636","#3E2D23",k.r()),x,166-x*.13,36,11-x*.018,-.13); dab(k,"#4B382C",262,112,58,4,-.95); dab(k,"#4B382C",58,140,46,4,-1.1); dab(k,"#4B382C",286,140,44,3,.35); }, "Let the background dry. Then paint one brown branch across the lower half, sloping up to the right. Leave a thin, broken strip of dry paper along the top of it for snow."],
+    ["Lay thick white along the top of the branch and the twigs. Let it be lumpy, because snow is.", k => { for (let x = 2; x < 324; x += 13) dab(k,blend("#FFFFFF","#DDE8EE",k.r()*.6),x,159-x*.13+(k.r()-.5)*2,20,6+k.r()*3,-.13,-2); dab(k,"#FFFFFF",259,110,40,3,-.95); dab(k,"#FFFFFF",55,138,32,3,-1.1); }, "Soften the edges of that white strip with a clean, damp brush so it looks like snow."],
+    ["Now the bird. A fat red egg, a round head with a pointed tuft on top, and a long straight tail.", k => { shape(k,"#B02824","#7E1C1B",[104,112,60,62],poly([146,114],[164,130],[122,176],[106,170])); shape(k,"#C5302B","#93211F",[134,72,78,68],oval(172,107,37,28,-.5),.5); shape(k,"#CB3630","#9C2522",[180,60,42,42],oval(200,80,18,17)); shape(k,"#C5302B","#9C2522",[184,42,28,34],poly([186,72],[195,43],[213,72])); }],
+    ["Add a black patch around a stubby orange beak, a dark eye and a darker red wing. Then dot white snowflakes everywhere.", k => { shape(k,"#23211F","#3A3431",[203,74,18,20],oval(211,84,8,9)); shape(k,"#E88F35","#C96F22",[211,76,18,14],poly([212,77],[229,84],[212,91])); k.c.fillStyle = "#17120F"; k.c.beginPath(); k.c.arc(202,75,2.3,0,6.29); k.c.fill(); for (let i = 0; i < 5; i++) dab(k,blend("#8E211F","#6E1817",k.r()),163-i*3,103+i*6,34-i*4,5,.62,3); dab(k,"#3B2B22",176,137,10,2,1.3); dab(k,"#3B2B22",186,136,10,2,1.3); for (let i = 0; i < 64; i++){ k.c.globalAlpha = .75+k.r()*.25; k.c.fillStyle = "#FFFFFF"; k.c.beginPath(); k.c.arc(k.r()*320,k.r()*220,1+k.r()*1.9,0,6.29); k.c.fill(); } k.c.globalAlpha = 1; }, "Add a black patch around a stubby orange beak, a dark eye and a darker red wing. When it's dry, dot on snowflakes with a white gel pen or thick white paint."]
+  ]},
+  {name:"Flowers in a jar", time:"About 30 minutes", note:"Good for the kitchen wall", colors:[["Pink","#DE7F8C"],["Yellow","#F0C24B"],["Purple","#8A6BA8"],["Green","#6E8F4E"],["Blue","#A9C6CE"],["White","#FFFFFF"]], steps:[
+    ["Paint the top two thirds warm cream and the bottom third soft green for the table.", k => { wash(k,0,152,"#F6E8D2","#EED9BE"); wash(k,152,220,"#B4C7B4","#93AD9C"); }],
+    ["Paint a jar in very pale blue. It's a box with round corners, and it sits on the table.", k => { for (let i = 0; i < 9; i++) dab(k,"#7F9A8C",196+(k.r()-.5)*30,193+(k.r()-.5)*7,46,4); shape(k,"#C6DBE0","#A6C3CB",[126,118,68,80],c => { c.moveTo(134,120); c.lineTo(186,120); c.quadraticCurveTo(194,130,194,140); c.lineTo(192,186); c.quadraticCurveTo(190,196,180,196); c.lineTo(140,196); c.quadraticCurveTo(130,196,128,186); c.lineTo(126,140); c.quadraticCurveTo(126,130,134,120); },1.4); shape(k,"#A9CAD2","#86AEB9",[128,152,64,44],c => { c.rect(129,152,62,42); }); }],
+    ["Pull green stems up out of the jar with a thin brush. Let them lean in different directions. Add a few leaves.", k => { [[160,176,112,72],[160,180,140,48],[158,178,166,60],[162,180,196,46],[162,176,216,82],[158,176,92,104],[162,178,232,112]].forEach(([x1,y1,x2,y2]) => dab(k,blend("#5E8042","#7FA05A",k.r()),(x1+x2)/2,(y1+y2)/2,Math.hypot(x2-x1,y2-y1),3,Math.atan2(y2-y1,x2-x1),4)); [[122,104,.7],[200,98,-.8],[142,98,.9],[182,104,-.5],[216,110,-.2],[106,112,.3]].forEach(([x,y,a]) => dab(k,blend("#6E8F4E","#93B06B",k.r()),x,y,24,8,a,4)); }],
+    ["Now the flowers. Big loose blobs, one at the end of each stem. Don't paint petals, just push the brush down and turn it.", k => [[112,70,19,"#DE7F8C"],[141,44,17,"#F0C24B"],[167,62,20,"#E9A3A9"],[197,43,18,"#8A6BA8"],[218,80,19,"#DE7F8C"],[90,102,14,"#8A6BA8"],[234,112,13,"#F0C24B"]].forEach(([x,y,r,col]) => { for (let i = 0; i < 15; i++){ const a = i*.84+k.r()*.4; dab(k,blend(col,i%3 ? "#FFFFFF" : "#5A2F45",k.r()*.34),x+Math.cos(a)*r*.52,y+Math.sin(a)*r*.52,r*1.05,r*.62,a,3); } })],
+    ["Put a small dot in the middle of each flower, and one white stripe down the jar where the light hits. Done.", k => { [[112,70,"#7A3B4C"],[141,44,"#A8742A"],[167,62,"#A8564F"],[197,43,"#F0C24B"],[218,80,"#7A3B4C"],[90,102,"#F0C24B"],[234,112,"#A8742A"]].forEach(([x,y,c]) => shape(k,c,blend(c,"#2B1A12",.4),[x-5,y-5,10,10],oval(x,y,4.6,4))); dab(k,"#FFFFFF",138,158,54,4,1.57); dab(k,"#FFFFFF",146,150,30,2,1.57); }, "Put a small dot in the middle of each flower. For the light on the jar, lift out one stripe with a clean, damp brush. Done."]
+  ]},
+  {name:"Three crosses at sunrise", time:"About 30 minutes", note:"Luke 24:1-6", colors:[["Purple","#5F5A8A"],["Orange","#E59A76"],["Yellow","#F8DC98"],["Black","#262029"],["White","#FFFFFF"]], steps:[
+    ["Paint the sky in three bands: purple at the top, orange in the middle, yellow low down. Let them run into each other.", k => { wash(k,0,74,"#57557F","#B97B8C"); wash(k,74,130,"#C98385","#F0AE80"); wash(k,130,220,"#F3BC86","#FBE3A6"); }, "Leave a circle of dry paper low in the middle for the sun. Then paint the sky in three bands: purple at the top, orange in the middle, yellow low down. Let them run into each other."],
+    ["Paint a pale yellow circle low in the middle. That's the sun coming up. The hill will cover the bottom of it.", k => { shape(k,"#FFEFBE","#FFE29A",[112,104,96,60],oval(160,150,44,42)); shape(k,"#FFF9E2","#FFF0C2",[130,122,60,40],oval(160,150,27,26)); }, "Touch the palest yellow around the edge of the circle and leave the middle white. The hill will cover the bottom of it."],
+    ["Mix purple and black, and paint one dark hill in front of the sun.", k => shape(k,"#3A3146","#241E2B",[0,130,320,90],c => { c.moveTo(0,192); c.quadraticCurveTo(80,184,118,158); c.quadraticCurveTo(160,132,202,158); c.quadraticCurveTo(240,184,320,190); c.lineTo(320,220); c.lineTo(0,220); c.closePath(); })],
+    ["Paint three crosses on the hill, with the tallest in the middle. Two straight strokes each.", k => [[160,64,146,44,86],[108,100,166,28,116],[212,100,166,28,116]].forEach(([x,t,b,w,y],i) => { dab(k,"#221C28",x,(t+b)/2,b-t,i ? 5 : 7,1.57); dab(k,"#221C28",x,(t+b)/2,b-t,i ? 4 : 6,1.57); dab(k,"#221C28",x,y,w,i ? 4.5 : 6,0); dab(k,"#221C28",x,y,w,i ? 4 : 5,0); })],
+    ["Pull a few pale yellow strokes out from the sun, and touch some light along the top of the hill. It's morning.", k => { [-2.9,-2.02,-1.12,-.24].forEach(a => { for (let i = 0; i < 3; i++) dab(k,blend("#FFF1C4","#F9D79A",k.r()*.5),160+Math.cos(a)*78,150+Math.sin(a)*78,46,6,a); }); for (let i = 0; i < 26; i++){ const x = 122+i*3, y = 156-Math.sin((x-118)/84*3.14)*12; dab(k,"#F6CE8E",x,y,9,2,(x-160)*.006); } }, "Lift a few pale rays out of the sky with a clean, damp brush, and touch some yellow along the top of the hill. It's morning."]
+  ]},
+  {name:"Beside quiet waters", time:"About 40 minutes", note:"Psalm 23:2", colors:[["Blue","#7FA9BC"],["Green","#7E9E55"],["Yellow","#EBCB6B"],["Brown","#6B4E38"],["White","#FFFFFF"],["Black","#2B2B2B"]], steps:[
+    ["Paint the top third as sky, pale blue fading to cream. Add a low row of blue-green hills where it ends.", k => { wash(k,0,84,"#A3C7D6","#F3EAD2"); shape(k,"#8FAE9E","#6E9186",[0,54,320,34],ridge(86,30,.016,2.1)); }],
+    ["Fill the rest with green. Use more yellow at the back and more blue at the front.", k => wash(k,84,220,"#BFCB79","#5C8447"), "Lightly pencil three small ovals for sheep and keep them dry. Then fill the rest with green, more yellow at the back and more blue at the front."],
+    ["Paint a stream that starts thin at the hills, bends once and gets wide at the bottom. Flat, sideways strokes keep it quiet.", k => { shape(k,"#A9CBD6","#6F9DB2",[60,86,190,134],c => { c.moveTo(172,86); c.bezierCurveTo(214,104,206,122,156,136); c.bezierCurveTo(96,152,72,178,58,220); c.lineTo(196,220); c.bezierCurveTo(188,180,206,160,226,138); c.bezierCurveTo(246,112,216,94,180,86); c.closePath(); }); for (let i = 0; i < 9; i++) dab(k,"#E3F0F1",130+(k.r()-.5)*70,164+i*6,34,2); }, "Leave the stream shape almost dry as you go. Then fill it with watery blue: thin at the hills, one bend, wide at the bottom."],
+    ["Add a tree on one side. A brown trunk, then lots of green dabs on top, one over the other.", k => { dab(k,"#6B4E38",268,128,74,9,1.5); dab(k,"#5A4030",256,104,34,4,.9); dab(k,"#5A4030",282,102,34,4,2.2); for (let i = 0; i < 78; i++){ const a = k.r()*6.28, d = Math.sqrt(k.r()); dab(k,blend(k.r() > .4 ? "#5F8145" : "#8CA957","#3F6034",k.r()*.6),268+Math.cos(a)*d*46,72+Math.sin(a)*d*34,14,9,k.r()*3,3); } for (let i = 0; i < 8; i++) dab(k,"#4F7340",272+(k.r()-.5)*56,167+k.r()*6,34,4); }],
+    ["Dab three small white sheep on the grass. A fluffy blob, a dark face and four short legs. They have nothing to do today.", k => [[44,140,1],[84,118,.66],[248,190,1.15]].forEach(([x,y,s]) => { for (const l of [-9,-4,5,10]) dab(k,"#3A3431",x+l*s,y+13*s,9*s,2.4*s,1.57); shape(k,"#FBF8EF","#D8D6CC",[x-18*s,y-12*s,36*s,24*s],c => { for (let i = 0; i < 8; i++){ const a = i*.785; c.moveTo(x+Math.cos(a)*11*s+7*s,y+Math.sin(a)*6*s); c.arc(x+Math.cos(a)*11*s,y+Math.sin(a)*6*s,7*s,0,6.29); } c.rect(x-10*s,y-6*s,20*s,12*s); }); shape(k,"#3A3431","#24201E",[x+12*s,y-10*s,12*s,14*s],oval(x+18*s,y-3*s,5*s,6.5*s,-.3)); }), "Give each white oval a bumpy edge, a dark face and four short legs. They have nothing to do today."]
+  ]},
+  {name:"Warm up your brush", time:"About 10 minutes", note:"Start here", colors:[["Any blue","#4F8299"],["Any yellow","#F0C24B"],["Any red","#C4493D"],["Any green","#6E8F4E"]], steps:[
+    ["Use a scrap of paper. In one corner, paint long flat strokes side by side. Go slowly, and load the brush again when it runs dry.", k => { for (let i = 0; i < 6; i++) dab(k,blend("#4F8299","#7FB2CF",k.r()*.5),82,24+i*14,118,11,(k.r()-.5)*.03); }],
+    ["Next to it, paint a patch of yellow, then red beside it. Brush back and forth where they meet until they blend.", k => { for (let x = 0; x < 13; x++) for (let y = 0; y < 5; y++) dab(k,blend("#F0C24B","#C4493D",Math.max(0,Math.min(1,x/12+(k.r()-.5)*.16))),188+x*9.4,24+y*16,18,17,1.57+(k.r()-.5)*.2); }],
+    ["Push the brush down flat and lift it straight up. Each push makes a leaf. Make a dozen.", k => { dab(k,"#5E8042",80,166,116,2.4,-.05,3); for (let i = 0; i < 12; i++) dab(k,blend("#6E8F4E","#A9BE6C",k.r()),30+i*9,(i%2 ? 152 : 180)-i*.5,24,9,i%2 ? -.9 : .9,4); }],
+    ["Hold the brush near the end and barely touch the paper. Pull thin, wobbly lines. They're meant to be wobbly.", k => { for (let i = 0; i < 6; i++) dab(k,"#3B5C6B",246,136+i*13,116,1.6,(k.r()-.5)*.06,(i%2 ? 7 : -7)); }],
+    ["Fill any space left with your favorite color. There was no picture to copy, so there was nothing to get wrong.", k => { for (let i = 0; i < 9; i++){ const x = 158+(k.r()-.5)*14, y = 22+i*22; dab(k,blend("#8A6BA8","#DE7F8C",k.r()),x,y,16,11,k.r()*3,3); } }]
   ]}
 ];
+/* easy ones first; the numbers are places in the list above */
+const EASEL_ORDER = [10,5,0,6,7,1,9,2,3,4,8];
+const SETUP = {
+  acrylic:[["Your paints, and a paper plate to mix on.","Two jars of water: one to wash the brush, one to keep clean.","Paper or a canvas. Tape paper down at the edges.","Paper towels, and a shirt you don't mind ruining."],
+    ["Wash your brushes with soap and water before the paint dries on them.","Lay them flat to dry, so water doesn't run into the handle.","Wipe leftover paint into the trash, not down the sink."]],
+  water:[["Your paints, and a white plate to mix on.","Two jars of water: one to wash the brush, one to keep clean.","Watercolor paper. Ordinary paper wrinkles.","Paper towels, for lifting out a color you don't want."],
+    ["Rinse the brushes and smooth the tips into a point.","Let the paints dry before you close the lid.","Leave the paper taped down until it's completely dry."]],
+  oil:[["A cover for the table, because oil paint doesn't wash out of cloth.","An open window.","A canvas or primed board, your paints and something flat to mix on.","Paper towels, and thinner in a jar with a lid."],
+    ["Wipe the brushes, rinse them in thinner, then wash them with soap and warm water.","Close the jar. Thinner never goes down the sink.","Put the painting somewhere nobody will touch it for a week or more."]],
+  unsure:[["Your paints, and a paper plate to mix on.","Paper or a canvas.","A jar of water and some paper towels.","A shirt you don't mind ruining."],
+    ["Wash the brushes right away, before the paint dries.","Put the caps back on tight."]]
+};
 const MEDIUM = {
   acrylic:["Acrylic",["It dries in minutes, so squeeze out a little at a time.","Made a mark you don't like? Let it dry and paint over it, or leave it.","Rest your brushes in water while you work, then wash them with soap. Dried acrylic ruins a brush."]],
   water:["Watercolor",["Go from light to dark. The white of the paper is your white paint.","Let one layer dry before the next, unless you want the colors to run together.","Tape the paper down at the edges so it dries flat."]],
@@ -1154,14 +1445,16 @@ function drawPainting(cv, p, upto){
 }
 const stepWords = (p,i) => (data.art.medium === "water" && p.steps[i][2]) || p.steps[i][0];
 const setArt = o => { data.art = Object.assign({}, data.art, o); save(); };
-let artMood = "worried", artIdea = Math.floor(Math.random()*20), mixA = "blue", mixB = "yellow", paintTitle = "", dropping = null, artNote = "";
+let artMood = "worried", artIdea = Math.floor(Math.random()*20), mixA = "blue", mixB = "yellow", paintTitle = "", dropping = null, artNote = "", allEasels = false;
 
 function paintAlong(focus){
   const box = $("along"), a = data.art, p = PAINTINGS[a.p];
+  awake(p && a.s < p.steps.length && view === "paint" ? 30*60e3 : 0);
   if (!p){
     box.replaceChildren(el("h2",{},"Follow along, step by step"), el("p",{class:"quiet"}, "Pick one. Each has five steps, with a picture for every step."),
-      el("div",{class:"easels"}, PAINTINGS.map((q,i) => { const cv = el("canvas",{"aria-hidden":"true"}); drawPainting(cv,q,9);
+      el("div",{class:"easels"}, EASEL_ORDER.slice(0,allEasels ? 99 : 6).map(i => { const q = PAINTINGS[i], cv = el("canvas",{"aria-hidden":"true"}); drawPainting(cv,q,9);
         return el("button",{type:"button",on:{click(){ setArt({p:i,s:0}); paintAlong(true); }}}, cv, el("strong",{},q.name), el("small",{}, q.note || q.time)); })),
+      ...(allEasels ? [] : [el("div",{class:"row"}, btn("Show "+(EASEL_ORDER.length-6)+" more", () => { allEasels = true; paintAlong(); const b = box.querySelectorAll(".easels button")[6]; if (b) b.focus({preventScroll:true}); }))]),
       pills("medium","What kind of paint do you have?", Object.entries(MEDIUM).map(([k,v]) => [k,v[0]]), a.medium, v => { setArt({medium:v}); paintTips(); }));
   } else {
     const last = p.steps.length, done = a.s >= last, s = Math.min(a.s,last-1), cv = el("canvas",{class:"canvas",role:"img","aria-label":done ? "The finished painting: "+p.name : p.name+" after step "+(s+1)});
@@ -1199,7 +1492,11 @@ function paintMix(){
     el("p",{class:"quiet",style:{marginTop:"14px"}}, "Screens can't match real paint exactly, so test it on a scrap first. If a color is too bright, add a tiny bit of its opposite: red and green, blue and orange, yellow and purple."));
   result();
 }
-function paintTips(){ const m = MEDIUM[data.art.medium] || MEDIUM.unsure; $("tipTitle").textContent = data.art.medium === "unsure" ? "Which paint do I have?" : m[0]+" basics"; $("tips").replaceChildren(el("div",{class:"fine"}, el("ul",{}, m[1].map(t => el("li",{},t))))); }
+function paintTips(){
+  const k = MEDIUM[data.art.medium] ? data.art.medium : "unsure", list = l => el("div",{class:"fine"}, el("ul",{}, l.map(x => el("li",{},x))));
+  $("tipTitle").textContent = k === "unsure" ? "Which paint do I have?" : MEDIUM[k][0]+" basics";
+  $("tips").replaceChildren(el("h3",{},"Set out"), list(SETUP[k][0]), el("h3",{}, k === "unsure" ? "Find out which it is" : "While you paint"), list(MEDIUM[k][1]), el("h3",{},"Clean up"), list(SETUP[k][1]));
+}
 
 /* photos of paintings: kept in this browser, separate from the worries */
 let artDB = null, hasArt = false;
@@ -1207,11 +1504,74 @@ function artStore(mode, fn){
   artDB = artDB || new Promise((ok,no) => { const q = indexedDB.open("set-it-down",1); q.onupgradeneeded = () => q.result.createObjectStore("art",{keyPath:"id"}); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); });
   return artDB.then(db => new Promise((ok,no) => { const t = db.transaction("art",mode), q = fn(t.objectStore("art")); t.oncomplete = () => ok(q.result); t.onerror = t.onabort = () => no(t.error); }), e => { artDB = null; throw e; });
 }
-function shrink(file){
+function openPic(file, max){
   return new Promise((ok,no) => { const u = URL.createObjectURL(file), im = new Image();
-    im.onload = () => { const s = Math.min(1,1000/Math.max(im.naturalWidth,im.naturalHeight)), cv = document.createElement("canvas"); cv.width = Math.max(1,Math.round(im.naturalWidth*s)); cv.height = Math.max(1,Math.round(im.naturalHeight*s));
-      const c = cv.getContext("2d"); c.fillStyle = "#fff"; c.fillRect(0,0,cv.width,cv.height); c.drawImage(im,0,0,cv.width,cv.height); URL.revokeObjectURL(u); ok(cv.toDataURL("image/jpeg",.84)); };
+    im.onload = () => { const s = Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)), cv = document.createElement("canvas"); cv.width = Math.max(1,Math.round(im.naturalWidth*s)); cv.height = Math.max(1,Math.round(im.naturalHeight*s));
+      const c = cv.getContext("2d"); c.fillStyle = "#fff"; c.fillRect(0,0,cv.width,cv.height); c.drawImage(im,0,0,cv.width,cv.height); URL.revokeObjectURL(u); ok(cv); };
     im.onerror = () => { URL.revokeObjectURL(u); no(new Error("picture")); }; im.src = u; });
+}
+const shrink = file => openPic(file,1000).then(cv => cv.toDataURL("image/jpeg",.84));
+
+/* ---------- a photo made simple enough to paint. It is never saved or sent anywhere. ---------- */
+let studyPic = null, studyMode = "shapes", studyNote = "";
+const lum = (r,g,b) => .3*r+.59*g+.11*b;
+function simplify(src, n, gray){
+  const k = Math.min(1,220/Math.max(src.width,src.height)), w = Math.max(2,Math.round(src.width*k)), h = Math.max(2,Math.round(src.height*k)), N = w*h;
+  const sm = document.createElement("canvas"); sm.width = w; sm.height = h; const sc = sm.getContext("2d",{willReadFrequently:true}); sc.drawImage(src,0,0,w,h);
+  const id = sc.getImageData(0,0,w,h).data; let p = new Float32Array(N*3);
+  for (let i = 0; i < N; i++){ const a = id[i*4], b = id[i*4+1], c = id[i*4+2], l = lum(a,b,c); p[i*3] = gray ? l : a; p[i*3+1] = gray ? l : b; p[i*3+2] = gray ? l : c; }
+  for (let pass = 0; pass < 2; pass++){ const q = new Float32Array(N*3);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) for (let c = 0; c < 3; c++){ let s = 0, m = 0;
+      for (let dy = -1; dy < 2; dy++) for (let dx = -1; dx < 2; dx++){ const X = x+dx, Y = y+dy; if (X >= 0 && Y >= 0 && X < w && Y < h){ s += p[(Y*w+X)*3+c]; m++; } }
+      q[(y*w+x)*3+c] = s/m; } p = q; }
+  const order = Array.from({length:N},(_,i) => i).sort((a,b) => lum(p[a*3],p[a*3+1],p[a*3+2])-lum(p[b*3],p[b*3+1],p[b*3+2]));
+  let mid = Array.from({length:n},(_,i) => { const o = order[Math.floor((i+.5)/n*N)]*3; return [p[o],p[o+1],p[o+2]]; });
+  const tag = new Uint8Array(N);
+  for (let turn = 0; turn < 12; turn++){ const sum = mid.map(() => [0,0,0,0]);
+    for (let i = 0; i < N; i++){ let best = 0, bd = 1e9; for (let j = 0; j < n; j++){ const a = p[i*3]-mid[j][0], b = p[i*3+1]-mid[j][1], c = p[i*3+2]-mid[j][2], d = a*a+b*b+c*c; if (d < bd){ bd = d; best = j; } }
+      tag[i] = best; const s = sum[best]; s[0] += p[i*3]; s[1] += p[i*3+1]; s[2] += p[i*3+2]; s[3]++; }
+    mid = mid.map((m,j) => sum[j][3] ? [sum[j][0]/sum[j][3],sum[j][1]/sum[j][3],sum[j][2]/sum[j][3]] : m); }
+  let lab = tag; for (let pass = 0; pass < 3; pass++){ const out = new Uint8Array(N), cnt = new Uint16Array(n);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++){ cnt.fill(0); for (let dy = -2; dy < 3; dy++) for (let dx = -2; dx < 3; dx++){ const X = x+dx, Y = y+dy; if (X >= 0 && Y >= 0 && X < w && Y < h) cnt[lab[Y*w+X]]++; }
+      let b = 0; for (let j = 1; j < n; j++) if (cnt[j] > cnt[b]) b = j; out[y*w+x] = b; } lab = out; }
+  const W = src.width, H = src.height, cv = document.createElement("canvas"); cv.width = W; cv.height = H; const c = cv.getContext("2d"), o = c.createImageData(W,H), wt = new Float32Array(n), share = new Array(n).fill(0);
+  for (let y = 0; y < H; y++){ const fy = Math.min(h-1,Math.max(0,(y+.5)*h/H-.5)), y0 = Math.floor(fy), y1 = Math.min(h-1,y0+1), v = fy-y0;
+    for (let x = 0; x < W; x++){ const fx = Math.min(w-1,Math.max(0,(x+.5)*w/W-.5)), x0 = Math.floor(fx), x1 = Math.min(w-1,x0+1), u = fx-x0;
+      wt.fill(0); wt[lab[y0*w+x0]] += (1-u)*(1-v); wt[lab[y0*w+x1]] += u*(1-v); wt[lab[y1*w+x0]] += (1-u)*v; wt[lab[y1*w+x1]] += u*v;
+      let b = 0; for (let j = 1; j < n; j++) if (wt[j] > wt[b]) b = j; share[b]++; const q = (y*W+x)*4; o.data[q] = mid[b][0]; o.data[q+1] = mid[b][1]; o.data[q+2] = mid[b][2]; o.data[q+3] = 255; } }
+  c.putImageData(o,0,0);
+  return {cv, colors:mid.map((m,j) => [m,share[j]/(W*H)]).filter(m => m[1] > .01).sort((a,b) => b[1]-a[1]).map(m => m[0])};
+}
+function gridded(src){
+  const cv = document.createElement("canvas"); cv.width = src.width; cv.height = src.height; const c = cv.getContext("2d"); c.drawImage(src,0,0);
+  const nx = src.width >= src.height ? 4 : 3, ny = src.width >= src.height ? 3 : 4, line = (a,b,d,e) => { for (const [s,l] of [["rgba(0,0,0,.55)",5],["#FFFFFF",2.2]]){ c.strokeStyle = s; c.lineWidth = l; c.beginPath(); c.moveTo(a,b); c.lineTo(d,e); c.stroke(); } };
+  for (let i = 1; i < nx; i++) line(i*cv.width/nx,0,i*cv.width/nx,cv.height); for (let i = 1; i < ny; i++) line(0,i*cv.height/ny,cv.width,i*cv.height/ny);
+  return cv;
+}
+function colorName(m){
+  const [r,g,b] = m.map(v => v/255), hi = Math.max(r,g,b), lo = Math.min(r,g,b), l = (hi+lo)/2, d = hi-lo, s = d ? d/(1-Math.abs(2*l-1)) : 0;
+  if (l < .13) return "Almost black"; if (l > .93) return "White"; if (d < .07 || s < .1) return l > .72 ? "Pale gray" : l < .32 ? "Dark gray" : "Gray";
+  let hue = (hi === r ? ((g-b)/d+6)%6 : hi === g ? (b-r)/d+2 : (r-g)/d+4)*60;
+  if (hue >= 14 && hue < 48 && (l < .46 || s < .42)) return l > .66 ? "Cream" : l < .26 ? "Dark brown" : l > .5 ? "Tan" : "Brown";
+  const n = hue < 14 || hue >= 345 ? (l > .68 ? "pink" : "red") : hue < 40 ? "orange" : hue < 66 ? "yellow" : hue < 165 ? "green" : hue < 195 ? "blue-green" : hue < 255 ? "blue" : hue < 300 ? "purple" : "pink";
+  const w = l > .74 && n !== "pink" ? "pale "+n : l < .3 ? "dark "+n : n; return w[0].toUpperCase()+w.slice(1);
+}
+function paintStudy(){
+  const file = el("input",{type:"file",id:"studyFile",accept:"image/*",class:"hide",tabIndex:-1,"aria-hidden":"true",on:{async change(){ if (!file.files[0]) return; try { studyPic = await openPic(file.files[0],900); studyNote = ""; } catch(e){ studyNote = "That file didn't open as a picture. Try a photo from your camera roll."; } paintStudy(); }}});
+  const pick = btn(studyPic ? "Use another photo" : "Choose a photo", () => file.click(), !studyPic), out = el("div",{});
+  const words = {shapes:"Paint these big shapes first and leave out the small things. You can stop right there and it will still look like your photo.",grid:"Draw the same boxes lightly in pencil on your paper. Then copy one box at a time.",tones:"Squint at your painting now and then. If the darks and lights sit where they do here, the colors can be anything you like."};
+  const draw = () => {
+    if (!studyPic) return;
+    const r = studyMode === "grid" ? {cv:gridded(studyPic)} : simplify(studyPic, studyMode === "tones" ? 3 : 8, studyMode === "tones");
+    r.cv.className = "study"; r.cv.setAttribute("role","img"); r.cv.setAttribute("aria-label",{shapes:"Your photo as big simple shapes",grid:"Your photo with a grid over it",tones:"Your photo in dark, middle and light gray"}[studyMode]);
+    const seen = new Set(), cols = studyMode === "shapes" ? r.colors.map(m => [m,colorName(m)]).filter(x => !seen.has(x[1]) && seen.add(x[1])).slice(0,6) : [];
+    out.replaceChildren(...[r.cv, el("p",{style:{marginTop:"14px"}}, words[studyMode]), cols.length ? el("p",{class:"quiet",style:{marginTop:"14px"}},"The main colors") : null,
+      cols.length ? el("ul",{class:"tubes",style:{marginTop:"10px"}}, cols.map(([m,n]) => el("li",{}, el("i",{style:{background:"rgb("+m.map(Math.round).join(",")+")"}}), n))) : null].filter(Boolean));
+  };
+  $("studyBox").replaceChildren(...[studyPic ? null : el("p",{}, "Pick a photo of something you love. You'll see it as big simple shapes, which is how painters start."),
+    studyPic ? pills("study","Show it as",[["shapes","Simple shapes"],["grid","A grid to copy"],["tones","Dark and light"]], studyMode, v => { studyMode = v; draw(); }) : null, out,
+    studyNote ? el("p",{class:"say",role:"status"}, studyNote) : null, el("div",{class:"row"}, file, pick), el("p",{class:"quiet",style:{marginTop:"12px"}}, "Your photo stays on this device, and this page forgets it when you close it.")].filter(Boolean));
+  draw();
 }
 async function addPhoto(file){
   let src; try { src = await shrink(file); } catch(e){ artNote = "That file didn't open as a picture. Try a photo from your camera roll."; return paintGallery(); }
@@ -1229,13 +1589,32 @@ async function paintGallery(){
     el("p",{class:"quiet"}, ok ? "Take a photo of each one, even the ones you don't love. In a few months you'll want to see where you started." : "This browser won't keep photos. A regular (not private) window usually fixes that."),
     ok ? el("div",{class:"field"}, el("label",{for:"paintTitle",class:"quiet",style:{display:"block",marginBottom:"10px"}}, "Name it, if you like"), title, el("div",{class:"row"}, file, btn("Add a photo", () => file.click(), true))) : null,
     el("p",{class:"say",role:"status"}, artNote),
-    list.length ? el("ul",{class:"wall"}, list.map(x => el("li",{}, el("img",{src:x.src,alt:x.title || "Painting from "+longDay(x.at)}), x.title ? el("strong",{class:"overwrap"},x.title) : null, el("small",{},longDay(x.at)),
-      el("button",{type:"button",class:"link","aria-label":(dropping === x.id ? "Tap again to remove " : "Remove ")+(x.title || "this painting"),on:{async click(){ if (dropping !== x.id){ dropping = x.id; return paintGallery(); } dropping = null; artNote = ""; try { await artStore("readwrite", s => s.delete(x.id)); } catch(e){} paintGallery(); }}}, dropping === x.id ? "Tap again to remove" : "Remove")))) : null].filter(Boolean));
+    list.length > 2 ? el("div",{class:"pair"}, [["Your first",list[list.length-1]],["Your latest",list[0]]].map(([w,x]) => el("figure",{}, el("img",{src:x.src,alt:w+" painting"}), el("figcaption",{}, w+", "+longDay(x.at))))) : null,
+    list.length ? el("ul",{class:"wall"}, list.map(x => el("li",{}, el("button",{type:"button","aria-label":"See "+(x.title || "the painting from "+longDay(x.at))+" larger",on:{click(){ openPicture(x); }}}, el("img",{src:x.src,alt:""}), x.title ? el("strong",{class:"overwrap"},x.title) : null, el("small",{},longDay(x.at)))))) : null].filter(Boolean));
 }
-function renderPaint(){ artNote = ""; dropping = null; paintAlong(); paintIdea(); paintRule(); paintMix(); paintTips(); paintGallery(); }
+const pdlg = $("pdlg");
+function closePicture(){ dropping = null; if (pdlg.open) pdlg.close(); paintGallery(); }
+pdlg.addEventListener("cancel", e => { e.preventDefault(); closePicture(); });
+function openPicture(x){
+  const name = el("input",{type:"text",id:"reName",maxLength:60,autocomplete:"off",placeholder:"My first pear",on:{async change(){ x.title = name.value.trim(); $("pHead").textContent = x.title || "Your painting"; try { await artStore("readwrite", s => s.put(x)); note.textContent = "Saved."; } catch(e){ note.textContent = "That name couldn't be saved."; } }}}); name.value = x.title || "";
+  const note = el("p",{class:"say",role:"status"});
+  $("picture").replaceChildren(el("div",{class:"top"}, el("button",{type:"button",class:"link",on:{click:closePicture}}, "Close")), el("h2",{id:"pHead",class:"overwrap",tabIndex:-1}, x.title || "Your painting"), el("p",{class:"quiet"}, longDay(x.at)),
+    el("img",{src:x.src,alt:x.title || "Painting from "+longDay(x.at)}), el("label",{for:"reName",class:"quiet",style:{display:"block",marginBottom:"10px"}}, "Its name"), name, note,
+    el("button",{type:"button",class:"link",on:{async click(e){ if (dropping !== x.id){ dropping = x.id; e.target.textContent = "Tap again to remove this painting"; return; } artNote = ""; try { await artStore("readwrite", s => s.delete(x.id)); } catch(err){} closePicture(); }}}, "Remove this painting"));
+  if (!pdlg.open) pdlg.showModal(); pdlg.scrollTop = 0; $("pHead").focus({preventScroll:true});
+}
+function renderPaint(){ artNote = ""; dropping = null; paintAlong(); paintIdea(); paintRule(); paintMix(); paintTips(); paintStudy(); paintGallery(); }
 
 /* ---------- shore ---------- */
 const kindOf = i => i.outcome || "out";
+let allStones = false, fixing = false, dropStone = null;
+const answers = i => i.kind === "do" ? [["handled","I did it"],["out","Not done yet"],["faded","Not needed any more"]] : i.kind === "faded" ? null : [["never","It never happened"],["through","It did, and I got through it"],["out","Still waiting to see"]];
+function reAnswer(i, v){
+  if (v === "out"){ i.outcome = null; delete i.closedAt; delete i.closer; if (i.kind !== "do") i.checkOn = addDays(Date.now(),7); }
+  else { i.outcome = v; i.closedAt = i.closedAt || Date.now(); }
+  save();
+}
+const chev = () => { const s = tickIcon(); s.firstChild.setAttribute("d","M5 9l7 7 7-7"); return s; };
 function pebbleStyle(id){
   let a = 7; for (const ch of id) a = Math.imul(a^ch.charCodeAt(0),16777619);
   const r = seeded(a), w = 48+Math.round(r()*36), q = () => 42+Math.round(r()*16);
@@ -1260,14 +1639,22 @@ function renderShore(focus){
       el("p",{class:"quiet",style:{marginTop:"16px"}}, "What a few weeks could look like. Pale stones are worries that never happened.")));
   } else {
     const [a,b] = score(c), sel = picked && byId(picked);
-    const again = id => { renderShore(); const n = box.querySelector('[data-id="'+id+'"]'); if (n) n.focus({preventScroll:true}); };
+    const again = id => { fixing = false; dropStone = null; renderShore(); const n = box.querySelector('[data-id="'+id+'"]'); if (n) n.focus({preventScroll:true}); };
     kids.push(el("div",{class:"panel lead",id:"s-top",tabIndex:-1}, el("h2",{class:"score"},a), el("p",{},b),
-      el("div",{class:"beach"}, el("div",{class:"pile"}, items.map(i => el("button",{type:"button",class:"peb k-"+kindOf(i),style:pebbleStyle(i.id),"data-id":i.id,"aria-pressed":String(picked === i.id),"aria-label":i.text+". "+KINDS[kindOf(i)],on:{click(){ picked = picked === i.id ? null : i.id; again(i.id); }}})))),
+      el("div",{class:"beach"}, el("div",{class:"pile"}, items.slice(allStones ? 0 : -24).map(i => el("button",{type:"button",class:"peb k-"+kindOf(i),style:pebbleStyle(i.id),"data-id":i.id,"aria-pressed":String(picked === i.id),"aria-label":i.text+". "+KINDS[kindOf(i)],on:{click(){ picked = picked === i.id ? null : i.id; again(i.id); }}})))),
       sel ? el("div",{class:"pick",role:"status"}, el("p",{class:"quiet"}, longDay(sel.at)+". "+KINDS[kindOf(sel)]+"."), el("p",{class:"quote overwrap"}, sel.text),
-        el("button",{type:"button",class:"link",on:{click(){ data.items = data.items.filter(x => x.id !== sel.id); picked = null; save(); renderShore("s-top"); }}}, "Remove this stone"))
-        : el("p",{class:"quiet",style:{marginTop:"16px"}}, "Tap a stone to read it."),
-      el("ul",{class:"key"}, Object.keys(KINDS).filter(k => c[k]).map(k => el("li",{}, el("span",{class:"peb k-"+k}), el("span",{},KINDS[k]), el("b",{},String(c[k])))))));
+        fixing ? pills("fix","What really happened?", answers(sel), kindOf(sel), v => { reAnswer(sel,v); again(sel.id); }) : null,
+        el("div",{class:"row",style:{marginTop:"6px",gap:"0 22px"}}, !fixing && answers(sel) ? el("button",{type:"button",class:"link",on:{click(){ fixing = true; renderShore(); const n = box.querySelector(".pick input:checked"); if (n) n.focus({preventScroll:true}); }}}, "Change the answer") : null,
+          el("button",{type:"button",class:"link",on:{click(e){ if (dropStone !== sel.id){ dropStone = sel.id; e.target.textContent = "Tap again to remove it for good"; return; } data.items = data.items.filter(x => x.id !== sel.id); picked = dropStone = null; fixing = false; save(); renderShore("s-top"); }}}, "Remove this stone")))
+        : el("p",{class:"quiet",style:{marginTop:"16px"}}, "Tap a stone to read it, or open a line below to read them all."),
+      items.length > 24 && !allStones ? el("button",{type:"button",class:"link",on:{click(){ allStones = true; renderShore("s-top"); }}}, "These are your latest 24. Show all "+items.length) : null,
+      el("ul",{class:"key"}, Object.keys(KINDS).filter(k => c[k]).map(k => { const d = el("details",{on:{toggle(){ d.open ? openBits.add("k-"+k) : openBits.delete("k-"+k); }}}, el("summary",{}, el("span",{class:"peb k-"+k}), el("span",{},KINDS[k]), el("b",{},String(c[k])), chev()),
+        el("ul",{class:"said"}, items.filter(i => kindOf(i) === k).reverse().slice(0,40).map(i => el("li",{class:"overwrap"}, i.text, el("small",{}, longDay(i.at)))))); d.open = openBits.has("k-"+k); return el("li",{},d); }))));
   }
+  kids.push(ownPanel("notes","Notes from people who love you","They show up on the Calm page, the night screen and after you let a worry go.","Write another note here"));
+  const said = data.people.filter(p => p.ans).sort((a,b) => b.ans-a.ans);
+  if (said.length) kids.push(el("div",{class:"panel people",id:"s-ans",tabIndex:-1}, el("h2",{}, said.length === 1 ? "1 prayer God answered" : said.length+" prayers God answered"), el("ul",{style:{marginTop:"12px"}}, said.slice(0,20).map(p => el("li",{}, el("strong",{class:"overwrap"},p.name), p.ask ? el("p",{class:"overwrap"},p.ask) : null, el("p",{class:"quiet"}, longDay(p.ans)),
+    el("button",{type:"button",class:"link","aria-label":"Put back on my prayer list: "+p.name,on:{click(){ p.ans = 0; save(); renderShore("s-ans"); }}}, "Put it back on my list"))))));
   if (left) kids.push(el("div",{class:"panel"}, el("h2",{}, left === 1 ? "1 thing left alone" : left+" things left alone"), el("p",{class:"quote"}, data.done[Object.keys(data.done).sort().pop()]), el("p",{class:"quiet"}, "That was the most recent one.")));
 
   const fine = Object.keys(data.fine).sort().reverse();
@@ -1291,39 +1678,47 @@ function renderShore(focus){
   const time = el("input",{type:"time",id:"worryTime",on:{change(){ if (!time.value) { time.value = data.worryTime; return; }
     const now = Date.now(); data.worryTime = time.value; parked().forEach(i => { if (i.until > now) i.until = nextWorry(now, data.worryTime); }); save(); renderHead(); }}});
   time.value = data.worryTime;
-  kids.push(el("div",{class:"panel"}, el("div",{class:"set"}, el("h2",{}, el("label",{for:"worryTime"},"Daily worry time")), time),
-    el("p",{class:"quiet",style:{marginTop:"12px"}}, "Parked worries wait until then. Pick a time that isn't close to bedtime. This page can't send reminders, so set an alarm on your phone if you'd like a nudge.")));
-  kids.push(ownPanel("notes","Notes from people who love you","They show up on the Calm page, the night screen and after you let a worry go.","Write another note here"),
-    ownPanel("own","Your own things to leave alone","These take turns with the daily ones on the Today page.","Let everyone pack their own bag"), pillsPanel(), backupPanel());
-  kids.push(el("div",{class:"foot",id:"s-foot",tabIndex:-1}, el("p",{}, "Verses shown here are from the King James Version. The NIV links open Bible Gateway. What you write stays in this browser on this device. Nobody else can read it, and clearing your browser's data erases it."),
-    erasing ? el("div",{class:"row"}, btn("Erase everything for good, photos too", () => { artStore("readwrite", s => s.clear()).catch(() => {}); data = Object.assign(blank(),{big:data.big}); session = null; picked = null; erasing = hasArt = false; save(); renderShore("s-foot"); }), btn("Keep it", () => { erasing = false; renderShore("s-foot"); }))
-      : (data.items.length || left || hasArt || fine.length || data.notes.length || data.own.length) ? el("button",{type:"button",class:"link",on:{click(){ erasing = true; renderShore("s-foot"); }}}, "Erase everything") : null));
+  kids.push(ownPanel("own","Your own things to leave alone","These take turns with the daily ones on the Today page.","Let everyone pack their own bag"));
+  const sect = (title, ...k) => el("div",{class:"sect"}, title ? el("h3",{},title) : null, ...k);
+  const set = el("details",{class:"panel",id:"p-settings",tabIndex:-1,on:{toggle(){ set.open ? openBits.add("settings") : openBits.delete("settings"); }}}, el("summary",{}, el("span",{}, el("strong",{},"Settings and backup"), el("small",{},"Worry time, text size, Bible wording")), chev()),
+    el("div",{class:"inner"},
+      sect(null, el("div",{class:"set"}, el("h3",{}, el("label",{for:"worryTime"},"Daily worry time")), time), el("p",{class:"quiet",style:{marginTop:"12px"}}, "Parked worries wait until then. Pick a time that isn't close to bedtime. This page can't send reminders, so set an alarm on your phone if you'd like a nudge.")),
+      sect(null, pills("size","Text size",[["std","Standard"],["big","Larger"]], data.big ? "big" : "std", v => { data.big = v === "big"; save(); applyBig(); })),
+      sect(null, pills("theme","Light or dark",[["auto","Match my device"],["light","Light"],["dark","Dark"]], data.theme || "auto", v => { data.theme = v; save(); applyBig(); })),
+      sect(null, pills("bible","Bible wording",[["bsb","Modern English"],["kjv","King James"]], data.bible === "kjv" ? "kjv" : "bsb", v => { data.bible = v; save(); story(storyAt); pray(0); $("s-bible").textContent = bibleLine(); }), el("p",{class:"quiet",style:{marginTop:"12px"}}, "Every verse also has a link to read it in the NIV.")),
+      backupPart()));
+  set.open = openBits.has("settings"); kids.push(set);
+  kids.push(el("div",{class:"foot",id:"s-foot",tabIndex:-1}, el("p",{}, el("span",{id:"s-bible"}, bibleLine()), " The NIV links open Bible Gateway. What you write stays in this browser on this device. Nobody else can read it, and clearing your browser's data erases it."),
+    erasing ? el("div",{class:"row"}, btn("Erase everything for good, photos too", () => { artStore("readwrite", s => s.clear()).catch(() => {}); data = Object.assign(blank(),{big:data.big,theme:data.theme,bible:data.bible,welcomed:data.welcomed,homeTip:data.homeTip}); session = null; picked = null; erasing = hasArt = false; draft.value = ""; keepDraft(); save(); renderShore("s-foot"); }), btn("Keep it", () => { erasing = false; renderShore("s-foot"); }))
+      : (data.items.length || left || hasArt || fine.length || data.notes.length || data.own.length || data.people.length) ? el("button",{type:"button",class:"link",on:{click(){ erasing = true; renderShore("s-foot"); }}}, "Erase everything") : null));
   box.replaceChildren(...kids);
   if (focus === "s-restored"){ box.prepend(el("div",{class:"panel",id:"s-restored",tabIndex:-1}, el("h2",{},"Your backup is restored"))); scrollTo(0,0); }
   if (focus) focusCard(focus);
 }
 
-const applyBig = () => document.documentElement.classList.toggle("big", !!data.big);
+let themed = false;
+function applyBig(){
+  const r = document.documentElement; r.classList.toggle("big", !!data.big);
+  if (data.theme === "light" || data.theme === "dark"){ r.dataset.theme = data.theme; themed = true; } else if (themed){ delete r.dataset.theme; themed = false; }
+}
 function ownPanel(key, title, why, ph){
   const drafts = {notes:() => noteDraft, own:() => ownDraft}, note = el("p",{class:"say",role:"status"});
   const setDraft = v => { if (key === "notes") noteDraft = v; else ownDraft = v; };
   const given = key === "notes" ? GIFT_NOTES : [], count = given.length+data[key].length;
   const t = el("textarea",{id:"new-"+key,rows:2,maxLength:240,placeholder:ph,style:{minHeight:"84px"},on:{input(){ setDraft(t.value); note.textContent = ""; }}}); t.value = drafts[key]();
-  const d = el("details",{class:"panel",id:"p-"+key,tabIndex:-1,on:{toggle(){ d.open ? openBits.add(key) : openBits.delete(key); }}}, el("summary",{}, el("span",{}, el("strong",{},title), el("small",{}, given.length ? count+(count === 1 ? " note" : " notes") : count ? count+" added" : "None added yet"))),
+  const d = el("details",{class:"panel",id:"p-"+key,tabIndex:-1,on:{toggle(){ d.open ? openBits.add(key) : openBits.delete(key); }}}, el("summary",{}, el("span",{}, el("strong",{},title), el("small",{}, given.length ? count+(count === 1 ? " note" : " notes") : count ? count+" added" : "None added yet")), chev()),
     el("div",{class:"inner"}, given.map(x => el("p",{class:"quote overwrap",style:{margin:"0 0 20px"}}, x)), el("label",{for:"new-"+key,class:"quiet",style:{display:"block",marginBottom:"10px"}}, why), t, note,
       el("div",{class:"row"}, btn("Add it", () => { const v = t.value.trim(); if (!v){ note.textContent = "Write something first."; t.focus(); return; } data[key].push(v); setDraft(""); save(); renderShore("p-"+key); })),
       data[key].length ? el("ul",{class:"list"}, data[key].map((x,i) => el("li",{}, el("span",{class:"overwrap"},x), el("button",{type:"button",class:"link","aria-label":"Remove: "+x,on:{click(){ data[key].splice(i,1); save(); renderShore("p-"+key); }}}, "Remove")))) : null));
   d.open = openBits.has(key); return d;
 }
-function pillsPanel(){
-  return el("div",{class:"panel"}, el("h2",{},"Text size"), pills("size","Applies to every page",[["std","Standard"],["big","Larger"]], data.big ? "big" : "std", v => { data.big = v === "big"; save(); applyBig(); }));
-}
-function backupPanel(){
+const bibleLine = () => data.bible === "kjv" ? "Verses shown here are from the King James Version." : "Verses shown here are from the Berean Standard Bible.";
+function backupPart(){
   const note = el("p",{class:"say",role:"status"});
   const box = el("textarea",{id:"restoreText",rows:3,placeholder:"Paste a backup code here",autocomplete:"off",spellcheck:false,on:{input(){ restoreDraft = box.value; note.textContent = ""; }}});
   box.value = restoreDraft;
-  return el("div",{class:"panel"}, el("h2",{},"Back up or change phones"),
-    el("p",{class:"quiet"}, "Copy a code and keep it somewhere private, like your notes. Anyone who has the code can read your worries. Photos of your paintings aren't in the code."),
+  return el("div",{class:"sect"}, el("h3",{},"Back up or change phones"),
+    el("p",{class:"quiet"}, "Copy a code and keep it somewhere private, like your notes. Anyone who has the code can read your worries and your prayer list. Photos of your paintings aren't in the code."),
     el("div",{class:"row"}, btn("Copy my backup code", async () => {
       const code = makeCode();
       try { await navigator.clipboard.writeText(code); note.textContent = "Copied. Paste it into your notes to keep it."; }
@@ -1342,6 +1737,7 @@ let stamp = "";
 const signature = () => { const n = Date.now(); return dayKey(n)+isNight(n)+parked().filter(i => i.until <= n).length+"/"+toCheck(n).length+whenLabel(nextWorry(n,data.worryTime),n); };
 setInterval(() => {
   if (session && !session.over){ const c = $("clock"); if (c) c.textContent = leftText(); if (Date.now() >= session.end){ session.over = true; renderCards(); } }
+  if (lockUntil && Date.now() > lockUntil) awake(0);
   const s = signature(); if (s !== stamp){ stamp = s; renderHead(); if (view === "today" && !$("cards").contains(document.activeElement)) renderCards(); }
 }, 1000);
 addEventListener("storage", e => { if (e.key === KEY){ data = load(); applyBig(); if (!flow && !nightStep) show(view); } });
@@ -1350,16 +1746,18 @@ addEventListener("storage", e => { if (e.key === KEY){ data = load(); applyBig()
 function start(d){
   d = d || {};
   applyBig(); fineDraft = d.fineDraft || ""; restoreDraft = d.restoreDraft || ""; noteDraft = d.noteDraft || ""; ownDraft = d.ownDraft || ""; nightDraft = d.nightDraft || ""; paintTitle = d.paintTitle || "";
-  if (d.draft) draft.value = d.draft;
+  try { draft.value = d.draft || localStorage.getItem(DRAFT) || ""; } catch(e){ draft.value = d.draft || ""; }
   if (d.session) session = d.session;
   try { localStorage.setItem(KEY+".test","1"); localStorage.removeItem(KEY+".test"); } catch(e){ canSave = false; }
   $("noSave").hidden = canSave;
-  sense(0,0); loose(0); pray(0); story(0); ringTo(.24); stamp = signature();
+  sense(0,0); loose(0); pray(0); story(storyAt); ringTo(.24); stamp = signature();
   artStore("readonly", s => s.count()).then(n => { hasArt = n > 0; }, () => {});
   show(location.hash.slice(1) || d.view);
-  if (d.flow && d.flow.step) openFlow(d.flow); else if (d.nightStep) openNight(d.nightStep);
+  homeTip();
+  if (d.flow && d.flow.step) openFlow(d.flow); else if (d.nightStep) openNight(d.nightStep); else if (!data.welcomed) openWelcome();
 }
 start();
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
 </body>
 </html>
