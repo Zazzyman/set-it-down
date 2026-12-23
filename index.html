@@ -248,6 +248,10 @@ dialog[open]{display:flex;flex-direction:column}
 .pair img{display:block;width:100%;height:auto;border-radius:3px;box-shadow:0 0 0 5px #FBF8F0,0 0 0 6px var(--line)}
 .pair figure{margin:0;padding:5px}
 .pair figcaption{margin-top:12px;color:var(--muted);font-size:1rem}
+.makes li{border-top:1px solid var(--line);padding:16px 0}
+.makes li:first-child{border-top:0;padding-top:4px}
+.makes h3{font:400 1.25rem/1.2 var(--display);margin:0 0 6px}
+#along .pills{margin-top:16px}
 .study{display:block;width:100%;height:auto;border-radius:8px;margin-top:18px}
 #pdlg .flow{max-width:760px}
 #pdlg img{display:block;max-width:100%;max-height:62vh;margin:14px auto 18px;border-radius:4px;box-shadow:0 0 0 7px #FBF8F0,0 0 0 8px var(--line),0 16px 30px -10px rgba(8,28,34,.6)}
@@ -355,7 +359,9 @@ dialog[open]{display:flex;flex-direction:column}
     <div class="stack">
       <div class="panel" id="idea"></div>
       <div class="panel" id="rule"></div>
+      <details class="panel" id="dVerse"><summary><span><strong>Paint a Bible verse</strong><small>A page of words to copy and hang up</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="inner" id="verseBox"></div></details>
       <details class="panel" id="dStudy"><summary><span><strong>Turn a photo into something to paint</strong><small>A pet, a garden, a favorite place</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="inner" id="studyBox"></div></details>
+      <details class="panel" id="dMakes"><summary><span><strong>Small things to make</strong><small>Cards, bookmarks, painted stones</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="inner" id="makesBox"></div></details>
       <details class="panel"><summary><span><strong>What do these colors make?</strong><small>Try a mix before you use up paint</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="inner" id="mixBox"></div></details>
       <details class="panel"><summary><span><strong id="tipTitle">Paint basics</strong><small>Setting up, painting and cleaning up</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="inner" id="tips"></div></details>
     </div>
@@ -1311,6 +1317,25 @@ const ridge = (y,amp,f,p) => c => { c.moveTo(0,y); for (let x = 0; x <= 320; x +
 const poly = (...p) => c => { p.forEach((q,i) => i ? c.lineTo(q[0],q[1]) : c.moveTo(q[0],q[1])); c.closePath(); };
 const BIRDS = [[88,104,"#6D8794"],[158,112,"#A8694A"],[226,121,"#7C6A58"]];
 
+const land = (y,amp,f,p) => c => { ridge(y,amp,f,p)(c); c.lineTo(320,220); c.lineTo(0,220); c.closePath(); };
+const petal = (x,y,a,l,w) => c => { c.save(); c.translate(x,y); c.rotate(a); c.moveTo(0,0); c.quadraticCurveTo(l*.45,-w,l,0); c.quadraticCurveTo(l*.45,w,0,0); c.closePath(); c.restore(); };
+function clip(k, path, fn){ k.c.save(); k.c.beginPath(); path(k.c); k.c.clip(); fn(); k.c.restore(); }
+function glow(k, x, y, r, rgb, a){ const g = k.c.createRadialGradient(x,y,0,x,y,r); g.addColorStop(0,"rgba("+rgb+","+a+")"); g.addColorStop(1,"rgba("+rgb+",0)"); k.c.fillStyle = g; k.c.fillRect(x-r,y-r,r*2,r*2); }
+function pine(k, x, top, h, w, a, b){ const n = Math.max(3,Math.round(h/5)); for (let i = 0; i <= n; i++){ const y = top+i/n*h, s = (.06+i/n)*w/2; for (const m of [-1,1]) dab(k,blend(a,b,k.r()),x+m*s*.46,y,s*1.15+2,Math.max(3,h/n*1.25),m*.4); } }
+function stars(k, n, maxY, sx, sy, gap){ for (let i = 0; i < n; i++){ const x = k.r()*320, y = k.r()*maxY; if (Math.hypot(x-sx,y-sy) < gap) continue; k.c.globalAlpha = .5+k.r()*.5; k.c.fillStyle = "#FFFBEA"; k.c.beginPath(); k.c.arc(x,y,.6+k.r()*1.2,0,6.29); k.c.fill(); } k.c.globalAlpha = 1; }
+const LEMONS = [[104,134,-.3],[222,124,.34],[176,180,-.08]];
+const lemon = (x,y,s,a) => c => { c.save(); c.translate(x,y); c.rotate(a); c.scale(s,s); c.moveTo(-34,-3); c.bezierCurveTo(-26,-6,-24,-21,0,-21); c.bezierCurveTo(24,-21,25,-7,34,-3); c.quadraticCurveTo(38,0,34,4); c.bezierCurveTo(25,7,22,21,0,21); c.bezierCurveTo(-24,21,-26,7,-34,4); c.quadraticCurveTo(-37,0,-34,-3); c.closePath(); c.restore(); };
+const cup = c => { c.moveTo(111,104); c.bezierCurveTo(114,150,128,172,144,175); c.lineTo(176,175); c.bezierCurveTo(192,172,206,150,209,104); c.closePath(); };
+const BIRCH = [[34,17,.02],[92,11,-.03],[150,21,.01],[222,12,.05],[284,18,-.02]];
+const tideAt = (x,y,p) => y+9*Math.sin(x*.021+p)+4*Math.sin(x*.053+p*2), tideTilt = (x,p) => Math.atan(.189*Math.cos(x*.021+p)+.212*Math.cos(x*.053+p*2));
+const tide = (y,p) => c => { c.moveTo(-5,-5); for (let x = -5; x < 330; x += 5) c.lineTo(x,tideAt(x,y,p)); c.lineTo(325,-5); c.closePath(); };
+const TOWN = [[54,166,20,26],[72,158,24,34],[95,164,18,28],[112,150,22,42],[133,160,26,32,2],[158,152,20,40],[177,162,24,30],[200,156,18,36],[217,166,24,26],[240,170,18,22,1]];
+const PINES = [[52,58,116,62],[116,92,88,46],[214,44,136,70],[284,84,98,52]];
+const LILIES = [[84,92,1.05,.2],[176,64,.9,.75],[238,122,1.12,-.1]];
+const QUILT = ["#4F8299","#E0885A","#F0C24B"];
+function patch(k, row, col){ for (let i = 0; i < 6; i++){ const x = 12+i*50.4, y = 11+row*51.3, c = col(i), j = () => (k.r()-.5)*4; shape(k,c,blend(c,"#26343A",.22),[x,y,44,45],poly([x+j(),y+j()],[x+44+j(),y+j()],[x+44+j(),y+45+j()],[x+j(),y+45+j()]),i%2 ? 1.57 : 0); } }
+const HOMES = [[14,54,92,"#C2564A"],[72,56,118,"#E9BE5A"],[132,56,84,"#5F8FA8"],[192,56,110,"#E8DCC6"],[252,54,96,"#7E9E6E"]];
+
 /* Each step: words, how it looks, and (where it differs) the words for watercolor. */
 const PAINTINGS = [
   {name:"Calm lake at sunrise", time:"About 40 minutes", colors:[["Blue","#4F8299"],["Yellow","#F2C75C"],["White","#FFFFFF"],["A touch of red","#C4493D"]], steps:[
@@ -1389,15 +1414,130 @@ const PAINTINGS = [
     ["Push the brush down flat and lift it straight up. Each push makes a leaf. Make a dozen.", k => { dab(k,"#5E8042",80,166,116,2.4,-.05,3); for (let i = 0; i < 12; i++) dab(k,blend("#6E8F4E","#A9BE6C",k.r()),30+i*9,(i%2 ? 152 : 180)-i*.5,24,9,i%2 ? -.9 : .9,4); }],
     ["Hold the brush near the end and barely touch the paper. Pull thin, wobbly lines. They're meant to be wobbly.", k => { for (let i = 0; i < 6; i++) dab(k,"#3B5C6B",246,136+i*13,116,1.6,(k.r()-.5)*.06,(i%2 ? 7 : -7)); }],
     ["Fill any space left with your favorite color. There was no picture to copy, so there was nothing to get wrong.", k => { for (let i = 0; i < 9; i++){ const x = 158+(k.r()-.5)*14, y = 22+i*22; dab(k,blend("#8A6BA8","#DE7F8C",k.r()),x,y,16,11,k.r()*3,3); } }]
+  ]},
+  {name:"Blue mountains", time:"About 25 minutes", note:"Four layers, one color", colors:[["Blue","#3F6F95"],["White","#FFFFFF"],["Black","#23262B"],["A touch of red","#C4493D"],["A touch of yellow","#F0C24B"]], steps:[
+    ["Cover everything in the palest peach. That's white with a speck of red and a speck of yellow.", k => wash(k,0,220,"#F2CDB4","#FBEBDA"), "Cover everything in watery peach: a drop of red, a drop of yellow and a lot of water."],
+    ["Mix white with a little blue. Paint a wavy line of mountains across the middle and fill in everything under it.", k => shape(k,"#B9CCD8","#A6BED0",[0,66,320,154],land(120,54,.017,.6)), "Let it dry. Mix a very watery blue. Paint a wavy line of mountains across the middle and fill in everything under it."],
+    ["Add more blue. Paint a second line of mountains, a bit lower than the first.", k => shape(k,"#88A8BF","#7296B1",[0,96,320,124],land(150,52,.021,3.1)), "Let it dry. Add a bit more blue and paint a second line of mountains, a bit lower than the first."],
+    ["Add more blue again for a third line, lower still. Each layer gets darker as it comes closer.", k => shape(k,"#557F9E","#446C8B",[0,136,320,84],land(180,44,.016,5)), "Let it dry, then do it again with more blue, lower still. Each layer gets darker as it comes closer."],
+    ["Add a little black for the closest hill. Flick a few tiny pine trees up along its edge.", k => { shape(k,"#284860","#1C3549",[0,172,320,48],land(208,34,.014,1.4)); for (let i = 0; i < 17; i++){ const x = 6+i*19.5+(k.r()-.5)*9, y = 208-34*(.55+.3*Math.sin(x*.014+1.4)+.15*Math.sin(x*.0378+1.4)); pine(k,x,y-13-k.r()*11,19,9,"#284860","#17303F"); } }]
+  ]},
+  {name:"Three lemons", time:"About 20 minutes", note:"Bright and easy", colors:[["Yellow","#F2C93C"],["Orange","#DE9A2E"],["Blue","#8FB4B8"],["Green","#6E8F4E"],["White","#FFFFFF"]], steps:[
+    ["Paint the top half soft blue-green and the bottom half creamy white.", k => { wash(k,0,112,"#7FA8AE","#A8C8C8"); wash(k,112,220,"#F5EFE2","#E6DAC6"); }, "Lightly pencil three lemons and keep them dry. Paint the top half soft blue-green and the bottom half watery cream."],
+    ["Paint three soft gray-blue ovals on the table. Those are the shadows. The lemons will sit on top of them.", k => [[98,160],[222,150],[172,204]].forEach(([x,y]) => { for (let i = 0; i < 18; i++) dab(k,blend("#A9ADA8","#C4C0B2",k.r()),x+(k.r()-.5)*52,y+(k.r()-.5)*13,58,6); }), "Paint a soft gray-blue shadow under each lemon."],
+    ["Paint three fat yellow ovals with a little bump at each end. Point them in different directions.", k => LEMONS.forEach(([x,y,a]) => shape(k,"#F3CC43","#E9B932",[x-58,y-46,116,92],lemon(x,y,1.55,a),a))],
+    ["Mix yellow with a little orange. Curve a few strokes along the bottom of each lemon, where it's darker.", k => LEMONS.forEach(([x,y,a]) => clip(k,lemon(x,y,1.55,a),() => { for (let i = 0; i < 22; i++) dab(k,blend("#E3A536","#CF902C",k.r()*.8),x+(k.r()-.5)*72,y+19+k.r()*16,40,6,a*.5,-6); }))],
+    ["Add one green leaf and a small white dab on top of each lemon, where the light hits.", k => { shape(k,"#6E8F4E","#4D6E3A",[128,54,70,54],petal(134,100,-.62,62,16),-.62); dab(k,"#4D6E3A",159,82,52,1.8,-.62); LEMONS.forEach(([x,y]) => { for (let i = 0; i < 3; i++) dab(k,"#FFF9DE",x-14+i*4,y-19+i*3,21,4,-.3); }); }, "Add one green leaf. For the light, lift out a small spot on each lemon with a clean, damp brush."]
+  ]},
+  {name:"A cup of tea", time:"About 20 minutes", note:"Drink one while you paint", colors:[["Blue","#5F8FA3"],["Brown","#8A4E2A"],["Yellow","#F0CF8A"],["Red","#C4493D"],["White","#FFFFFF"]], steps:[
+    ["Paint the top two thirds warm cream and the bottom third a soft brown table.", k => { wash(k,0,142,"#F5E4C6","#EBCFA6"); wash(k,142,220,"#B98A63","#94633F"); }, "Pencil in a cup and saucer and keep them dry. Paint the top two thirds warm cream and the bottom third soft brown."],
+    ["Paint a flat white oval on the table. That's the saucer. Add a thin gray line under it.", k => { for (let i = 0; i < 12; i++) dab(k,"#6F4A30",166+(k.r()-.5)*80,193+(k.r()-.5)*5,56,4); shape(k,"#F6F1E6","#DCD5C6",[78,162,164,34],oval(160,178,80,15)); shape(k,"#E4DDCF","#CFC7B7",[108,168,104,20],oval(160,176,48,8)); }, "Leave the saucer as white paper. Paint a soft gray-brown shadow under it."],
+    ["Paint the cup in blue, wide at the top and narrow at the bottom. Add a round handle on one side.", k => { clip(k,c => c.rect(200,90,70,90),() => { for (let i = 0; i < 9; i++){ k.c.strokeStyle = blend("#5F8FA3","#477488",k.r()); k.c.lineWidth = 2; k.c.beginPath(); k.c.ellipse(208,130,15+i*.9,17+i*.9,0,0,6.29); k.c.stroke(); } }); shape(k,"#6596AB","#4C7C92",[110,100,100,78],cup,.9); shape(k,"#8DB4C3","#79A3B4",[110,92,100,24],oval(160,104,49,11)); }],
+    ["Paint a brown oval inside the rim for the tea. Then add a row of small white dots around the cup.", k => { shape(k,"#8A4E2A","#6E3B1E",[116,96,88,18],oval(160,106,42,8)); dab(k,"#C98A55",150,104,34,2); for (let i = 0; i < 9; i++) shape(k,"#FFF9EC","#EFE6D2",[112+i*11,128,10,12],oval(120+i*10,136+Math.sin(i/8*3.14)*7,3.2)); }, "Paint a brown oval inside the rim for the tea. When the cup is dry, add a row of small dots in thick white paint or gel pen."],
+    ["Pull two or three thin, wavy strokes of white up from the tea. That's steam. It should be hard to see.", k => { [[146,0],[162,1.6],[178,3]].forEach(([x,p]) => { for (let i = 0; i < 4; i++){ k.c.globalAlpha = .3; k.c.strokeStyle = "#FFFFFF"; k.c.lineCap = "round"; k.c.lineWidth = 2.4+k.r()*2; k.c.beginPath(); for (let y = 94; y > 32; y -= 3) k.c.lineTo(x+Math.sin(y*.09+p)*6+(i-1.5)*1.6,y); k.c.stroke(); } }); k.c.globalAlpha = 1; }, "Lift two or three thin, wavy lines out of the cream with a clean, damp brush. That's steam. It should be hard to see."]
+  ]},
+  {name:"Sunflower", time:"About 35 minutes", note:"Big and cheerful", colors:[["Yellow","#F3C02F"],["Orange","#DD8A24"],["Brown","#5B3A22"],["Green","#6E8F4E"],["Blue","#8FBBD0"],["White","#FFFFFF"]], steps:[
+    ["Cover everything in light blue, paler toward the bottom.", k => wash(k,0,220,"#86B6CF","#E3EDE4"), "Pencil in a big flower and keep it dry. Paint light blue around it, paler toward the bottom."],
+    ["Pull one thick green stem up from the bottom. Add two big leaves, one on each side.", k => { for (let i = 0; i < 3; i++) dab(k,blend("#5E8042","#7FA05A",k.r()),161,170,110,9,1.55,3); shape(k,"#6E8F4E","#4F7038",[84,166,80,40],petal(160,198,3.55,72,20),.4); shape(k,"#7A9C56","#56783D",[160,160,80,44],petal(162,190,-.42,72,19),-.42); }],
+    ["Paint a ring of orange-yellow petals. Start each one at the edge of the middle and flick outward.", k => { for (let i = 0; i < 18; i++){ const a = i*.349+(k.r()-.5)*.1; shape(k,"#E29A28","#C97A1D",[160+Math.cos(a)*47-30,86+Math.sin(a)*47-30,60,60],petal(160+Math.cos(a)*22,86+Math.sin(a)*22,a,54+k.r()*8,10),a); } }],
+    ["Add a second ring in bright yellow, in the gaps between the first ones.", k => { for (let i = 0; i < 18; i++){ const a = .175+i*.349+(k.r()-.5)*.1; shape(k,"#F6C93A","#EBAF29",[160+Math.cos(a)*42-28,86+Math.sin(a)*42-28,56,56],petal(160+Math.cos(a)*20,86+Math.sin(a)*20,a,47+k.r()*8,9),a); } }, "Let the first ring dry. Then add a second ring in bright yellow, in the gaps."],
+    ["Dab a big brown circle in the middle. Put darker dabs in the center and a few orange ones around the edge.", k => { shape(k,"#5F3D24","#40281A",[132,58,56,56],oval(160,86,27)); for (let i = 0; i < 80; i++){ const a = k.r()*6.29, d = Math.sqrt(k.r()); dab(k,d < .5 ? blend("#2E1C12","#4A2D1B",k.r()) : blend("#6E4526","#B5722C",k.r()*(d > .8 ? 1 : .4)),160+Math.cos(a)*d*25,86+Math.sin(a)*d*25,5,4,a); } }]
+  ]},
+  {name:"Birch trees in fall", time:"About 35 minutes", note:"Masking tape helps", colors:[["Orange","#DE8A36"],["Yellow","#F0C24B"],["Red","#BF4A2C"],["White","#FFFFFF"],["Black","#2A2826"],["Brown","#8A5230"]], steps:[
+    ["Cover the paper in soft gold, with orange lower down. Let the colors blur together.", k => { wash(k,0,176,"#F5E0A6","#E8A254"); wash(k,170,220,"#C27B3A","#8A5230"); }, "Put five strips of masking tape up and down the paper for the trunks. Paint gold over everything, with orange lower down."],
+    ["Paint five white trunks from the top edge to the ground. Make some fat and some thin, and lean one a little.", k => BIRCH.forEach(([x,w,a]) => { for (let i = 0; i < 4; i++) dab(k,blend("#FBF7EE","#DDD6C8",k.r()*.7),x,96,226,w,1.57+a); dab(k,"#BDB5A6",x+w*.36,98,216,w*.24,1.57+a); }), "When it's completely dry, peel the tape off slowly. The white paper is your trunks. Brush a little watery gray down one side of each."],
+    ["Make short black marks across the trunks, starting from the edges. Birch bark is messy, so these can be too.", k => BIRCH.forEach(([x,w,a]) => { for (let i = 0; i < 11; i++){ const y = 8+i*18+k.r()*9, s = k.r() > .5 ? 1 : -1; dab(k,blend("#2A2826","#5A544C",k.r()*.5),x-(y-96)*a+s*w*.27,y,w*(.3+k.r()*.35),1.6+k.r()*2.4,(k.r()-.5)*.3); } })],
+    ["Dab leaves along the top in yellow, orange and red. Push the brush down and lift it.", k => { for (let i = 0; i < 190; i++){ const y = Math.pow(k.r(),1.7)*92; dab(k,[ "#F3C94E","#E08B34","#C9512D","#EBA93E" ][Math.floor(k.r()*4)],k.r()*320,y,9,6,k.r()*3,2); } }],
+    ["Scatter a few leaves on the ground. Let two or three still be falling.", k => { for (let i = 0; i < 80; i++) dab(k,["#F0BE47","#D97B2E","#B94528","#E7A03A"][Math.floor(k.r()*4)],k.r()*320,184+k.r()*36,10,4,(k.r()-.5)*.8,1); [[78,128,.6],[142,146,-.5],[252,122,.9],[204,158,.2]].forEach(([x,y,a]) => dab(k,"#D9702C",x,y,9,6,a,2)); }]
+  ]},
+  {name:"Waves on the sand", time:"About 30 minutes", note:"Looking straight down", colors:[["Blue","#2F7E8C"],["Green","#7FC0B4"],["Yellow","#EBCB92"],["Brown","#B08A5E"],["White","#FFFFFF"]], steps:[
+    ["You're looking down at a beach. Paint the bottom half as warm sand.", k => wash(k,84,220,"#D9BC8E","#F1DDB6")],
+    ["Paint the top half as sea, dark blue-green at the top and very pale near the sand. Make the edge wavy.", k => { clip(k,tide(134,0),() => wash(k,0,150,"#23707F","#B5E0D6")); }],
+    ["Where the water just left, brush a strip of darker wet sand along the edge.", k => clip(k,c => { tide(152,.3)(c); },() => { for (let x = 0; x < 330; x += 9) for (let i = 0; i < 3; i++) dab(k,blend("#B99767","#A98758",k.r()),x,tideAt(x,134,0)+5+i*5,22,5,tideTilt(x,0)); })],
+    ["Paint the foam: a thick, broken white line along the edge of the water. Then add two thinner ones farther out.", k => { for (const [y,p,w,n] of [[134,0,8,150],[98,.7,4,90],[60,1.3,3,64]]) for (let i = 0; i < n; i++){ const x = k.r()*320; if (y < 130 && Math.sin(x*.06+y) > .72) continue; dab(k,blend("#FFFFFF","#DDF0EC",k.r()*.8),x,tideAt(x,y,p)+(k.r()-.5)*w,12,3+k.r()*2,tideTilt(x,p)+(k.r()-.5)*.5); } }, "Leave a broken line of dry white paper for the foam when you paint the sea. If it has already filled in, use a little thick white paint."],
+    ["Dot in a few pebbles and one shell on the sand. The next wave will take care of the footprints.", k => { [[62,196,5],[74,201,3.4],[238,188,4.4],[262,206,6],[250,199,3],[142,208,3.6]].forEach(([x,y,r]) => { dab(k,"#B3966B",x+2,y+r*.8,r*2.6,2.4); shape(k,blend("#8D8274","#C7B9A2",k.r()),"#6F6558",[x-r,y-r,r*2,r*2],oval(x,y,r,r*.74)); }); for (let i = 0; i < 7; i++) shape(k,"#F1B39B","#CC7A62",[172,172,34,32],petal(188,202,-1.57+(i-3)*.27,25,4),-1.57+(i-3)*.27); }]
+  ]},
+  {name:"Lighthouse at dusk", time:"About 35 minutes", note:"Matthew 5:14", colors:[["Blue","#3B4E78"],["Orange","#E9A98A"],["Black","#26282E"],["Red","#B83A2E"],["Yellow","#F8D775"],["White","#FFFFFF"]], steps:[
+    ["Paint the sky dark blue at the top, fading to soft orange where it meets the sea.", k => wash(k,0,146,"#33446F","#EFAF8C"), "Pencil in a tall, thin tower and keep it dry. Paint the sky dark blue at the top, fading to soft orange where it meets the sea."],
+    ["Paint the sea in darker blue with flat strokes. Add a few orange strokes for the last light.", k => { wash(k,146,220,"#6E7E98","#2A3C5A"); for (let i = 0; i < 16; i++) dab(k,"#E9AE92",k.r()*220,150+k.r()*30,22+k.r()*22,1.8); }],
+    ["Paint dark rocks across one corner, high enough for the lighthouse to stand on.", k => { shape(k,"#2B2D35","#17181D",[130,146,190,74],poly([128,220],[150,196],[178,186],[196,164],[226,154],[262,156],[290,170],[320,176],[320,220])); for (let i = 0; i < 22; i++) dab(k,blend("#3E414B","#565B69",k.r()),184+k.r()*130,176+k.r()*36,18,4,.5-k.r()); }],
+    ["Paint a tall white tower, a little narrower at the top. Add three red stripes and a small dark roof.", k => { const t = poly([228,160],[234,66],[254,66],[260,160]); shape(k,"#F4EFE6","#CFC9C4",[226,64,36,98],t,1.5); clip(k,t,() => [82,110,138].forEach(y => { for (let i = 0; i < 4; i++) dab(k,blend("#BC3C30","#8E2A22",k.r()),244,y+i*3,46,5); })); shape(k,"#3A3D47","#23252C",[226,60,36,8],poly([227,60],[261,60],[261,67],[227,67])); shape(k,"#4A4E5A","#2B2E36",[234,42,20,20],poly([235,44],[253,44],[253,61],[235,61])); shape(k,"#A3342A","#7A241D",[228,26,32,20],poly([230,45],[244,27],[258,45])); }, "When everything is dry, paint three red stripes on the white tower and add a small dark roof."],
+    ["Fill the lamp with bright yellow. Then brush a wide, pale beam out across the water. It's there for anybody who needs it.", k => { k.c.save(); const g = k.c.createLinearGradient(240,0,0,0); g.addColorStop(0,"rgba(255,233,160,.85)"); g.addColorStop(1,"rgba(255,233,160,0)"); k.c.fillStyle = g; k.c.beginPath(); k.c.moveTo(238,50); k.c.lineTo(0,34); k.c.lineTo(0,112); k.c.lineTo(238,56); k.c.fill(); k.c.restore(); glow(k,244,53,26,"255,232,150",.8); shape(k,"#FFE68C","#FFD257",[237,46,14,14],poly([238,47],[250,47],[250,60],[238,60])); }, "Fill the lamp with bright yellow. For the beam, lift a wide, pale strip out of the sky with a clean, damp brush. It's there for anybody who needs it."]
+  ]},
+  {name:"Star over Bethlehem", time:"About 30 minutes", note:"Matthew 2:9-10", colors:[["Dark blue","#16234A"],["White","#FFFFFF"],["Yellow","#F8DC8A"],["Brown","#6B5242"],["Black","#1B1D26"]], steps:[
+    ["Paint the sky dark blue, getting lighter toward the bottom. Use your biggest brush.", k => wash(k,0,220,"#101B3C","#5C70A0"), "Leave a small star of dry white paper near the top. Paint the sky dark blue around it, getting lighter toward the bottom."],
+    ["Paint the star: a long line down, a shorter line across and a small X in the middle, all in pale yellow.", k => { glow(k,206,52,58,"255,238,180",.55); const ray = (x,y,a,l,w) => shape(k,"#FFF5CF","#FFE9A6",[x-l,y-l,l*2,l*2],petal(x,y,a,l,w),a); ray(206,52,1.57,84,5); ray(206,52,-1.57,34,5); ray(206,52,0,32,4.4); ray(206,52,3.14,32,4.4); [.785,2.356,3.927,5.498].forEach(a => ray(206,52,a,15,3)); shape(k,"#FFFDF2","#FFF6D6",[200,46,12,12],oval(206,52,5)); }, "Touch the palest yellow around the white star. Lift a long line down from it with a clean, damp brush."],
+    ["Paint two dark hills along the bottom, one in front of the other.", k => { shape(k,"#2C3A60","#223052",[0,146,320,74],land(178,34,.012,4.2)); shape(k,"#1B2440","#121A30",[0,170,320,50],land(212,40,.011,.4)); }],
+    ["Paint a little town on the hill: small brown boxes with flat tops, all squeezed together. Give one a round roof.", k => TOWN.forEach(([x,y,w,h,d]) => { const c = blend("#7A604C","#4A3A34",k.r()); if (d === 2) shape(k,c,"#3E302B",[x,y-w*.5,w,w*.5+2],cc => { cc.arc(x+w/2,y+1,w*.42,3.14,6.29); cc.closePath(); }); shape(k,c,blend(c,"#1B1D26",.5),[x,y,w,h],poly([x,y],[x+w,y],[x+w,y+h],[x,y+h]),1.5); if (d === 1){ for (let i = 0; i < 40; i++) dab(k,blend("#121A30","#1E2947",k.r()),44+k.r()*224,193+k.r()*7,30,5,(k.r()-.5)*.2); } })],
+    ["Give a few houses a tiny yellow window, and dot in some small stars. Most of the town slept right through it.", k => { TOWN.forEach(([x,y,w,h],i) => { if (i%3 !== 1) shape(k,"#FFDD85","#F6C35A",[x+w*.4,y+7,5,6],poly([x+w*.4,y+7],[x+w*.4+4.5,y+7],[x+w*.4+4.5,y+13],[x+w*.4,y+13])); }); stars(k,46,136,206,52,30); }, "Give a few houses a tiny yellow window. When it's dry, dot in small stars with a white gel pen or thick white paint. Most of the town slept right through it."]
+  ]},
+  {name:"Christmas wreath", time:"About 25 minutes", note:"Makes a good card", colors:[["Dark green","#2F5B3C"],["Yellow","#D9C25A"],["Red","#BE2F2B"],["White","#FFFFFF"]], steps:[
+    ["Cover the paper in creamy white. When it's dry, draw around a cup or a small plate in pencil to get a circle.", k => { wash(k,0,220,"#FAF3E3","#F1E5CE"); k.c.strokeStyle = "rgba(90,90,90,.45)"; k.c.lineWidth = 1.2; k.c.beginPath(); k.c.arc(160,104,64,0,6.29); k.c.stroke(); }, "Leave the paper white. Draw around a cup or a small plate in light pencil to get a circle."],
+    ["Follow the circle with short dark green strokes. Point them all the same way around, like pine needles.", k => { for (let i = 0; i < 230; i++){ const a = i*.0547, d = 64+(k.r()-.5)*26; dab(k,blend("#2F5B3C","#1F4430",k.r()),160+Math.cos(a)*d,104+Math.sin(a)*d,19,3,a+1.57+(k.r() > .5 ? .55 : -.55)); } }],
+    ["Mix in some yellow for a lighter green. Add more strokes on top, but not everywhere.", k => { for (let i = 0; i < 120; i++){ const a = k.r()*6.29, d = 64+(k.r()-.5)*28; dab(k,blend("#5E8C4C","#9DB56A",k.r()),160+Math.cos(a)*d,104+Math.sin(a)*d,15,2,a+1.57+(k.r() > .5 ? .6 : -.6)); } }, "Let it dry a little. Add yellow to your green and put more strokes on top, but not everywhere."],
+    ["Press on small red berries in groups of three. The end of the brush handle makes a perfect dot.", k => [.2,1,2.15,2.95,3.75,4.55,5.4].forEach(a => [[0,0],[8,3],[3,8]].forEach(([dx,dy]) => { const x = 156+Math.cos(a)*64+dx, y = 100+Math.sin(a)*64+dy; shape(k,"#C8352F","#96201E",[x-5,y-5,10,10],oval(x,y,4.4)); k.c.fillStyle = "rgba(255,255,255,.8)"; k.c.beginPath(); k.c.arc(x-1.4,y-1.5,1,0,6.29); k.c.fill(); }))],
+    ["Paint a big red bow at the bottom: two loops, two tails and a knot in the middle.", k => { const y = 168, side = s => { shape(k,"#B92B28","#8C1D1C",[160+(s > 0 ? 0 : -32),y,32,44],poly([160,y],[160+s*30,y+36],[160+s*19,y+35],[160+s*13,y+42]),1); shape(k,"#C93631","#981F1E",[160+(s > 0 ? 0 : -44),y-20,44,40],c => { c.moveTo(160,y); c.bezierCurveTo(160+s*18,y-28,160+s*46,y-22,160+s*42,y); c.bezierCurveTo(160+s*46,y+20,160+s*18,y+16,160,y); }); dab(k,"#8C1D1C",160+s*22,y-1,22,3,s*-.08); }; side(-1); side(1); shape(k,"#D8443D","#A62523",[152,y-8,16,16],oval(160,y,8,7.5)); }]
+  ]},
+  {name:"Snowy pines", time:"About 35 minutes", note:"Quiet and cold", colors:[["Blue","#6F8FB0"],["Pink","#E9BFC4"],["Dark green","#2F4F48"],["White","#FFFFFF"],["Brown","#5A4436"]], steps:[
+    ["Paint the sky pale blue at the top, melting into soft pink. Leave the bottom third for snow.", k => wash(k,0,156,"#A9BFD6","#F6DAD6")],
+    ["Dab a row of faint gray-blue trees far away. Keep them blurry, because it's snowing over there.", k => { for (let i = 0; i < 25; i++) pine(k,i*13.4+(k.r()-.5)*7,112+k.r()*16,42,17,"#A9BACB","#BECAD6"); }],
+    ["Paint the snow white, with a few light blue strokes for the dips.", k => { wash(k,148,220,"#F3F5F9","#FFFFFF"); for (let i = 0; i < 26; i++) dab(k,blend("#C5D5E6","#E4ECF4",k.r()),k.r()*320,158+k.r()*56,56,4,(k.r()-.5)*.16,5); }, "Leave the snow as dry white paper. Add a few watery blue strokes for the dips."],
+    ["Paint four big dark green trees. Start with a point at the top and zigzag down, wider each time.", k => PINES.forEach(([x,t,h,w]) => { for (let i = 0; i < 9; i++) dab(k,"#C2D1E2",x+26+(k.r()-.5)*24,t+h+7+k.r()*5,46,4,.06); dab(k,"#5A4436",x,t+h+3,16,w*.13,1.57); pine(k,x,t,h,w,"#2F4F48","#1D3630"); })],
+    ["Lay white on top of the branches, and dot falling snow everywhere. Listen to how quiet it is.", k => { PINES.forEach(([x,t,h,w]) => { const n = Math.round(h/11); for (let i = 0; i <= n; i++){ const y = t+i/n*h*.94, b = (.06+i/n)*w/2; for (const s of [-1,1]) if (k.r() > .16) dab(k,"#FFFFFF",x+s*b*(.45+k.r()*.35),y-1,b*.75+3,3.4,s*.42,-1); } }); for (let i = 0; i < 80; i++){ k.c.globalAlpha = .7+k.r()*.3; k.c.fillStyle = "#FFFFFF"; k.c.beginPath(); k.c.arc(k.r()*320,k.r()*190,.8+k.r()*1.7,0,6.29); k.c.fill(); } k.c.globalAlpha = 1; }, "Lay thick white paint on top of the branches, or scratch it out with a fingernail while the green is damp. Dot falling snow with a white gel pen."]
+  ]},
+  {name:"Rainbow after the rain", time:"About 25 minutes", note:"Genesis 9:13", colors:[["Red","#D2493F"],["Orange","#E8923A"],["Yellow","#F2CF55"],["Green","#76A85A"],["Blue","#5B8FC0"],["Purple","#8468A8"]], steps:[
+    ["Paint the sky stormy gray-blue at the top and light toward the bottom. The storm is leaving.", k => wash(k,0,220,"#7E93A6","#EAF0EA")],
+    ["Paint the rainbow, one big curve at a time: red on the outside, then orange, yellow, green, blue and purple.", k => ["#D2493F","#E8923A","#F2CF55","#76A85A","#5B8FC0","#8468A8"].forEach((col,i) => { const R = 138-i*9.4; for (let j = 0; j < 9; j++){ k.c.globalAlpha = .5+k.r()*.3; k.c.strokeStyle = blend(col,"#FFFFFF",k.r()*.3); k.c.lineWidth = 1.6+k.r()*1.4; const s = 3.14+k.r()*.06, e = 6.28-k.r()*.06; k.c.beginPath(); k.c.arc(160,192,R-j*1.05+(k.r()-.5)*.8,s,e); k.c.stroke(); } k.c.globalAlpha = 1; }), "Let the sky dry. Paint the rainbow one big curve at a time: red on the outside, then orange, yellow, green, blue and purple. Leave a hair of dry paper between them so they don't run."],
+    ["Paint green hills across the bottom so the rainbow lands behind them.", k => { shape(k,"#8FB36A","#6F9650",[0,148,320,72],land(184,32,.014,2.6)); shape(k,"#6E9650","#4F763A",[0,176,320,44],land(212,30,.012,.2)); }],
+    ["Dab a soft white cloud at each end, right where the rainbow meets the hills.", k => [[30,158],[290,156]].forEach(([x,y]) => { for (let i = 0; i < 46; i++){ const a = k.r()*6.29, d = Math.sqrt(k.r()); dab(k,blend("#FFFFFF","#D6DFE5",Math.max(0,Math.sin(a))*k.r()),x+Math.cos(a)*d*36,y+Math.sin(a)*d*15,18,9,(k.r()-.5)*.6,-3); } }), "Dab the ends of the rainbow with a damp tissue while they're still wet. That makes the clouds."],
+    ["Dot a few red and yellow flowers on the closest hill. God said the rainbow is his promise, so he's the one keeping it.", k => { for (let i = 0; i < 44; i++){ const x = k.r()*320, y = 200+k.r()*18; dab(k,["#D2493F","#F2CF55","#FFFFFF","#E58FA0"][i%4],x,y,4.5,4,k.r()*3); } for (let i = 0; i < 30; i++) dab(k,"#3F652F",k.r()*320,210+k.r()*8,12,1.4,-1.57+(k.r()-.5)*.5,2); }]
+  ]},
+  {name:"Lilies of the field", time:"About 40 minutes", note:"Matthew 6:28-29", colors:[["White","#FFFFFF"],["Pink","#E3A3AE"],["Green","#6E8F4E"],["Dark green","#3F6142"],["Yellow","#E9B93A"]], steps:[
+    ["Cover everything in soft, blurry greens, darker at the bottom. Nothing needs an edge yet.", k => { wash(k,0,220,"#D3E0BE","#6F9560"); for (let i = 0; i < 90; i++){ const y = k.r()*220; dab(k,blend(blend("#D3E0BE","#6F9560",y/220),k.r() > .5 ? "#F3F6DC" : "#48703F",k.r()*.2),k.r()*320,y,46,20,(k.r()-.5)*1.2,6); } }, "Pencil in three big flowers with six petals each, and keep them dry. Cover the rest in soft, blurry greens, darker at the bottom."],
+    ["Pull long, thin leaves up from the bottom, light ones and dark ones. Let them cross.", k => { for (let i = 0; i < 36; i++) dab(k,blend("#3F6142","#8FAE62",k.r()),k.r()*320,186+k.r()*20,84+k.r()*40,4,-1.57+(k.r()-.5)*.6,(k.r()-.5)*18); LILIES.forEach(([x,y]) => dab(k,"#4F7340",x,y+70,140,4.5,1.57,3)); }],
+    ["Paint three white flowers. Each one has six long, pointed petals, like a star.", k => LILIES.forEach(([x,y,s,o]) => { for (const m of [0,1]) for (let i = 0; i < 3; i++){ const a = o+m*1.047+i*2.094; shape(k,m ? "#FFFDF8" : "#EFEDE4",m ? "#EBE6DC" : "#D5D6C8",[x-46*s,y-46*s,92*s,92*s],petal(x,y,a,45*s,15*s),a); } }), "Leave the petals as white paper. Shade a few edges with watery gray-green so each petal shows."],
+    ["Mix white with a little pink. Pull one thin stroke from the middle of each petal toward the tip.", k => LILIES.forEach(([x,y,s,o]) => { for (let i = 0; i < 6; i++){ const a = o+i*1.047; dab(k,blend("#E3A3AE","#F3CDD2",k.r()*.6),x+Math.cos(a)*19*s,y+Math.sin(a)*19*s,28*s,2.6*s,a); } }), "Mix a watery pink. Pull one thin stroke from the middle of each petal toward the tip."],
+    ["Touch green in the middle of each flower and add a few yellow dots around it. They never worried about what to wear.", k => LILIES.forEach(([x,y,s,o]) => { shape(k,"#A9C26E","#7E9C4C",[x-6,y-6,12,12],oval(x,y,5*s)); for (let i = 0; i < 6; i++){ const a = o+.52+i*1.047, X = x+Math.cos(a)*14*s, Y = y+Math.sin(a)*14*s; dab(k,"#A9B86E",(x+X)/2,(y+Y)/2,11*s,1.2,a); dab(k,"#D9992A",X,Y,6*s,3.4*s,a+1.57); } })]
+  ]},
+  {name:"Patchwork of colors", time:"About 20 minutes", note:"No picture, so nothing to get wrong", colors:[["Any three you like","#4F8299"],["Another","#E0885A"],["Another","#F0C24B"],["White","#FFFFFF"]], steps:[
+    ["Pick three colors you like. Paint a row of loose squares across the top, taking turns. Leave a little gap between them.", k => patch(k,0,i => QUILT[i%3]), "Pick three colors you like. Paint a row of loose squares across the top, taking turns. Leave a dry gap between them so they don't run."],
+    ["Mix white into each color. Paint the next row a little lighter.", k => patch(k,1,i => blend(QUILT[(i+1)%3],"#FFFFFF",.42)), "Add a lot more water to each color. Paint the next row lighter."],
+    ["For the third row, mix two of your colors together. Use whatever you get.", k => patch(k,2,i => blend(QUILT[i%3],QUILT[(i+1)%3],.5))],
+    ["For the last row, pick your favorite squares so far and paint them again.", k => patch(k,3,i => [QUILT[0],blend(QUILT[2],"#FFFFFF",.42),blend(QUILT[1],QUILT[2],.5),QUILT[1],blend(QUILT[0],"#FFFFFF",.42),QUILT[2]][i])],
+    ["When it's dry, add something small inside a few squares: a dot, a stripe, a leaf. Leave the others empty. They're allowed to rest.", k => { const at = (c,r) => [34+c*50.4,33+r*51.3]; [[0,0],[3,1],[5,2],[2,3]].forEach(([c,r]) => { const [x,y] = at(c,r); shape(k,"#FFF9EC","#F2E6CC",[x-9,y-9,18,18],oval(x,y,8.5)); }); [[2,0],[4,3],[1,2]].forEach(([c,r]) => { const [x,y] = at(c,r); for (let i = -1; i < 2; i++) dab(k,"#2F5566",x,y+i*10,30,2.6); }); [[4,1],[0,2],[5,0]].forEach(([c,r]) => { const [x,y] = at(c,r); dab(k,"#3E5F3A",x,y,30,1.6,-.8); for (const s of [-1,1]) for (let i = 0; i < 3; i++) shape(k,"#5E8250","#3E5F3A",[x-20,y-20,40,40],petal(x-8+i*7,y+8-i*7,-.8+s*.9,11,3.4)); }); }]
+  ]},
+  {name:"Little row of houses", time:"About 35 minutes", note:"Paint them any color you want", colors:[["Red","#C2564A"],["Yellow","#E9BE5A"],["Blue","#5F8FA8"],["Green","#7E9E6E"],["White","#FFFFFF"],["Black","#2D2B2A"]], steps:[
+    ["Paint a pale sky, and a strip of green along the bottom.", k => { wash(k,0,176,"#BCD8E2","#F8EEDC"); wash(k,176,220,"#9DB87A","#6E9254"); }],
+    ["Paint five tall boxes side by side, each one a different color and a different height.", k => HOMES.forEach(([x,w,h,col]) => shape(k,col,blend(col,"#2D2B2A",.28),[x,184-h,w,h],poly([x,184],[x+.8,184-h],[x+w-.6,184-h+1],[x+w,184]),1.57)), "Paint five tall boxes, each one a different color and height. Leave a thin dry line between them so they don't run together."],
+    ["Give each one a roof. Triangles are easy. Make them darker than the houses.", k => HOMES.forEach(([x,w,h,col],i) => { const y = 184-h, r = blend(["#6B4A3A","#4E5B66","#7A4438","#565049","#6B4A3A"][i],"#2D2B2A",.1); shape(k,r,blend(r,"#1D1B1A",.5),[x-5,y-32,w+10,34],i%2 ? poly([x-4,y+2],[x+6,y-20],[x+w-6,y-20],[x+w+4,y+2]) : poly([x-4,y+2],[x+w/2,y-30],[x+w+4,y+2])); })],
+    ["Add doors and windows. Use white or pale yellow for the windows, so it looks like people are home.", k => HOMES.forEach(([x,w,h],i) => { const y = 184-h, win = (a,b) => { shape(k,"#FFF1BF","#F8DB8C",[a,b,11,14],poly([a,b],[a+11,b],[a+11,b+14],[a,b+14])); k.c.strokeStyle = "#5A4A3E"; k.c.lineWidth = 1.1; k.c.strokeRect(a,b,11,14); k.c.beginPath(); k.c.moveTo(a+5.5,b); k.c.lineTo(a+5.5,b+14); k.c.moveTo(a,b+7); k.c.lineTo(a+11,b+7); k.c.stroke(); }; for (let yy = y+12; yy < 184-44; yy += 26){ win(x+w*.25-5.5,yy); win(x+w*.75-5.5,yy); } const d = ["#3F5F72","#8E3E34","#EFE6D2","#6A4A32","#2F5566"][i]; shape(k,d,blend(d,"#1D1B1A",.4),[x+w/2-7,158,14,26],c => { c.moveTo(x+w/2-7,184); c.lineTo(x+w/2-7,164); c.quadraticCurveTo(x+w/2,153,x+w/2+7,164); c.lineTo(x+w/2+7,184); c.closePath(); },1.57); }), "Leave the windows as dry paper, or add them with thick white paint. Then paint the doors."],
+    ["Add a chimney with a curl of smoke and a few dabs of green for bushes. Every house has its own door, and its own people inside.", k => { shape(k,"#8A5444","#5F372C",[84,50,11,20],poly([85,52],[94,52],[94,72],[85,72])); for (let i = 0; i < 4; i++){ k.c.globalAlpha = .5; k.c.strokeStyle = "#FFFFFF"; k.c.lineCap = "round"; k.c.lineWidth = 3; k.c.beginPath(); for (let y = 48; y > 10; y -= 3) k.c.lineTo(90+Math.sin(y*.14)*6+(48-y)*.3+(i-1.5)*1.7,y); k.c.stroke(); } k.c.globalAlpha = 1; [14,70,128,190,250,304].forEach(x => { for (let i = 0; i < 16; i++) dab(k,blend("#4F7340","#86A65A",k.r()),x+(k.r()-.5)*20,184+(k.r()-.5)*11,8,6,k.r()*3,2); }); }]
+  ]},
+  {name:"The empty tomb", time:"About 40 minutes", note:"Luke 24:2-6", colors:[["Yellow","#F8D98A"],["Orange","#EBA36E"],["Brown","#8E7A66"],["Gray","#A79C8C"],["Green","#6E8F4E"],["White","#FFFFFF"]], steps:[
+    ["Paint an early morning sky, soft orange melting into pale yellow. Paint the ground green.", k => { wash(k,0,170,"#EBA077","#FCEBB8"); wash(k,166,220,"#8FA962","#5F7F45"); }],
+    ["Paint one big, round hill of gray-brown rock.", k => { const p = c => { c.moveTo(18,186); c.bezierCurveTo(28,120,74,62,146,56); c.bezierCurveTo(222,48,284,98,302,186); c.closePath(); }; shape(k,"#A59885","#83735F",[18,52,286,136],p,.5); clip(k,p,() => { for (let i = 0; i < 40; i++) dab(k,blend("#BDB19C","#74665A",k.r()),30+k.r()*264,66+k.r()*116,34,4,(k.r()-.5)*1.4,5); }); }],
+    ["Paint a doorway in the rock, pale yellow in the middle and gold at the edges. The light is coming from inside.", k => { const d = m => c => { c.moveTo(112-m,188); c.lineTo(112-m,132); c.bezierCurveTo(112-m,96-m,172+m,96-m,172+m,132); c.lineTo(172+m,188); c.closePath(); }; shape(k,"#6A5B4C","#4E4238",[102,94,80,94],d(6)); shape(k,"#F6CF7C","#EDB95E",[110,102,64,86],d(0),1.57); clip(k,d(0),() => { glow(k,142,152,46,"255,252,232",1); }); }, "Leave the middle of the doorway as white paper. Paint pale yellow around it, then gold at the edges, then dark brown for the rock."],
+    ["Paint a big round stone next to the door. It has already been rolled away.", k => { for (let i = 0; i < 12; i++) dab(k,"#57683C",222+(k.r()-.5)*50,192+(k.r()-.5)*5,48,4); shape(k,"#54483D","#463B31",[176,108,94,90],oval(225,154,41)); shape(k,"#C3B59E","#988974",[180,110,82,84],oval(221,152,39),.8); for (let i = 0; i < 9; i++) dab(k,"#E0D5BF",204+(k.r()-.5)*18,130+k.r()*14,20,3,-.7,-4); }],
+    ["Brush some yellow light on the ground in front of the door, and dot in white flowers. He isn't here. He's alive.", k => { for (let i = 0; i < 26; i++) dab(k,blend("#FBE7A4","#D9CE7E",k.r()),142+(k.r()-.5)*(50+i*2.4),189+i*1.1,34,3); for (let i = 0; i < 30; i++){ const x = i%2 ? k.r()*106 : 214+k.r()*104, y = 194+k.r()*22; dab(k,"#4A6B35",x,y+5,9,1.4,-1.57); for (let j = 0; j < 4; j++) dab(k,"#FFFFFF",x+Math.cos(j*1.57)*2.2,y+Math.sin(j*1.57)*2.2,3.6,2.6,j*1.57); dab(k,"#F0C24B",x,y,2,2); } }, "Brush some yellow light on the ground in front of the door. Add white flowers with a gel pen or thick white paint. He isn't here. He's alive."]
   ]}
 ];
-/* easy ones first; the numbers are places in the list above */
-const EASEL_ORDER = [10,5,0,6,7,1,9,2,3,4,8];
+/* the numbers are places in the list above, so new paintings always go at the end of it */
+const EASELS = {
+  all:["All",[10,5,18,6,11,12,7,0,14,19,13,23,1,21,15,16,24,20,9,2,17,3,8,22,4,25]],
+  quick:["Easy",[10,12,13,23,5,11,19,21]],
+  outside:["Outdoors",[11,0,1,14,16,15,2,20,6]],
+  home:["Home",[5,13,12,7,24,3]],
+  bible:["Bible",[18,21,9,2,22,17,4,8,25]],
+  winter:["Christmas",[18,19,6,20]]
+};
+let easelSet = "all";
 const SETUP = {
   acrylic:[["Your paints, and a paper plate to mix on.","Two jars of water: one to wash the brush, one to keep clean.","Paper or a canvas. Tape paper down at the edges.","Paper towels, and a shirt you don't mind ruining."],
     ["Wash your brushes with soap and water before the paint dries on them.","Lay them flat to dry, so water doesn't run into the handle.","Wipe leftover paint into the trash, not down the sink."]],
   water:[["Your paints, and a white plate to mix on.","Two jars of water: one to wash the brush, one to keep clean.","Watercolor paper. Ordinary paper wrinkles.","Paper towels, for lifting out a color you don't want."],
     ["Rinse the brushes and smooth the tips into a point.","Let the paints dry before you close the lid.","Leave the paper taped down until it's completely dry."]],
+  gouache:[["Your paints, and a plate to mix on.","Two jars of water: one to wash the brush, one to keep clean.","Thick paper, taped down at the edges.","Paper towels."],
+    ["Wash the brushes with water and a little soap.","Close the tubes tightly. Gouache dries out quickly.","Keep the finished painting dry, because one drop of water can leave a mark."]],
   oil:[["A cover for the table, because oil paint doesn't wash out of cloth.","An open window.","A canvas or primed board, your paints and something flat to mix on.","Paper towels, and thinner in a jar with a lid."],
     ["Wipe the brushes, rinse them in thinner, then wash them with soap and warm water.","Close the jar. Thinner never goes down the sink.","Put the painting somewhere nobody will touch it for a week or more."]],
   unsure:[["Your paints, and a paper plate to mix on.","Paper or a canvas.","A jar of water and some paper towels.","A shirt you don't mind ruining."],
@@ -1406,14 +1546,17 @@ const SETUP = {
 const MEDIUM = {
   acrylic:["Acrylic",["It dries in minutes, so squeeze out a little at a time.","Made a mark you don't like? Let it dry and paint over it, or leave it.","Rest your brushes in water while you work, then wash them with soap. Dried acrylic ruins a brush."]],
   water:["Watercolor",["Go from light to dark. The white of the paper is your white paint.","Let one layer dry before the next, unless you want the colors to run together.","Tape the paper down at the edges so it dries flat."]],
+  gouache:["Gouache",["It mixes with water like watercolor, but you can't see through it. Light colors can go on top of dark ones.","Add just enough water to make it smooth, like cream.","Dry paint wakes up again when it gets wet. Put the second layer on lightly and don't scrub."]],
   oil:["Oil",["It stays wet for days, so there's no rush. Wait a few days between steps, or paint very gently over the wet layer.","Open a window, especially if you use thinner.","Rags with oil on them can heat up and catch fire by themselves. Never leave them in a pile. Spread them flat outside to dry before you throw them out."]],
   unsure:["Not sure",["The tube or the box will say. Many beginner sets are acrylic.","If the label says to clean up with thinner, it's oil. If it says soap and water, it's probably acrylic or watercolor.","Come back and pick one, and the steps will match your paint."]]
 };
 const MOODS = {
-  worried:["Worried",["Paint your worry as weather. Then paint the sky the morning after.","Write the worry on the page in pencil. Then paint over it until you can't read it.","Cover a whole page in one color, as slowly as you can.","Paint a pair of open hands. Simple shapes are fine.","Close your eyes and paint for one minute. Then turn whatever you made into a garden."]],
-  tired:["Tired",["Paint a row of small squares, each one a little lighter than the last.","Paint your cup of tea or coffee before you drink it.","Put two colors next to each other and watch what happens where they meet.","Paint five leaves. No branches, only leaves."]],
-  happy:["Happy",["Paint something in your kitchen in colors it isn't.","Paint a bunch of flowers as blobs, then add stems at the end.","Paint the best meal you ever had with people you love.","Make a small card for someone, with one flower on the front."]],
-  praying:["Prayerful",["Read Psalm 23 and paint the still waters.","Paint a color for each person you're praying for, side by side.","Paint a single candle in a dark room.","Paint a sunrise and thank God for one thing with each color.","Paint a cross with flowers growing around the bottom."]]
+  worried:["Worried",["Paint your worry as weather. Then paint the sky the morning after.","Write the worry on the page in pencil. Then paint over it until you can't read it.","Cover a whole page in one color, as slowly as you can.","Paint a pair of open hands. Simple shapes are fine.","Close your eyes and paint for one minute. Then turn whatever you made into a garden.","Paint a stone for each worry you have today. Then paint deep water over them.","Paint one slow circle inside another until the page is full.","Paint a tiny boat on a very big, calm sea.","Paint a bird asleep in its nest."]],
+  tired:["Tired",["Paint a row of small squares, each one a little lighter than the last.","Paint your cup of tea or coffee before you drink it.","Put two colors next to each other and watch what happens where they meet.","Paint five leaves. No branches, only leaves.","Paint the view from your chair without getting up.","Fill a page with dots and stop when your cup is empty.","Paint a pillow, a blanket or anything soft.","Paint the sky outside right now. It only takes two colors."]],
+  happy:["Happy",["Paint something in your kitchen in colors it isn't.","Paint a bunch of flowers as blobs, then add stems at the end.","Paint the best meal you ever had with people you love.","Make a small card for someone, with one flower on the front.","Paint the sound of a song you love. Let your brush move with it.","Paint a bowl of fruit and make every piece the wrong color.","Paint confetti. Go ahead and use every color you own.","Paint a bird you'd like to see at the window."]],
+  praying:["Prayerful",["Read Psalm 23 and paint the still waters.","Paint a color for each person you're praying for, side by side.","Paint a single candle in a dark room.","Paint a sunrise and thank God for one thing with each color.","Paint a cross with flowers growing around the bottom.","Paint a loaf of bread and a cup.","Paint the word PEACE in big letters and fill each one with a different color.","Paint one path going through hills. You don't have to paint where it ends.","Paint a lamp and the light around it. Psalm 119:105."]],
+  missing:["Missing someone",["Paint their favorite flower.","Paint a place you went together. It doesn't have to look right for you to know where it is.","Paint two cups on a table.","Paint their favorite color all over the page, then add yours next to it.","Paint a small light in a big blue evening."]],
+  cross:["Frustrated",["Put on red and orange with the biggest brush you have. Press hard. It's only paper.","Paint a storm. When you're ready, paint a strip of clear sky along the bottom.","Paint stripes, as fast as you can, until you feel like slowing down.","Paint what you wish you could say, in a color. Nobody else has to know what it means.","Paint a mess on purpose. Let it dry, then find a shape in it and outline that."]]
 };
 const PAINT_RULES = [
   "Leave one mark you don't like.",
@@ -1422,9 +1565,16 @@ const PAINT_RULES = [
   "Use the biggest brush you have for the whole thing.",
   "Don't show it to anybody unless you want to.",
   "Pick your colors in ten seconds.",
-  "Paint it once. No starting over."
+  "Paint it once. No starting over.",
+  "Let one color run into another and see what it does.",
+  "Hold the brush by the far end today.",
+  "Use only two colors and white.",
+  "Leave some of the paper empty.",
+  "Put on some music and stop when it stops.",
+  "Paint the background last.",
+  "Say one kind thing about it before you put the brush down."
 ];
-const TUBES = {red:["Red","#C8352B"],yellow:["Yellow","#F4C430"],blue:["Blue","#2A5CAA"],white:["White","#FAFAF7"],black:["Black","#1F1F21"]};
+const TUBES = {red:["Red","#C8352B"],yellow:["Yellow","#F4C430"],blue:["Blue","#2A5CAA"],white:["White","#FAFAF7"],black:["Black","#1F1F21"],brown:["Brown","#6B4327"]};
 const MIXES = {
   "red+yellow":["Orange","#E5792B","Start with the yellow and add red a little at a time. Red takes over quickly."],
   "blue+yellow":["Green","#4C8C4A","Start with the yellow. For a softer, more natural green, add a tiny bit of red."],
@@ -1435,12 +1585,17 @@ const MIXES = {
   "black+red":["Deep maroon","#5B1F1F","Use only a speck of black."],
   "black+yellow":["Olive green","#6F6A2C","Surprising, but true. It's lovely for leaves and shadows on grass."],
   "black+blue":["Navy","#1B2C4A","Good for night skies and deep water."],
-  "black+white":["Gray","#8E9092","Add a little blue to it for stormy clouds."]
+  "black+white":["Gray","#8E9092","Add a little blue to it for stormy clouds."],
+  "blue+brown":["Soft black","#2E2D33","It looks gentler than black from a tube. Add more blue for night, or more brown for wood."],
+  "brown+red":["Brick red","#8A3627","Good for barns, flower pots and fall leaves."],
+  "brown+white":["Tan","#C4A585","Good for sand and paper bags. For skin, add a tiny bit of red and yellow, then go lighter or darker from there."],
+  "brown+yellow":["Golden brown","#B07F2C","Good for wheat, honey and toast."],
+  "black+brown":["Dark brown","#35241A","Good for tree trunks and rich soil."]
 };
 
-function drawPainting(cv, p, upto){
-  cv.width = 640; cv.height = 440;
-  const c = cv.getContext("2d"); c.scale(2,2); c.fillStyle = "#FBF8F0"; c.fillRect(0,0,320,220);
+function drawPainting(cv, p, upto, size = 2){
+  cv.width = 320*size; cv.height = 220*size;
+  const c = cv.getContext("2d"); c.scale(size,size); c.fillStyle = "#FBF8F0"; c.fillRect(0,0,320,220);
   for (let i = 0; i <= upto && i < p.steps.length; i++){ c.save(); p.steps[i][1]({c, r:seeded(31+i*7)}); c.restore(); }
 }
 const stepWords = (p,i) => (data.art.medium === "water" && p.steps[i][2]) || p.steps[i][0];
@@ -1451,10 +1606,13 @@ function paintAlong(focus){
   const box = $("along"), a = data.art, p = PAINTINGS[a.p];
   awake(p && a.s < p.steps.length && view === "paint" ? 30*60e3 : 0);
   if (!p){
+    const set = EASELS[easelSet][1], most = allEasels || easelSet !== "all" ? 99 : 6;
     box.replaceChildren(el("h2",{},"Follow along, step by step"), el("p",{class:"quiet"}, "Pick one. Each has five steps, with a picture for every step."),
-      el("div",{class:"easels"}, EASEL_ORDER.slice(0,allEasels ? 99 : 6).map(i => { const q = PAINTINGS[i], cv = el("canvas",{"aria-hidden":"true"}); drawPainting(cv,q,9);
-        return el("button",{type:"button",on:{click(){ setArt({p:i,s:0}); paintAlong(true); }}}, cv, el("strong",{},q.name), el("small",{}, q.note || q.time)); })),
-      ...(allEasels ? [] : [el("div",{class:"row"}, btn("Show "+(EASEL_ORDER.length-6)+" more", () => { allEasels = true; paintAlong(); const b = box.querySelectorAll(".easels button")[6]; if (b) b.focus({preventScroll:true}); }))]),
+      pills("easel","What sounds good?", Object.entries(EASELS).map(([k,v]) => [k,v[0]]), easelSet, v => { easelSet = v; allEasels = false; paintAlong(); $("easel-"+v).focus({preventScroll:true}); }),
+      el("div",{class:"easels"}, set.slice(0,most).map(i => { const q = PAINTINGS[i], cv = el("canvas",{"aria-hidden":"true"}); drawPainting(cv,q,9,1.25);
+        return el("button",{type:"button",on:{click(){ setArt({p:i,s:0}); paintAlong(true); }}}, cv, el("strong",{},q.name), el("small",{}, easelSet === "quick" || !q.note ? q.time : q.note)); })),
+      el("div",{class:"row"}, set.length > most ? btn("Show "+(set.length-most)+" more", () => { allEasels = true; paintAlong(); const b = box.querySelectorAll(".easels button")[6]; if (b) b.focus({preventScroll:true}); }) : null,
+        btn("Pick one for me", () => { const l = set.filter(i => i !== 10); setArt({p:l[Math.floor(Math.random()*l.length)],s:0}); paintAlong(true); })),
       pills("medium","What kind of paint do you have?", Object.entries(MEDIUM).map(([k,v]) => [k,v[0]]), a.medium, v => { setArt({medium:v}); paintTips(); }));
   } else {
     const last = p.steps.length, done = a.s >= last, s = Math.min(a.s,last-1), cv = el("canvas",{class:"canvas",role:"img","aria-label":done ? "The finished painting: "+p.name : p.name+" after step "+(s+1)});
@@ -1511,6 +1669,56 @@ function openPic(file, max){
     im.onerror = () => { URL.revokeObjectURL(u); no(new Error("picture")); }; im.src = u; });
 }
 const shrink = file => openPic(file,1000).then(cv => cv.toDataURL("image/jpeg",.84));
+
+/* ---------- a page of words to copy ---------- */
+const VERSE_PAGES = ["Psalm 46:10","Psalm 56:3","1 Peter 5:7","Psalm 118:24","Exodus 14:14","2 Corinthians 12:9","Psalm 46:1","Proverbs 3:5","Psalm 23:1-2","Luke 2:10"];
+const LETTERS = ["Rule light pencil lines and write the words in pencil first. Start from the middle of each line and work outward, so it stays centered.", "Go over the letters with your thinnest brush, or a marker. Start at the top so your hand doesn't smudge them. Wobbly letters are fine. They show a person made it."];
+const LOOKS = {
+  sunrise:{name:"Sunrise", ink:"#1D3C4B", paint:k => { wash(k,0,250,"#BFDCE4","#FBEFC9"); wash(k,250,448,"#FBEBBE","#F3BC90"); glow(k,160,392,120,"255,247,214",.95); shape(k,"#FFF4CB","#FFE59B",[116,350,88,60],oval(160,396,42)); shape(k,"#8FA9A8","#6F8F92",[0,380,320,68],pageHill(408,30,.016,.8)); shape(k,"#54787F","#3C5E67",[0,404,320,44],pageHill(438,32,.013,3)); },
+    steps:["Paint the whole page: soft blue at the top, pale yellow in the middle, peach at the bottom.","Add a half circle for the sun and two low hills along the bottom edge. Let everything dry completely."]},
+  leaves:{name:"Leaves", ink:"#2C4630", paint:k => { wash(k,0,448,"#FBF6E9","#F4EBD6"); for (const [y,d] of [[46,1],[402,-1]]){ for (let i = 0; i < 13; i++) dab(k,"#6B7F4E",28+i*22,y+Math.sin(i/12*3.14)*-14*d,28,2.2,(i-6)*.045*d); for (let i = 0; i < 25; i++){ const x = 24+i*11.3, yy = y+Math.sin(i/24*3.14)*-14*d, a = (i%2 ? -1 : 1)*(.95+k.r()*.3)+(i > 12 ? 3.14 : 0), c = blend("#5F8250","#A9B86E",k.r()); shape(k,c,blend(c,"#2C4630",.45),[x-26,yy-26,52,52],petal(x,yy,a,22+k.r()*6,6.5),a); } } },
+    steps:["Leave the paper plain, or brush on a thin coat of cream and let it dry.","Paint a thin, curved stem across the top and another across the bottom. Press leaves along both sides of each one."]},
+  flowers:{name:"Flowers", ink:"#4A2C46", paint:k => { wash(k,0,448,"#FDF6EC","#FAEBDD"); [[40,40,1],[280,408,-1]].forEach(([X,Y,d]) => { [[62,4,.35],[8,60,.8],[96,-10,.3],[-14,100,1.5]].forEach(([dx,dy,a]) => shape(k,"#7C9A62","#56763F",[X+dx*d-36,Y+dy*d-36,72,72],petal(X+dx*d,Y+dy*d,(d > 0 ? 0 : 3.14)+a,34,9),.6)); [[0,0,25,"#DE7F8C"],[50,-8,20,"#F0C24B"],[-6,50,21,"#8A6BA8"],[88,-12,14,"#E9A3A9"],[-12,90,14,"#F0C24B"]].forEach(([dx,dy,r,col]) => { const x = X+dx*d, y = Y+dy*d; for (let i = 0; i < 17; i++){ const a = i*.74+k.r()*.4; dab(k,blend(col,i%3 ? "#FFFFFF" : "#5A2F45",k.r()*.34),x+Math.cos(a)*r*.52,y+Math.sin(a)*r*.52,r*1.05,r*.62,a,3); } shape(k,"#7A3B4C","#52222F",[x-6,y-6,12,12],oval(x,y,r*.22)); }); }); },
+    steps:["Leave the paper plain, or brush on a thin coat of cream and let it dry.","Paint loose, round flowers in two opposite corners. Tuck a few green leaves in around them."]},
+  night:{name:"Starry night", ink:"#FFF6DA", paint:k => { wash(k,0,448,"#111C3D","#46598A"); for (let i = 0; i < 120; i++){ const y = k.r()*k.r()*420; k.c.globalAlpha = .35+k.r()*.55; k.c.fillStyle = "#FFFBEA"; k.c.beginPath(); k.c.arc(k.r()*320,y < 70 || y > 340 ? y : y*.2,.6+k.r()*1.3,0,6.29); k.c.fill(); } k.c.globalAlpha = 1; shape(k,"#1B2749","#111A33",[0,392,320,56],pageHill(430,36,.014,1.2)); for (const x of [34,58,266,292]) pine(k,x,376+(x%5)*3,46,22,"#16213F","#0D152B"); },
+    steps:["Paint the whole page dark blue, a little lighter toward the bottom. Let it dry completely.","Add a dark hill and some small stars. Keep the middle empty for the words, which look best in white or pale yellow."]}
+};
+const pageHill = (y,amp,f,p) => c => { ridge(y,amp,f,p)(c); c.lineTo(320,448); c.lineTo(0,448); c.closePath(); };
+let verseAt = new Date().getMonth() === 11 ? VERSE_PAGES.length-1 : 0, verseLook = "sunrise", verseOwn = "";
+function drawVerse(cv, text, ref, look){
+  const L = LOOKS[look]; cv.width = 640; cv.height = 896; const c = cv.getContext("2d"); c.scale(2,2);
+  c.save(); L.paint({c, r:seeded(17)}); c.restore();
+  const wrap = w => { const out = []; let line = ""; for (const x of text.split(/\s+/)){ const n = line ? line+" "+x : x; if (line && c.measureText(n).width > w){ out.push(line); line = x; } else line = n; } out.push(line); return out; };
+  let size = 38, lines, room = look === "flowers" ? 176 : 232, wide = look === "flowers" ? 214 : 252;
+  for (;; size--){ c.font = "400 "+size+"px 'Averia Serif Libre', Georgia, serif"; lines = wrap(wide); if (size <= 12 || (lines.length*size*1.36 <= room && lines.every(l => c.measureText(l).width <= wide+4))) break; }
+  for (let w = wide; w > 80; w -= 6){ const l = wrap(w); if (l.length > lines.length || l.some(x => c.measureText(x).width > w)) break; lines = l; }
+  const lh = size*1.36, top = 212-(lines.length-1)*lh/2; c.textAlign = "center"; c.textBaseline = "alphabetic";
+  lines.forEach((l,i) => { const y = top+i*lh+size*.3, w = c.measureText(l).width/2+10; c.strokeStyle = L.ink; c.globalAlpha = .22; c.lineWidth = .8; c.beginPath(); c.moveTo(160-w,y+2.5); c.lineTo(160+w,y+2.5); c.stroke(); c.globalAlpha = 1; c.fillStyle = L.ink; c.fillText(l,160,y); });
+  if (ref){ c.font = "400 15px 'Averia Serif Libre', Georgia, serif"; c.fillText(ref,160,top+lines.length*lh+8); }
+}
+function paintVerse(){
+  const cv = el("canvas",{class:"study",role:"img"}), steps = el("ol",{class:"how"}), next = btn("Another verse", () => { verseAt = (verseAt+1)%VERSE_PAGES.length; verseOwn = own.value = ""; draw(); });
+  const own = el("input",{type:"text",id:"verseOwn",maxLength:120,autocomplete:"off",placeholder:"Jesus is here",on:{input(){ verseOwn = own.value; draw(); }}}); own.value = verseOwn;
+  const draw = () => { const mine = verseOwn.trim(), ref = VERSE_PAGES[verseAt], text = mine || verse(ref); drawVerse(cv,text,mine ? "" : ref,verseLook); cv.setAttribute("aria-label","A page to copy. It says: "+text+(mine ? "" : " "+ref));
+    steps.replaceChildren(...[...LOOKS[verseLook].steps,...LETTERS].map((x,i) => el("li",{}, el("span",{},String(i+1)), el("div",{}, x+(i === 3 && verseLook === "night" ? " A white gel pen works well here." : ""))))); };
+  $("verseBox").replaceChildren(cv, el("div",{class:"row"}, next), pills("look","What goes around it?", Object.entries(LOOKS).map(([k,v]) => [k,v.name]), verseLook, v => { verseLook = v; draw(); }),
+    el("div",{class:"field"}, el("label",{for:"verseOwn",class:"quiet",style:{display:"block",marginBottom:"10px"}}, "Or write your own words"), own), steps);
+  draw(); if (document.fonts && document.fonts.load) document.fonts.load("400 30px 'Averia Serif Libre'").then(draw).catch(() => {});
+}
+$("dVerse").addEventListener("toggle", () => { const p = PAINTINGS[data.art.p]; if ($("dVerse").open) awake(30*60e3); else if (!p || data.art.s >= p.steps.length) awake(0); });
+const MAKES = [
+  ["A bookmark","Cut a strip of thick paper, about two inches wide and six inches long. Brush on one loose color and let it dry. Then paint a single leaf or flower near the top."],
+  ["A painted stone","Wash a smooth stone and let it dry. Paint it one color, then add one word, like “peace.” Set it by the door or in the garden."],
+  ["A thank-you card","Fold thick paper in half and paint one flower on the front. Inside, write one thing you're thankful to that person for."],
+  ["Prayer cards","Paint a few small cards, each one a different color. Write one name on the back of each. Pick one up in the morning and pray for that person."],
+  ["Gift tags","Paint a whole sheet of thick paper any way you like. When it's dry, cut it into tags and punch a hole in each one."],
+  ["Wrapping paper","Roll out plain brown paper and cover it with white dots, stars or little trees. Let it dry flat before you use it."],
+  ["An ornament","Paint a flat wooden circle on both sides. A snowy tree or one gold star is enough. Add the year on the back and tie on a ribbon."],
+  ["A flower pot","Use a clean, dry clay pot. Paint only the outside, and let it dry for a day before you put a plant in it."]
+];
+function paintMakes(){
+  $("makesBox").replaceChildren(el("ul",{class:"makes"}, MAKES.map(([n,x]) => el("li",{}, el("h3",{},n), el("p",{},x)))), el("p",{class:"quiet",style:{marginTop:"10px"}}, "Acrylic is best for stone, wood and clay, because the others can wash or rub off. Any paint works on paper, though oil needs a coat of primer first."));
+}
 
 /* ---------- a photo made simple enough to paint. It is never saved or sent anywhere. ---------- */
 let studyPic = null, studyMode = "shapes", studyNote = "";
@@ -1603,7 +1811,7 @@ function openPicture(x){
     el("button",{type:"button",class:"link",on:{async click(e){ if (dropping !== x.id){ dropping = x.id; e.target.textContent = "Tap again to remove this painting"; return; } artNote = ""; try { await artStore("readwrite", s => s.delete(x.id)); } catch(err){} closePicture(); }}}, "Remove this painting"));
   if (!pdlg.open) pdlg.showModal(); pdlg.scrollTop = 0; $("pHead").focus({preventScroll:true});
 }
-function renderPaint(){ artNote = ""; dropping = null; paintAlong(); paintIdea(); paintRule(); paintMix(); paintTips(); paintStudy(); paintGallery(); }
+function renderPaint(){ artNote = ""; dropping = null; paintAlong(); paintIdea(); paintRule(); paintMix(); paintTips(); paintVerse(); paintStudy(); paintMakes(); paintGallery(); }
 
 /* ---------- shore ---------- */
 const kindOf = i => i.outcome || "out";
