@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Set it down</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-title" content="Set it down">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Averia+Serif+Libre:wght@300;400;700&display=swap">
+<style>
+/* Layout: a lake across the top of every view; the thing to do sits on its shoreline. */
+:root{
+  color-scheme:light;
+  --mist:#E5EEEC; --card:#FAFCFB; --ink:#12303A; --muted:#456068; --line:#BFD1CF;
+  --btn:#1E5560; --btn-ink:#FFFFFF; --lichen:#D79E1F; --focus:#B27A00;
+  --sky-1:#C4DBDA; --sky-2:#F0F3E4; --hill-1:#A3C1C1; --hill-2:#6F9A9E;
+  --water-1:#A6CACA; --water-2:#3E7C86; --glint:255,255,255;
+  --stone-hi:#5F757B; --stone-lo:#34484E; --sand:#CBD6D0;
+  --quartz:#FFFFFF; --quartz-lo:#C9DAD8; --teal-hi:#5B9AA0; --teal-lo:#2D6A73;
+  --display:"Averia Serif Libre",Georgia,"Times New Roman",serif;
+  --body:"Atkinson Hyperlegible",Verdana,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  color-scheme:dark;
+  --mist:#0D1D23; --card:#152B33; --ink:#E4EFED; --muted:#A2B9BA; --line:#2C4851;
+  --btn:#93CBC8; --btn-ink:#0B1A20; --lichen:#E9BC52; --focus:#E9BC52;
+  --sky-1:#0A161B; --sky-2:#224650; --hill-1:#17333C; --hill-2:#0F262E;
+  --water-1:#21464F; --water-2:#0C1C22; --glint:190,226,222;
+  --stone-hi:#5F757B; --stone-lo:#34484E; --sand:#1A3038;
+  --quartz:#E6F0EE; --quartz-lo:#9DB6B6; --teal-hi:#4E8F96; --teal-lo:#275E67;
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --mist:#0D1D23; --card:#152B33; --ink:#E4EFED; --muted:#A2B9BA; --line:#2C4851;
+  --btn:#93CBC8; --btn-ink:#0B1A20; --lichen:#E9BC52; --focus:#E9BC52;
+  --sky-1:#0A161B; --sky-2:#224650; --hill-1:#17333C; --hill-2:#0F262E;
+  --water-1:#21464F; --water-2:#0C1C22; --glint:190,226,222;
+  --stone-hi:#5F757B; --stone-lo:#34484E; --sand:#1A3038;
+  --quartz:#E6F0EE; --quartz-lo:#9DB6B6; --teal-hi:#4E8F96; --teal-lo:#275E67;
+}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+html.big{font-size:118%}
+html.big .lake{height:424px}
+body{margin:0;background:var(--mist);color:var(--ink);font:400 1.125rem/1.5 var(--body);padding-bottom:104px}
+h1,h2,h3,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;line-height:1.15}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+
+/* Lake header */
+.lake{position:relative;height:376px;overflow:hidden}
+.lake canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lake-in{position:relative;max-width:1040px;margin:0 auto;padding:18px 20px 0}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:40px}
+.brand{font:700 1.125rem/1 var(--display)}
+.lake h1{font-size:clamp(2.35rem,10.5vw,3.5rem);font-weight:300;letter-spacing:-.01em;margin-top:22px;line-height:1.04}
+.lake p{margin-top:12px;max-width:33ch}
+
+/* Navigation: thumb bar on phones, header row on wide screens */
+nav{position:fixed;z-index:5;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 12px 10px}
+nav a{flex:1;max-width:150px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:14px;color:var(--muted);text-decoration:none;font-size:1rem;line-height:1.2}
+nav svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav a[aria-current]{color:var(--ink);font-weight:700}
+nav a[aria-current] svg{fill:var(--lichen)}
+nav a[aria-current] svg .open{fill:none}
+
+main{position:relative;max-width:1040px;margin:-74px auto 0;padding:0 16px}
+.cols,.stack{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);align-items:start}
+
+.panel{background:var(--card);border-radius:22px;padding:22px 20px}
+.panel h2{font-size:1.5rem}
+.panel h2+p,.panel p+p{margin-top:8px}
+.quiet{color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.lead{box-shadow:0 14px 34px -18px rgba(10,40,48,.55)}
+
+label.big{display:block;font:400 1.375rem/1.2 var(--display);margin-bottom:12px}
+textarea,input[type=text],input[type=time]{width:100%;background:var(--mist);border:2px solid var(--line);border-radius:14px;padding:14px 16px;font-size:1.1875rem;line-height:1.4}
+textarea{resize:none;display:block;min-height:104px}
+input[type=time]{width:auto;min-width:150px}
+textarea:focus,input:focus{outline:none;border-color:var(--btn)}
+::placeholder{color:var(--muted);opacity:1}
+
+.btn{min-height:54px;padding:12px 22px;border-radius:27px;border:2px solid var(--btn);background:transparent;color:var(--ink);font-weight:700;line-height:1.2}
+.btn.main{background:var(--btn);color:var(--btn-ink)}
+.btn.main:hover{filter:brightness(1.08)}
+.btn:not(.main):hover{background:var(--mist)}
+.link{background:none;border:0;padding:12px 0;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;text-align:left}
+.say{min-height:1.5em;margin-top:12px}
+.say:empty{display:none}
+
+.quote{font:400 1.375rem/1.35 var(--display);margin-top:12px}
+.how li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;margin-top:14px}
+.how li>span{font:400 1.625rem/1.1 var(--display);color:var(--muted)}
+.steps li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;padding:14px 0;border-top:1px solid var(--line)}
+.steps ul{margin-top:14px}
+.steps li:last-child{padding-bottom:0}
+.tick{width:36px;height:36px;border-radius:50%;border:2px solid var(--btn);background:none;display:grid;place-items:center;padding:0}
+.tick:hover{background:var(--mist)}
+.tick svg{width:18px;height:18px;fill:none;stroke:var(--muted);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.steps small{display:block;font-size:1rem;color:var(--muted)}
+.clock{font:300 2.75rem/1 var(--display);font-variant-numeric:tabular-nums;margin-top:12px}
+.overwrap{overflow-wrap:anywhere}
+
+/* Breathing */
+.breath{text-align:center}
+.pool{position:relative;width:min(280px,72vw);aspect-ratio:1;margin:6px auto 0;display:grid;place-items:center}
+.pool i{position:absolute;inset:0;border-radius:50%;background:var(--water-1);opacity:.28;transform:scale(.62)}
+.pool i:nth-child(2){inset:11%;opacity:.45}
+.pool i:nth-child(3){inset:22%;opacity:.8}
+.pool b{position:relative;text-wrap:balance;font:400 1.625rem/1.2 var(--display);width:7.5em}
+.pool b span{display:block;font-size:2.25rem;font-variant-numeric:tabular-nums;min-height:1.2em}
+.pills{display:flex;flex-wrap:wrap;gap:10px;border:0;padding:0;margin:18px 0 0;min-width:0}
+.pills legend{padding:0;margin-bottom:10px}
+.pills label{position:relative}
+.pills input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pills span{display:block;padding:12px 18px;border-radius:26px;border:2px solid var(--line);background:var(--card)}
+.pills input:checked+span{border-color:var(--btn);background:var(--btn);color:var(--btn-ink);font-weight:700}
+.pills input:focus-visible+span{outline:3px solid var(--focus);outline-offset:3px}
+.breath .pills,.breath .row{justify-content:center}
+
+details.panel{padding:0}
+summary{cursor:pointer;padding:20px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;border-radius:22px}
+summary::-webkit-details-marker{display:none}
+summary strong{display:block;font:400 1.375rem/1.2 var(--display)}
+summary small{display:block;font-size:1rem;color:var(--muted);margin-top:4px}
+summary svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--muted);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+details[open] summary svg{transform:rotate(180deg)}
+.inner{padding:0 20px 22px}
+.dots{display:flex;gap:10px;margin-top:14px}
+.dots i{width:18px;height:18px;border-radius:50%;border:2px solid var(--btn)}
+.dots i.on{background:var(--btn)}
+
+/* Shore */
+.shore{max-width:760px;margin:0 auto}
+.panel .score{font:300 clamp(2rem,8.4vw,2.875rem)/1.1 var(--display);text-wrap:balance}
+.panel .score+p{margin-top:10px}
+.beach{margin:20px -20px 0;padding:76px 20px 22px;background:linear-gradient(var(--water-2),var(--water-1) 48px,var(--sand) 76px)}
+.pile{display:flex;flex-wrap:wrap;gap:10px 8px;align-items:flex-end;justify-content:center}
+.peb{border:0;padding:0;display:block;flex:none}
+button.peb:hover{filter:brightness(1.07)}
+.peb[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:3px}
+.k-never{background:radial-gradient(circle at 34% 26%,var(--quartz),var(--quartz-lo))}
+.k-through{background:radial-gradient(circle at 34% 26%,#F3CB67,#C78C12)}
+.k-handled{background:radial-gradient(circle at 34% 26%,var(--teal-hi),var(--teal-lo))}
+.k-faded{background:repeating-linear-gradient(160deg,var(--quartz-lo) 0 5px,var(--quartz) 5px 9px)}
+.k-out{background:transparent;border:2.5px dashed var(--ink)}
+.key{margin-top:18px}
+.key li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.key li:first-child{border-top:0}
+.key .peb{width:30px;height:23px;border-radius:58% 42% 47% 53%/55% 52% 48% 45%;box-shadow:0 0 0 1px var(--line)}
+.key b{font-variant-numeric:tabular-nums}
+.pick{margin-top:18px;padding:16px 18px;border-radius:16px;background:var(--mist)}
+.tag{display:inline-block;background:var(--card);color:var(--ink);border-radius:20px;padding:4px 14px;font-size:1rem;font-weight:700;margin-bottom:16px}
+.eg{text-align:center}
+.set{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between}
+
+/* Setting one down */
+dialog{width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;background:var(--mist);color:var(--ink)}
+dialog[open]{display:flex;flex-direction:column}
+.flow{width:100%;max-width:600px;margin:0 auto;padding:14px 20px 28px}
+.flow .top{display:flex;justify-content:flex-end}
+.flow h2{font-size:clamp(1.875rem,8vw,2.5rem);font-weight:300;margin-top:8px}
+.flow h2+p,.flow p+p{margin-top:12px}
+.carried{border-left:4px solid var(--lichen);padding:2px 0 2px 14px;margin-bottom:20px}
+.choices{display:grid;gap:12px;margin-top:22px}
+.choices button{width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px}
+.choices button:hover{border-color:var(--btn)}
+.choices strong{display:block;font:400 1.375rem/1.2 var(--display)}
+.choices small{display:block;font-size:1rem;color:var(--muted);margin-top:4px}
+.field{margin-top:20px}
+.water{position:relative;flex:1 0 390px;overflow:hidden;display:flex;justify-content:center;align-items:flex-start}
+.water canvas{position:absolute;inset:0;width:100%;height:100%}
+.stone{position:relative;margin-top:26px;width:280px;min-height:196px;padding:34px 38px;border:0;border-radius:58% 42% 47% 53%/55% 52% 48% 45%;background:radial-gradient(circle at 36% 22%,var(--stone-hi),var(--stone-lo) 78%);color:#fff;font:400 1.1875rem/1.3 var(--display);display:grid;place-items:center;text-align:center;overflow-wrap:anywhere;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;box-shadow:0 22px 30px -18px rgba(8,28,34,.7);transition:transform .9s ease-out}
+.stone.held{transform:scale(.95) translateY(5px)}
+.hint{font-weight:700;min-height:4.5em}
+
+.before{background:var(--card);border-radius:18px;padding:16px 18px;margin-bottom:22px}
+.before p+p{margin-top:6px}
+.fine li{border-top:1px solid var(--line);padding:10px 0}
+.fine ul{margin-top:12px}
+.list li{display:flex;gap:14px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:6px 0}
+.list{margin-top:14px}
+.inner .link,.list .link{flex:none}
+.weigh{display:grid;gap:10px;margin-top:22px}
+.weigh button{display:flex;align-items:center;gap:16px;min-height:58px;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:8px 18px}
+.weigh button:hover{border-color:var(--btn)}
+.weigh i{flex:none;width:58px;display:grid;place-items:center}
+.weigh i::before{content:"";width:var(--w);height:calc(var(--w)*.72);border-radius:58% 42% 47% 53%/55% 52% 48% 45%;background:radial-gradient(circle at 36% 22%,var(--stone-hi),var(--stone-lo) 78%)}
+.topics li{border-top:1px solid var(--line);padding:12px 0}
+.topics small{display:block;font-size:1rem;color:var(--muted)}
+#ndlg{color-scheme:dark;--mist:#070D10;--card:#0F191D;--ink:#B9A98C;--muted:#94866D;--line:#2A2C28;--btn:#A88B57;--btn-ink:#0A0F11;--focus:#C9A761;background:var(--mist);color:var(--ink)}
+#ndlg .flow{margin:auto;padding-top:28px}
+.moon{width:150px;height:150px;border-radius:50%;background:#A88B57;opacity:.22;margin:34px auto;transform:scale(.5)}
+.filed{margin-top:14px}
+.filed summary{padding:12px 0;display:block}
+.niv{display:inline-block;padding:10px 0;color:var(--ink);text-underline-offset:4px}
+.easels,.wall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px;margin-top:22px}
+.easels button{background:none;border:0;padding:5px;text-align:left;align-self:start}
+.easels canvas,.canvas,.wall img{display:block;width:100%;height:auto;border-radius:3px;box-shadow:0 0 0 5px #FBF8F0,0 0 0 6px var(--line),0 10px 18px -4px rgba(8,28,34,.5)}
+.easels canvas{margin-bottom:16px}
+.easels button:hover canvas{transform:translateY(-2px)}
+.easels strong,.wall strong{display:block;font:400 1.125rem/1.25 var(--display)}
+.easels small,.wall small{display:block;font-size:1rem;color:var(--muted);line-height:1.35;margin-top:3px}
+.canvas{margin:20px auto 0;width:calc(100% - 12px)}
+.wall li{padding:5px}
+.wall img{margin-bottom:14px}
+.tubes{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:16px}
+.tubes li{display:flex;align-items:center;gap:8px}
+.tubes i{width:26px;height:26px;border-radius:50%;box-shadow:0 0 0 1.5px var(--line)}
+.mix{display:flex;align-items:center;gap:12px;margin-top:22px;font:400 1.75rem/1 var(--display)}
+.spot{width:58px;height:46px;border-radius:58% 42% 47% 53%/55% 52% 48% 45%;box-shadow:0 0 0 1.5px var(--line)}
+.spot:last-child{width:82px;height:64px}
+.hide{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.foot{max-width:62ch;margin:28px auto 0;padding:0 4px;font-size:1rem;color:var(--muted)}
+
+@media (min-width:780px){
+  body{padding-bottom:56px}
+  .lake{height:390px}
+  .lake h1{margin-top:34px}
+  nav{position:absolute;top:14px;bottom:auto;left:50%;right:auto;transform:translateX(-50%);background:none;border:0;padding:0;gap:6px}
+  nav a{flex:none;flex-direction:row;gap:8px;padding:8px 16px;color:var(--ink)}
+  nav a[aria-current]{background:var(--card)}
+  .cols{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px}
+  .panel{padding:28px}
+  details.panel{padding:0}
+  .beach{margin-left:-28px;margin-right:-28px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="lake">
+  <canvas id="lake" aria-hidden="true"></canvas>
+  <div class="lake-in">
+    <div class="bar"><span class="brand">Set it down</span></div>
+    <h1 id="head">What are you carrying?</h1>
+    <p id="sub">Write one worry. Decide whose it is. Give God the rest.</p>
+  </div>
+</header>
+
+<nav aria-label="Pages">
+  <a href="#today" data-v="today"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 17c0-5 4-10 10-10s10 4 10 9-5 7-11 7-9-2-9-6z"/></svg>Today</a>
+  <a href="#calm" data-v="calm"><svg viewBox="0 0 28 28" aria-hidden="true"><path class="open" d="M3 10c4-4 7-4 11 0s7 4 11 0M3 18c4-4 7-4 11 0s7 4 11 0"/></svg>Calm</a>
+  <a href="#paint" data-v="paint"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 24c0-5 2-8 5-8s5 2 5 4c0 3-4 4-10 4z"/><path class="open" d="M13 17L24 4M11 15L22 3"/></svg>Paint</a>
+  <a href="#shore" data-v="shore"><svg viewBox="0 0 28 28" aria-hidden="true"><ellipse cx="9" cy="20" rx="6" ry="4"/><ellipse cx="20" cy="20" rx="5" ry="4"/><ellipse cx="14" cy="11" rx="5" ry="4"/></svg>Shore</a>
+</nav>
+
+<main>
+  <section id="v-today" class="cols">
+    <div class="stack">
+      <div class="panel lead">
+        <label class="big" for="draft">I'm worried that&hellip;</label>
+        <textarea id="draft" maxlength="140" rows="3" placeholder="the roads will be icy when they drive home"></textarea>
+        <p class="say" id="say" role="status"></p>
+        <div class="row" id="composeBtns">
+          <button class="btn main" type="button" id="goSort">Set it down</button>
+          <button class="btn" type="button" id="goPark">Park it</button>
+        </div>
+        <p class="quiet" style="margin-top:14px">Rather talk? Tap the box, then the microphone on your phone's keyboard.</p>
+        <button class="link" type="button" id="goCalm" style="display:block">I need a minute to breathe first</button>
+        <button class="link" type="button" id="goPaint" style="display:block">I'd rather paint for a while</button>
+        <button class="link" type="button" id="goStep" style="display:block">Should I step in and help someone?</button>
+        <button class="link" type="button" id="goNight" style="display:block">I can't sleep</button>
+      </div>
+      <p class="quiet" id="noSave" hidden>This browser isn't saving anything, so what you write here will be gone when you close the page. Opening it in a regular (not private) window usually fixes that.</p>
+    </div>
+    <div class="stack" id="cards"></div>
+  </section>
+
+  <section id="v-calm" class="cols" hidden>
+    <div class="panel lead breath">
+      <h2>Breathe with the water</h2>
+      <div class="pool"><i></i><i></i><i></i><b><em id="bWord" style="font-style:normal">In for 4, out for 6</em><span id="bNum"></span></b></div>
+      <fieldset class="pills" id="bLen"><legend class="quiet" style="width:100%">How long?</legend>
+        <label><input type="radio" name="mins" id="m1" value="1"><span>1 minute</span></label>
+        <label><input type="radio" name="mins" id="m2" value="2" checked><span>2 minutes</span></label>
+        <label><input type="radio" name="mins" id="m5" value="5"><span>5 minutes</span></label>
+      </fieldset>
+      <fieldset class="pills" id="bPray"><legend class="quiet" style="width:100%">What would you like to say?</legend>
+        <label><input type="radio" name="bp" id="bp1" value="1"><span>A short prayer</span></label>
+        <label><input type="radio" name="bp" id="bp0" value="0"><span>Just breathe</span></label>
+      </fieldset>
+      <div class="row"><button class="btn main" type="button" id="bGo">Start breathing</button></div>
+      <p class="say" id="bSay" role="status"></p>
+    </div>
+    <div class="stack">
+      <div class="panel" id="voiceBox" hidden><div class="set"><h2>Read aloud</h2><button class="btn" type="button" id="voiceBtn" aria-pressed="false">Turn on</button></div><p class="quiet" style="margin-top:10px">Close your eyes and listen. This uses your device's own voice.</p></div>
+      <div id="noteSlot"></div>
+      <details class="panel" id="dPray"><summary><span><strong>Pray it through</strong><small>Four short steps to give it to Jesus</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="inner" id="prayBox"></div></details>
+      <details class="panel" id="dStory"><summary><span><strong>Sit with Jesus</strong><small>Short stories for a worried heart</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="inner" id="storyBox"></div></details>
+      <details class="panel" id="dSense"><summary><span><strong>Come back to the room</strong><small>For when your mind is racing ahead</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="inner" id="sense"></div></details>
+      <details class="panel" id="dBody"><summary><span><strong>Let your body go loose</strong><small>For a tight jaw, neck or stomach</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="inner" id="loose"></div></details>
+      <p class="foot" style="margin:6px 0 0">If worry gets in the way of sleep, food or things you enjoy most days, talk to your doctor, and to your pastor if you have one. It's common and treatable, and needing help doesn't mean your faith is weak. In the US you can call or text 988 at any hour.</p>
+    </div>
+  </section>
+
+  <section id="v-paint" class="cols" hidden>
+    <div class="stack">
+      <div class="panel lead" id="along" tabindex="-1"></div>
+      <div class="panel" id="art-gallery" tabindex="-1"></div>
+    </div>
+    <div class="stack">
+      <div class="panel" id="idea"></div>
+      <div class="panel" id="rule"></div>
+      <details class="panel"><summary><span><strong>What do these colors make?</strong><small>Try a mix before you use up paint</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="inner" id="mixBox"></div></details>
+      <details class="panel"><summary><span><strong id="tipTitle">Paint basics</strong><small>Three things worth knowing</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="inner" id="tips"></div></details>
+    </div>
+  </section>
+
+  <section id="v-shore" class="stack shore" hidden></section>
+</main>
+
+<dialog id="dlg" aria-labelledby="flowHead">
+  <div class="flow" id="flow"></div>
+  <div class="water" id="water" hidden><canvas id="deep" aria-hidden="true"></canvas><button class="stone" id="stone" type="button"></button></div>
+</dialog>
+
+<dialog id="ndlg" aria-labelledby="nHead"><div class="flow" id="night"></div></dialog>
+
+<script>
+"use strict";
+/* Built-in notes and challenges. */
+const BUILT_IN_NOTES = [
+  "You don't have to hold everything together. God already does.",
+  "You are loved for who you are, even on the days you fix nothing.",
+  "The people you love are in God's hands, and those are good hands.",
+  "Jesus isn't disappointed that you're worried. He's glad you came to him.",
+  "You've done enough today. Rest is allowed.",
+  "God was looking after tomorrow before you started thinking about it."
+];
+const BUILT_IN_CHALLENGES = [
+  "Pray for someone today without giving them any advice.",
+  "When you want to fix something, say “Jesus, this one is yours,” and wait an hour.",
+  "Sit with Jesus for five minutes before you start on the chores.",
+  "Let someone make their own mistake over something small, and pray for them.",
+  "Thank God for three things before you check your phone.",
+  "Go for a short walk and look at the birds. Matthew 6:26.",
+  "Take one hour off from being in charge.",
+  "Pray about one worry once today. When it comes back, say “I already gave that to God.”"
+];
+/* King James Version. The second line is a plain-words note, not Scripture. */
+const VERSES = [
+  ["Casting all your care upon him; for he careth for you.","1 Peter 5:7","You can hand it over because he cares about you."],
+  ["Come unto me, all ye that labour and are heavy laden, and I will give you rest.","Matthew 11:28","Jesus asks you to come tired. You don't need to sort it out first."],
+  ["Take therefore no thought for the morrow: for the morrow shall take thought for the things of itself.","Matthew 6:34","Today is all you've been given to carry."],
+  ["Which of you by taking thought can add one cubit unto his stature?","Matthew 6:27","Jesus says it kindly: worrying doesn't change the outcome."],
+  ["Peace I leave with you, my peace I give unto you: not as the world giveth, give I unto you. Let not your heart be troubled, neither let it be afraid.","John 14:27","His peace doesn't depend on how today goes."],
+  ["Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God.","Philippians 4:6","“Careful” here means anxious. Tell God, and thank him."],
+  ["Cast thy burden upon the LORD, and he shall sustain thee.","Psalm 55:22","He holds you up as well as the burden."],
+  ["Trust in the LORD with all thine heart; and lean not unto thine own understanding.","Proverbs 3:5","You don't have to understand it to trust him with it."],
+  ["Fear thou not; for I am with thee: be not dismayed; for I am thy God.","Isaiah 41:10","You aren't facing this by yourself."],
+  ["Thou wilt keep him in perfect peace, whose mind is stayed on thee: because he trusteth in thee.","Isaiah 26:3","When your mind wanders off, bring it back to him. Do that as often as you need."],
+  ["What time I am afraid, I will trust in thee.","Psalm 56:3","You can be afraid and trust him at the same time."],
+  ["In the multitude of my thoughts within me thy comforts delight my soul.","Psalm 94:19","Even the Psalms know about a crowded mind."],
+  ["Behold the fowls of the air: for they sow not, neither do they reap, nor gather into barns; yet your heavenly Father feedeth them. Are ye not much better than they?","Matthew 6:26","If he looks after the birds, he's looking after you."],
+  ["They are new every morning: great is thy faithfulness.","Lamentations 3:23","His mercy starts fresh tomorrow, so you can stop for today."]
+];
+const TOPIC_VERSE = {
+  family:["And all thy children shall be taught of the LORD; and great shall be the peace of thy children.","Isaiah 54:13"],
+  health:["My flesh and my heart faileth: but God is the strength of my heart, and my portion for ever.","Psalm 73:26"],
+  money:["But my God shall supply all your need according to his riches in glory by Christ Jesus.","Philippians 4:19"],
+  home:["Except the LORD build the house, they labour in vain that build it.","Psalm 127:1"],
+  work:["And whatsoever ye do, do it heartily, as to the Lord, and not unto men.","Colossians 3:23"],
+  people:["If it be possible, as much as lieth in you, live peaceably with all men.","Romans 12:18"],
+  travel:["The LORD shall preserve thy going out and thy coming in from this time forth, and even for evermore.","Psalm 121:8"],
+  other:["Casting all your care upon him; for he careth for you.","1 Peter 5:7"]
+};
+const PRAYER = [
+  ["Tell him","Jesus, this is what's on my mind. Say it plainly. He already knows, and he wants to hear it from you."],
+  ["Thank him","Name one thing he has already brought you through."],
+  ["Ask him","Ask for what you want to happen. Then ask for peace whatever happens."],
+  ["Leave it with him","Jesus, I've been trying to carry this myself. I'm giving it to you. Show me if there's a part that's mine, and help me leave the rest. Amen."]
+];
+const STORIES = [
+  ["Jesus calms the storm","Mark 4:35-41","The storm was filling the boat, and Jesus was asleep on a cushion. His friends woke him and asked if he even cared. He got up and spoke to the wind and the water.","Peace, be still. And the wind ceased, and there was a great calm.","He was in the boat the whole time. Where might he be in yours?"],
+  ["Martha and Mary","Luke 10:38-42","Martha had a house full of guests and too much to do. Her sister Mary sat listening to Jesus. Martha asked him to make Mary help, and he answered her gently, using her name twice.","Martha, Martha, thou art careful and troubled about many things: But one thing is needful.","What could stay undone today so you can sit down with him?"],
+  ["Peter on the water","Matthew 14:22-33","Peter got out of the boat and walked toward Jesus. Then he noticed the wind, got scared and began to sink. He called out, and Jesus reached out his hand straight away and caught him.",null,"Peter's prayer was only three words: “Lord, save me.” A short prayer is enough."],
+  ["Jesus in the garden","Matthew 26:36-46","The night before he died, Jesus was deeply troubled. He asked his friends to stay close, asked his Father if it could go another way, and then left it in his Father's hands.",null,"Jesus knows what dread feels like. You can tell him about yours."]
+];
+/* ---------- words ---------- */
+const PRACTICE = [
+  "Leave one dish in the sink overnight.",
+  "Send a text without rereading it.",
+  "When someone tells you a problem, say “That sounds hard,” and stop there.",
+  "Let someone else load the dishwasher, and don't rearrange it.",
+  "Skip checking the weather today.",
+  "Let one call go to voicemail and ring back when it suits you.",
+  "Let somebody be ten minutes late without texting to ask where they are.",
+  "Take the first parking spot you see.",
+  "Let someone else choose dinner, and eat what they choose.",
+  "Leave one silence in a conversation for somebody else to fill.",
+  "Do one chore at 80 percent and call it finished.",
+  "Read the news once today.",
+  "Ask for help with something you'd usually do yourself.",
+  "Sit outside for five minutes with nothing in your hands.",
+  "Leave the bed unmade.",
+  "Say “I don't know,” and leave it at that.",
+  "Say “Let me get back to you” before you say yes to anything.",
+  "Let somebody be wrong about something small.",
+  "Wait ten minutes before answering a message that isn't urgent.",
+  "Leave the house with one thing on your list not done.",
+  "Give advice only if someone asks you for it.",
+  "Let a plan change without finding out why.",
+  "Leave the cushions however people left them.",
+  "Go to bed without going over tomorrow."
+];
+const LISTEN = [
+  "“That sounds hard. What do you think you'll do?”",
+  "“I trust you to work it out.”",
+  "“Do you want help, or do you want me to listen?”"
+];
+const SENSES = [
+  {n:5,t:"5 things you can see",h:"Small ones count. A light switch is fine."},
+  {n:4,t:"4 things you can feel",h:"Your sleeve, the chair, the floor under your feet."},
+  {n:3,t:"3 things you can hear",h:"Listen for the furthest one away."},
+  {n:2,t:"2 things you can smell",h:"Or two smells you like."},
+  {n:1,t:"1 thing you can taste",h:"A sip of water works."}
+];
+const LOOSE = [
+  "Let your forehead go smooth.",
+  "Unstick your tongue from the roof of your mouth.",
+  "Let your jaw hang a little.",
+  "Drop your shoulders an inch. Now one more.",
+  "Open your hands and turn them palm up.",
+  "Let your stomach be soft.",
+  "Feel both feet on the floor."
+];
+const KINDS = {
+  never:"Never happened", through:"Happened, and you got through it",
+  handled:"You took your one step", faded:"Stopped mattering while it was parked", out:"Still waiting to see"
+};
+
+/* ---------- time ---------- */
+const DAY = 864e5;
+const dayKey = t => { const d = new Date(t); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+const addDays = (t,n) => { const d = new Date(t); d.setDate(d.getDate()+n); return d.getTime(); };
+function nextWorry(now, hhmm){
+  const [h,m] = hhmm.split(":").map(Number), d = new Date(now);
+  d.setHours(h,m,0,0);
+  if (d.getTime() <= now) d.setDate(d.getDate()+1);
+  return d.getTime();
+}
+const clock = t => new Date(t).toLocaleTimeString([], {hour:"numeric",minute:"2-digit"});
+function whenLabel(t, now){
+  if (dayKey(t) === dayKey(now)) return clock(t);
+  if (dayKey(t) === dayKey(addDays(now,1))) return "tomorrow at "+clock(t);
+  return new Date(t).toLocaleDateString([], {weekday:"long"})+" at "+clock(t);
+}
+const longDay = t => new Date(t).toLocaleDateString([], {month:"long",day:"numeric"});
+const isNight = now => { const h = new Date(now).getHours(); return h >= 22 || h < 5; };
+
+/* ---------- what is saved (this browser only) ---------- */
+const KEY = "set-it-down.v1";
+const blank = () => ({v:1, worryTime:"17:00", items:[], done:{}, skip:0, fine:{}, big:false, voice:false, pray:true, notes:[], own:[], weekSeen:"", art:{medium:"acrylic",p:null,s:0}});
+let canSave = true;
+function load(){
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.items)) return Object.assign(blank(), s); }
+  catch(e){}
+  return blank();
+}
+function save(){
+  try { localStorage.setItem(KEY, JSON.stringify(data)); canSave = true; } catch(e){ canSave = false; }
+  $("noSave").hidden = canSave;
+}
+const $ = id => document.getElementById(id);
+let data = load();
+let view = "today", flow = null, session = null, picked = null, erasing = false, fineDraft = "", restoreDraft = "", noteDraft = "", ownDraft = "", nightDraft = "";
+const openBits = new Set();
+const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const byId = id => data.items.find(i => i.id === id);
+
+/* ---------- has this one come up before? ---------- */
+const COMMON = new Set("that this with will have from they them their there what when about would could should been being going into just really worried worry might maybe because very some than then were your mine does doesn dont wont cant gets getting something everything".split(" "));
+const words = t => new Set((t.toLowerCase().replace(/[’']/g,"").match(/[\p{L}\p{N}]{3,}/gu)||[]).filter(w => !COMMON.has(w) && !["the","and","are","was","not","for","but","she","her","his","him","has","had","can","get","all","out","our","you","too","its","who","how"].includes(w)).map(w => w.slice(0,6)));
+function carriedBefore(text, selfId){
+  const a = words(text); if (!a.size) return null;
+  const like = data.items.filter(i => {
+    if (i.id === selfId || !["never","through","faded"].includes(i.outcome)) return false;
+    const b = words(i.text); let same = 0; a.forEach(w => { if (b.has(w)) same++; });
+    const small = Math.min(a.size,b.size);
+    return small > 0 && same >= Math.min(2,small) && same/small >= .5;
+  });
+  return like.sort((x,y) => y.at-x.at)[0] || null;
+}
+
+/* ---------- backup code: moves everything to another phone ---------- */
+function makeCode(){
+  const b = new TextEncoder().encode(JSON.stringify(data)); let t = ""; b.forEach(x => { t += String.fromCharCode(x); });
+  return "SID1:"+btoa(t);
+}
+function readCode(code){
+  const m = code.replace(/\s+/g,"").match(/SID1:([A-Za-z0-9+/=]+)/); if (!m) return null;
+  try {
+    const d = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1]), c => c.charCodeAt(0))));
+    if (!d || !Array.isArray(d.items)) return null;
+    const str = v => typeof v === "string", num = Number.isFinite;
+    d.items = d.items.filter(i => i && str(i.id) && str(i.text) && num(i.at) && (i.outcome === null || (i.outcome !== "out" && Object.hasOwn(KINDS,i.outcome))) &&
+      (i.kind === "parked" ? num(i.until) : i.kind === "do" ? str(i.stepText) && num(i.dueOn) : i.kind === "faded" || ((i.kind === "theirs" || i.kind === "nobody") && num(i.checkOn))));
+    for (const k of ["done","fine"]) d[k] = Object.fromEntries(Object.entries(d[k]||{}).filter(([a,b]) => /^\d{4}-\d\d-\d\d$/.test(a) && str(b)));
+    d.items.forEach(i => { for (const k of ["before","after"]) if (!(i[k] >= 1 && i[k] <= 5)) delete i[k];
+      for (const k of ["worst","likely"]) if (!str(i[k])) delete i[k];
+      if (!Object.hasOwn(TOPICS,i.topic)) delete i.topic; if (!["worst","likely","neither"].includes(i.closer)) delete i.closer; });
+    for (const k of ["notes","own"]) d[k] = (Array.isArray(d[k]) ? d[k] : []).filter(str);
+    return d;
+  } catch(e){ return null; }
+}
+function restore(code){
+  const d = readCode(code); if (!d) return -1;
+  const have = new Set(data.items.map(i => i.id)), fresh = d.items.filter(i => !have.has(i.id));
+  data.items.push(...fresh); data.items.sort((a,b) => a.at-b.at);
+  data.done = Object.assign({}, d.done, data.done); data.fine = Object.assign({}, d.fine, data.fine);
+  for (const k of ["notes","own"]) data[k] = [...new Set([...data[k], ...d[k]])];
+  save(); return fresh.length;
+}
+
+/* ---------- tiny DOM helper: text only, never markup ---------- */
+function el(tag, props, ...kids){
+  const n = document.createElement(tag);
+  for (const k in props||{}){
+    if (k === "on") for (const e in props.on) n.addEventListener(e, props.on[e]);
+    else if (k === "class") n.className = props.class;
+    else if (k === "style") Object.assign(n.style, props.style);
+    else if (k in n && typeof props[k] !== "string") n[k] = props[k];
+    else n.setAttribute(k, props[k]);
+  }
+  for (const c of kids.flat()) if (c != null && c !== false) n.append(c);
+  return n;
+}
+const btn = (label, fn, main) => el("button", {type:"button", class:main ? "btn main" : "btn", on:{click:fn}}, label);
+function tickIcon(){
+  const s = document.createElementNS("http://www.w3.org/2000/svg","svg"), p = document.createElementNS("http://www.w3.org/2000/svg","path");
+  s.setAttribute("viewBox","0 0 24 24"); s.setAttribute("aria-hidden","true"); p.setAttribute("d","M5 13l5 5 9-11"); s.append(p); return s;
+}
+const calmMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+/* ---------- topics, weight, notes, voice ---------- */
+const TOPICS = {family:"Family",health:"Health",money:"Money",home:"Home",work:"Work",people:"Other people",travel:"Travel and weather",other:"Something else"};
+const HINTS = {
+  health:/\b(sick|ill|doctor|hospital|test results?|pain|cancer|health|medicine|surgery|heart|fever|cough)\b/i,
+  money:/\b(money|bills?|rent|mortgage|afford|bank|debt|tax(es)?|insurance|pay|cost)\b/i,
+  travel:/\b(driv\w*|roads?|flights?|plane|airport|snow\w*|icy?|storm|weather|rain|trip|traffic)\b/i,
+  work:/\b(work|job|boss|office|meeting|deadline|coworkers?)\b/i,
+  family:/\b(sons?|daughters?|kids?|child(ren)?|grand\w+|husband|wife|sister|brother|mom|mum|dad|mother|father|family)\b/i,
+  home:/\b(house|home|kitchen|clean\w*|dish\w*|door|locked|stove|oven|roof|leak|dinner|cake)\b/i,
+  people:/\b(friends?|neighbou?rs?|upset|mad|angry|think of me|people|party|guests?)\b/i
+};
+const guessTopic = t => Object.keys(HINTS).find(k => HINTS[k].test(t)) || "other";
+const topicOf = i => i.topic || guessTopic(i.text);
+const WEIGHTS = ["Barely there","Light","Medium","Heavy","Very heavy"];
+const allNotes = () => [...BUILT_IN_NOTES, ...data.notes];
+let noteAt = Math.floor(Math.random()*1000);
+function noteBox(){ const n = allNotes(); return n.length ? el("div",{class:"before",style:{marginTop:"22px"}}, el("p",{class:"quiet"},"A note for you"), el("p",{class:"quote overwrap"}, n[noteAt++ % n.length])) : null; }
+const canSpeak = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+function hush(){ if (canSpeak) speechSynthesis.cancel(); }
+function speak(t){ if (!canSpeak || !data.voice) return; hush(); const u = new SpeechSynthesisUtterance(t); u.rate = .82; u.lang = "en-US"; speechSynthesis.speak(u); }
+
+/* ---------- the lake ---------- */
+function seeded(a){ return () => { a = a+0x6D2B79F5|0; let t = Math.imul(a^a>>>15,1|a); t = t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+const lakes = [];
+function Lake(canvas, horizon){
+  const cx = canvas.getContext("2d"), r = seeded(11);
+  const glints = Array.from({length:84}, () => ({u:r(), x:r(), s:.25+r()*.6, p:r()*6.28, l:r()}));
+  let w = 0, h = 0, c = {}, rings = [], last = 0, seen = true;
+  const colors = () => { const s = getComputedStyle(document.documentElement); for (const k of ["sky-1","sky-2","hill-1","hill-2","water-1","water-2","glint"]) c[k] = s.getPropertyValue("--"+k).trim(); };
+  function hill(col, amp, f, p, hz){
+    cx.fillStyle = col; cx.beginPath(); cx.moveTo(0,hz);
+    for (let x = 0; x <= w+8; x += 8) cx.lineTo(x, hz-amp*(.55+.3*Math.sin(x*f+p)+.15*Math.sin(x*f*2.7+p*2)));
+    cx.lineTo(w+8,hz); cx.fill();
+  }
+  function paint(t){
+    if (!w) return;
+    const hz = h*horizon;
+    let g = cx.createLinearGradient(0,0,0,hz); g.addColorStop(0,c["sky-1"]); g.addColorStop(1,c["sky-2"]);
+    cx.fillStyle = g; cx.fillRect(0,0,w,hz+1);
+    hill(c["hill-1"], Math.min(46,h*.12), .009, .6, hz);
+    hill(c["hill-2"], Math.min(24,h*.065), .013, 3.4, hz);
+    g = cx.createLinearGradient(0,hz,0,h); g.addColorStop(0,c["water-1"]); g.addColorStop(1,c["water-2"]);
+    cx.fillStyle = g; cx.fillRect(0,hz,w,h-hz);
+    cx.lineCap = "round";
+    for (const q of glints){
+      const d = Math.pow(q.u,1.5), y = hz+4+(h-hz-6)*d, len = 8+(26+90*q.l)*d;
+      cx.strokeStyle = "rgba("+c.glint+","+(.1+.32*Math.abs(Math.sin(t/1000*q.s+q.p))).toFixed(3)+")";
+      cx.lineWidth = .8+1.6*d;
+      const x = q.x*(w+120)-60+Math.sin(t/2600*q.s+q.p)*10;
+      cx.beginPath(); cx.moveTo(x-len/2,y); cx.lineTo(x+len/2,y); cx.stroke();
+    }
+    rings = rings.filter(k => t-k.t < 5200);
+    for (const k of rings) for (let i = 0; i < 5; i++){
+      const age = (t-k.t)/1000-i*.34; if (age <= 0 || age > 3.6) continue;
+      cx.strokeStyle = "rgba("+c.glint+","+(.85*(1-age/3.6)).toFixed(3)+")"; cx.lineWidth = 2.4;
+      cx.beginPath(); cx.ellipse(k.x,k.y,6+age*66,2+age*21,0,0,6.29); cx.stroke();
+    }
+  }
+  function size(){
+    const b = canvas.getBoundingClientRect(), d = Math.min(devicePixelRatio||1,2);
+    w = b.width; h = b.height; if (!w) return;
+    canvas.width = Math.round(w*d); canvas.height = Math.round(h*d); cx.setTransform(d,0,0,d,0,0);
+    colors(); paint(performance.now());
+  }
+  new ResizeObserver(size).observe(canvas);
+  new IntersectionObserver(e => { seen = e[e.length-1].isIntersecting; }).observe(canvas);
+  const loop = t => { if (seen && w && !calmMotion.matches && t-last > 40){ last = t; paint(t); } requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+  const me = {recolor(){ colors(); paint(performance.now()); }, drop(x,y){ rings.push({x,y,t:performance.now()}); }, get h(){ return h; }};
+  lakes.push(me); return me;
+}
+const topLake = Lake($("lake"), .68), deepLake = Lake($("deep"), .16);
+const recolor = () => lakes.forEach(l => l.recolor());
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", recolor);
+new MutationObserver(recolor).observe(document.documentElement, {attributes:true, attributeFilter:["data-theme"]});
+
+/* ---------- views ---------- */
+function show(v){
+  view = ["today","calm","paint","shore"].includes(v) ? v : "today";
+  for (const k of ["today","calm","paint","shore"]) $("v-"+k).hidden = k !== view;
+  document.querySelectorAll("nav a").forEach(a => a.dataset.v === view ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
+  if (view !== "calm"){ stopBreath(""); clearTimeout(looseTimer); hush(); } else renderCalm();
+  renderHead();
+  if (view === "today") renderCards();
+  if (view === "shore") renderShore();
+  if (view === "paint") renderPaint();
+}
+function renderHead(){
+  const now = Date.now(), night = isNight(now);
+  const t = {
+    today: night ? ["What's keeping you up?","Write it here. It will keep until daylight."] : ["What are you carrying?","Write one worry. Decide whose it is. Give God the rest."],
+    calm: ["Be still","“Be still, and know that I am God.” Psalm 46:10"],
+    paint: ["Make something","It doesn't have to be good. Nobody is grading it."],
+    shore: ["Your shore","Stones to remember what God has brought you through, like the ones in Joshua 4."]
+  }[view];
+  $("head").textContent = t[0]; $("sub").textContent = t[1];
+  const park = $("goPark"), sort = $("goSort");
+  park.textContent = "Park it until "+whenLabel(nextWorry(now,data.worryTime),now);
+  park.classList.toggle("main", night); sort.classList.toggle("main", !night);
+  $("composeBtns").prepend(night ? park : sort);
+}
+addEventListener("hashchange", () => { show(location.hash.slice(1)); scrollTo(0,0); });
+$("goCalm").addEventListener("click", () => { location.hash = "calm"; });
+$("goPaint").addEventListener("click", () => { location.hash = "paint"; });
+
+/* ---------- today: writing ---------- */
+const draft = $("draft"), say = $("say");
+draft.addEventListener("input", () => { say.textContent = ""; });
+function takeDraft(){
+  const t = draft.value.trim().replace(/\s+/g," ");
+  if (!t){ say.textContent = "Write the worry first. Two words is enough."; draft.focus(); }
+  return t;
+}
+$("goSort").addEventListener("click", () => { const t = takeDraft(); if (t) openFlow({step:"weigh", text:t}); });
+$("goStep").addEventListener("click", () => openFlow({step:"stepin", q:0}));
+$("goPark").addEventListener("click", () => {
+  const t = takeDraft(); if (!t) return;
+  const now = Date.now(), until = nextWorry(now, data.worryTime);
+  data.items.push({id:uid(), text:t, at:now, kind:"parked", until, outcome:null}); save();
+  draft.value = ""; renderCards();
+  say.textContent = "Parked until "+whenLabel(until,now)+". It will keep. You can stop thinking about it.";
+});
+
+/* ---------- today: cards ---------- */
+const parked = () => data.items.filter(i => i.kind === "parked");
+const toCheck = now => data.items.filter(i => (i.kind === "theirs" || i.kind === "nobody") && !i.outcome && dayKey(i.checkOn) <= dayKey(now)).sort((a,b) => a.checkOn-b.checkOn);
+function focusCard(id){ const n = $(id); if (n) n.focus({preventScroll:true}); }
+
+function renderCards(focus){
+  const now = Date.now(), box = $("cards"), out = [];
+  if (session) out.push(sessionCard());
+  const due = toCheck(now);
+  if (due.length) out.push(checkCard(due, now));
+  if (!session && parked().length) out.push(parkedCard(now));
+  const steps = data.items.filter(i => i.kind === "do" && !i.outcome);
+  if (steps.length) out.push(stepsCard(steps, now));
+  const wk = new Date(now).getDay() === 0 && data.weekSeen !== dayKey(now) && weekLines(now);
+  if (wk) out.push(card("c-week","Your week", weekList(wk), el("div",{class:"row"}, btn("Got it", () => { data.weekSeen = dayKey(Date.now()); save(); renderCards("c-prac"); }))));
+  out.push(verseCard(now), practiceCard(now), fineCard(now));
+  if (!data.items.length) out.push(howCard());
+  box.replaceChildren(...out);
+  if (focus) focusCard(focus);
+}
+const card = (id, title, ...kids) => el("section", {class:"panel", id, tabIndex:-1, "aria-label":title}, el("h2",{},title), ...kids);
+
+function howCard(){
+  const li = (n,a,b) => el("li",{}, el("span",{},n), el("div",{}, el("strong",{},a), el("br"), b));
+  return el("section",{class:"panel"}, el("h2",{},"How this works"), el("ol",{class:"how"},
+    li("1","Write the worry down.","Getting it out of your head is half of it."),
+    li("2","Decide whose it is.","Yours, someone else's, or nobody's."),
+    li("3","See how it turned out.","In a week this page asks you what really happened.")));
+}
+function weekLines(now){
+  const from = addDays(now,-7), on = t => t >= from && t <= now, keys = o => Object.keys(o).filter(k => k > dayKey(from) && k <= dayKey(now)).length;
+  const set = data.items.filter(i => i.kind !== "parked" && on(i.at)).length, shut = data.items.filter(i => on(i.closedAt));
+  const n = k => shut.filter(i => i.outcome === k).length, say = (c,a,b) => c ? (c === 1 ? "1 "+a : c+" "+b) : null;
+  const eased = data.items.filter(i => on(i.at) && i.after < i.before).length;
+  const out = [say(set,"worry set down","worries set down"), say(n("never"),"never happened","never happened"), say(n("through"),"happened, and you got through it","happened, and you got through them"),
+    say(n("faded"),"stopped mattering by itself","stopped mattering by themselves"), say(eased,"felt lighter once you let go","felt lighter once you let go"),
+    say(keys(data.done),"thing left alone","things left alone"), say(keys(data.fine),"thing went fine without you","things went fine without you")].filter(Boolean);
+  return out.length ? out : null;
+}
+function closerAsk(i){
+  const box = el("div",{style:{marginTop:"16px"}}), pick = v => () => { i.closer = v; save(); box.replaceChildren(el("p",{role:"status"}, v === "likely" ? "Your calmer guess was the better one." : v === "worst" ? "That was a hard one, and you're still here." : "So neither guess was right. That happens a lot.")); };
+  box.append(el("p",{class:"quiet"},"Which guess was closer?"), el("div",{class:"choices",style:{marginTop:"10px"}},
+    i.worst && el("button",{type:"button",on:{click:pick("worst")}}, el("small",{},"The worst case"), i.worst),
+    i.likely && el("button",{type:"button",on:{click:pick("likely")}}, el("small",{},"The most likely"), i.likely),
+    el("button",{type:"button",on:{click:pick("neither")}}, "Neither one")));
+  return box;
+}
+const weekList = l => el("div",{class:"fine"}, el("ul",{}, l.map(x => el("li",{},x))));
+function checkCard(due, now){
+  const i = due[0];
+  const answer = o => () => { i.outcome = o; i.closedAt = Date.now(); save(); renderCards();
+    const left = toCheck(Date.now()).length, line = o === "never" ? "It never happened. You can thank God for that, and remember it next time." : "It happened, and God brought you through it. That counts too.";
+    $("cards").prepend(el("section",{class:"panel",id:"c-answer",tabIndex:-1}, el("p",{class:"quote",style:{marginTop:"0"}}, line), i.likely || i.worst ? closerAsk(i) : null, left ? null : el("div",{class:"row"}, btn("See your shore", () => { location.hash = "shore"; }))));
+    focusCard("c-answer"); };
+  return card("c-check","How did this one turn out?",
+    el("p",{class:"quiet"},"On "+longDay(i.at)+" you were worried that"),
+    el("p",{class:"quote overwrap"}, i.text),
+    el("div",{class:"row"}, btn("It never happened", answer("never"), true), btn("It did, and I got through it", answer("through")),
+      btn("Too soon to tell", () => { i.checkOn = addDays(Date.now(),7); save(); renderCards("c-check"); })),
+    due.length > 1 ? el("p",{class:"quiet",style:{marginTop:"14px"}}, (due.length-1)+" more to look back on after this.") : null);
+}
+function parkedCard(now){
+  const all = parked(), ready = all.filter(i => i.until <= now), n = all.length;
+  const start = list => () => { session = {start:Date.now(), end:Date.now()+15*60e3, ids:list.map(i => i.id), over:false}; renderCards("c-session"); };
+  if (ready.length) return card("c-park","It's worry time",
+    el("p",{}, "You have 15 minutes and "+(ready.length === 1 ? "1 parked worry." : ready.length+" parked worries.")+" When the time is up, you're done until tomorrow."),
+    el("div",{class:"row"}, btn("Start my 15 minutes", start(ready), true)));
+  const next = Math.min(...all.map(i => i.until));
+  return card("c-park", n === 1 ? "1 worry is parked" : n+" worries are parked",
+    el("p",{}, "You'll look at "+(n === 1 ? "it" : "them")+" "+(dayKey(next) === dayKey(now) ? "at " : "")+whenLabel(next,now)+". Until then there's nothing you need to do."),
+    el("button",{type:"button",class:"link",on:{click:start(all)}}, "Look now instead"));
+}
+function sessionCard(){
+  session.ids = session.ids.filter(id => { const i = byId(id); return i && i.kind === "parked"; });
+  const finish = () => {
+    const next = nextWorry(Date.now(), data.worryTime);
+    session.ids.forEach(id => { byId(id).until = next; });
+    session = null; save(); renderCards();
+  };
+  const i = byId(session.ids[0]);
+  if (!i){
+    const used = Math.max(1, Math.round((Date.now()-session.start)/60e3));
+    return card("c-session","That was all of them", el("p",{}, used >= 15 ? "You used your 15 minutes. You're done for today." : "You used "+used+" of your 15 minutes. The rest are yours."), el("div",{class:"row"}, btn("Finish worry time", finish, true)));
+  }
+  if (session.over) return card("c-session","Time's up", el("p",{}, "Anything left stays parked until "+whenLabel(nextWorry(Date.now(),data.worryTime),Date.now())+"."), el("div",{class:"row"}, btn("Finish worry time", finish, true)));
+  return card("c-session","Does this one still matter?",
+    el("p",{class:"clock",id:"clock",role:"timer"}, leftText()),
+    el("p",{class:"quote overwrap"}, i.text),
+    el("div",{class:"row"},
+      btn("Yes, sort it", () => openFlow({step:"whose", text:i.text, id:i.id, before:i.before, worst:i.worst, likely:i.likely, topic:i.topic}), true),
+      btn("Not any more", () => { i.kind = "faded"; i.outcome = "faded"; i.closedAt = Date.now(); save(); renderCards("c-session"); }),
+      btn("Keep it for tomorrow", () => { i.until = nextWorry(Date.now(), data.worryTime); session.ids.shift(); save(); renderCards("c-session"); })));
+}
+function leftText(){ const s = Math.max(0, Math.ceil((session.end-Date.now())/1000)); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+function stepsCard(list, now){
+  return el("section",{class:"panel steps",id:"c-steps",tabIndex:-1}, el("h2",{}, list.length === 1 ? "Your one step" : "Your steps"),
+    el("ul",{}, list.map(i => el("li",{},
+      el("button",{type:"button",class:"tick","aria-label":"Mark done: "+i.stepText,on:{click(){ i.outcome = "handled"; i.closedAt = Date.now(); save(); renderCards("c-steps"); }}}, tickIcon()),
+      el("div",{class:"overwrap"}, el("strong",{}, i.stepText), el("small",{}, stepWhen(i,now)))))));
+}
+function stepWhen(i, now){
+  if (i.when === "week") return "Some time this week";
+  const d = dayKey(i.dueOn);
+  return d === dayKey(now) ? "Today" : d === dayKey(addDays(now,1)) ? "Tomorrow" : d < dayKey(now) ? "Whenever you're ready" : longDay(i.dueOn);
+}
+const nivLink = ref => el("a",{class:"niv",href:"https://www.biblegateway.com/passage/?search="+encodeURIComponent(ref)+"&version=NIV",target:"_blank",rel:"noopener noreferrer","aria-label":"Read "+ref+" in the NIV"}, "Read it in the NIV");
+const refLine = ref => el("p",{class:"quiet"}, ref, el("br"), nivLink(ref));
+const scripture = (t,ref) => [el("p",{class:"quote"}, "“"+t+"”"), refLine(ref)];
+function verseCard(now){
+  const [y,m,d] = dayKey(now).split("-").map(Number), v = VERSES[Math.round(Date.UTC(y,m-1,d)/DAY)%VERSES.length];
+  return card("c-verse","Today's verse", ...scripture(v[0],v[1]), el("p",{style:{marginTop:"12px"}}, v[2]));
+}
+function practiceCard(now){
+  const k = dayKey(now), done = data.done[k];
+  const [y,m,d] = k.split("-").map(Number), n = Math.round(Date.UTC(y,m-1,d)/DAY);
+  const mine = [...BUILT_IN_CHALLENGES, ...data.own], turn = n+data.skip;
+  const text = done || (mine.length && turn%2 === 0 ? mine[(turn/2)%mine.length] : PRACTICE[(n*7+data.skip)%PRACTICE.length]);
+  if (done) return card("c-prac","You left it alone today", el("p",{class:"quote"}, text), el("p",{class:"quiet"}, "Another one tomorrow."));
+  return card("c-prac","One thing to leave alone today", el("p",{class:"quote"}, text),
+    el("div",{class:"row"}, btn("I left it alone", () => { data.done[k] = text; save(); renderCards("c-prac"); }), btn("Pick another", () => { data.skip++; save(); renderCards("c-prac"); })));
+}
+
+function fineCard(now){
+  const k = dayKey(now), got = data.fine[k];
+  if (got) return card("c-fine","It went fine without you", el("p",{class:"quote overwrap"}, got), el("p",{class:"quiet"}, "You didn't have to manage that one. It's saved on your shore."));
+  const note = el("p",{class:"say",role:"status"});
+  const input = el("input",{type:"text",id:"fineText",maxLength:120,autocomplete:"off",placeholder:"Dinner got made and I didn't plan it",on:{input(){ fineDraft = input.value; note.textContent = ""; }}});
+  input.value = fineDraft;
+  return card("c-fine","What went fine without your help today?", el("form",{style:{marginTop:"14px"},on:{submit(e){ e.preventDefault();
+      const t = input.value.trim(); if (!t){ note.textContent = "Anything counts, even something small."; input.focus(); return; }
+      data.fine[dayKey(Date.now())] = t; fineDraft = ""; save(); renderCards("c-fine"); }}},
+    el("label",{for:"fineText",class:"quiet",style:{display:"block",marginBottom:"10px"}}, "One thing you didn't fix, check or arrange."), input, note,
+    el("div",{class:"row"}, el("button",{class:"btn"}, "Save it"))));
+}
+
+/* ---------- setting one down ---------- */
+const dlg = $("dlg"), stone = $("stone");
+function openFlow(f){ flow = f; if (!dlg.open) dlg.showModal(); renderFlow(); }
+function closeFlow(){
+  const finished = flow && flow.saved;
+  flow = null; if (dlg.open) dlg.close();
+  if (finished) draft.value = finished === "draft" ? "" : draft.value;
+  renderHead(); renderCards(session ? "c-session" : undefined);
+}
+dlg.addEventListener("cancel", e => { e.preventDefault(); closeFlow(); });
+function commit(patch){
+  let i = flow.id && byId(flow.id);
+  if (!i){ i = {id:uid(), text:flow.text, at:Date.now(), outcome:null}; data.items.push(i); flow.id = i.id; flow.saved = "draft"; draft.value = ""; }
+  else if (!flow.saved) flow.saved = "parked";
+  for (const k of ["before","after","worst","likely","topic"]) if (flow[k]) i[k] = flow[k];
+  Object.assign(i, patch); save(); return i;
+}
+function pills(name, legend, opts, cur, fn){
+  return el("fieldset",{class:"pills"}, el("legend",{},legend), opts.map(([v,l]) => el("label",{},
+    el("input",{type:"radio",name,id:name+"-"+v,value:v,checked:v === cur,on:{change(){ fn(v); }}}), el("span",{},l))));
+}
+function renderFlow(){
+  const f = flow, now = Date.now(), box = $("flow"), kids = [];
+  const head = t => el("h2",{id:"flowHead",tabIndex:-1},t);
+  const go = step => () => { f.step = step; renderFlow(); };
+  const carried = el("p",{class:"carried overwrap"}, f.text);
+  const water = f.step === "theirs" || f.step === "nobody" || f.step === "after";
+  $("water").hidden = !water;
+  stone.hidden = f.step === "after";
+  kids.push(el("div",{class:"top"}, el("button",{type:"button",class:"link",on:{click:closeFlow}}, "Close")));
+
+  const weigh = fn => el("div",{class:"weigh"}, WEIGHTS.map((w,i) => el("button",{type:"button",on:{click(){ fn(i+1); }}}, (() => { const n = el("i",{"aria-hidden":"true"}); n.style.setProperty("--w",(16+i*10)+"px"); return n; })(), w)));
+  const about = () => { const it = byId(f.id); if (!it) return null;
+    const name = el("span",{}, "Filed under "+TOPICS[topicOf(it)]+". ", el("u",{},"Change"));
+    return el("details",{class:"filed"}, el("summary",{}, name), pills("topic","What was it about?", Object.entries(TOPICS), topicOf(it), v => { it.topic = v; f.topic = v; save(); name.firstChild.textContent = "Filed under "+TOPICS[v]+". "; })); };
+  if (f.step === "weigh"){
+    kids.push(carried, head("How heavy does it feel?"), weigh(v => { f.before = v; go("whose")(); }), el("button",{type:"button",class:"link",on:{click:go("whose")}}, "Skip this"));
+  }
+  if (f.step === "likely"){
+    const field = (k,l,ph) => { const n = el("textarea",{id:"f-"+k,rows:2,maxLength:140,placeholder:ph,style:{background:"var(--card)",minHeight:"84px"},on:{input(){ f[k] = n.value.trim(); }}}); n.value = f[k] || ""; return el("div",{class:"field"}, el("label",{class:"big",for:"f-"+k},l), n); };
+    kids.push(carried, head("Two ways it could go"), field("worst","The worst that could happen","They slide off the road"), field("likely","What will most likely happen","They drive slowly and get home late"),
+      el("p",{class:"quiet",style:{marginTop:"14px"}}, "When you look back on this worry, you'll see which guess was closer."), el("div",{class:"row"}, btn("Keep going", go("whose"), true)));
+  }
+  if (f.step === "stepin"){
+    const qs = [["Could someone get badly hurt, or lose something they can't get back, if you wait a day?","urgent"],["Did they ask you for help?","asked"],["Is it your job, or yours to decide?","yours"]];
+    const ends = {
+      urgent:["This one may need you now.","Do the one thing that keeps people safe. If someone is in danger, call emergency services."],
+      asked:["They asked, so you can help.","Help with the part they asked for, and stop there."],
+      yours:["Then this part is yours.","Pick one small step and leave the rest."],
+      no:["You can leave this with them.","They didn't ask, it isn't yours, and it can wait a day. If they bring it up, you could say:"]
+    };
+    const back = f.text ? go("whose") : closeFlow;
+    if (f.end){ const e = ends[f.end]; kids.push(f.text ? carried : null, head(e[0]), el("p",{},e[1]), f.end === "no" ? el("p",{class:"quote"}, LISTEN[1]) : null,
+      el("div",{class:"row"}, btn(f.text ? "Go back to this worry" : "Done", back, true), btn("Ask me again", () => { f.end = null; f.q = 0; renderFlow(); }))); }
+    else { const q = qs[f.q||0]; kids.push(el("p",{class:"quiet"}, "Before you step in, question "+((f.q||0)+1)+" of 3"), head(q[0]),
+      el("div",{class:"row"}, btn("Yes", () => { f.end = q[1]; renderFlow(); }), btn("No", () => { if (f.q >= 2) f.end = "no"; else f.q = (f.q||0)+1; renderFlow(); }))); }
+  }
+  if (f.step === "whose"){
+    const choice = (a,b,fn) => el("button",{type:"button",on:{click:fn}}, el("strong",{},a), el("small",{},b));
+    const until = nextWorry(now, data.worryTime);
+    const old = carriedBefore(f.text, f.id);
+    kids.push(carried, old && el("div",{class:"before"}, el("p",{class:"quiet"}, "You've carried one like this before. On "+longDay(old.at)+" it was:"), el("p",{class:"quote overwrap"}, old.text),
+      el("p",{}, el("strong",{}, {never:"It never happened.",through:"It happened, and you got through it.",faded:"It stopped mattering before you got to it."}[old.outcome]))));
+    kids.push(head("Whose is this to handle?"), el("div",{class:"choices"},
+      choice("Mine, and I can do something","Pick one small step and leave the rest.", go("mine")),
+      choice("Someone else's","It's their life, their job or their choice.", () => { f.phrase = Math.floor(Math.random()*LISTEN.length); go("theirs")(); }),
+      choice("Nobody's","The past, the weather, what other people think.", go("nobody")),
+      choice("I can't tell yet","Park it until "+whenLabel(until,now)+".", () => { commit({kind:"parked", until}); if (session) session.ids = session.ids.filter(x => x !== f.id); closeFlow(); say.textContent = "Parked until "+whenLabel(until,now)+"."; })),
+      el("button",{type:"button",class:"link",style:{display:"block",marginTop:"10px"},on:{click:go("likely")}}, f.likely || f.worst ? "Change my two guesses" : "What's most likely to happen?"),
+      el("button",{type:"button",class:"link",style:{display:"block"},on:{click(){ f.end = null; f.q = 0; go("stepin")(); }}}, "Should I step in?"));
+  }
+  if (f.step === "mine"){
+    const input = el("input",{type:"text",id:"stepText",maxLength:100,placeholder:"Call the pharmacy at 10",autocomplete:"off",on:{input(){ f.stepText = input.value; note.textContent = ""; }}});
+    input.value = f.stepText || "";
+    const note = el("p",{class:"say",role:"status"});
+    f.when = f.when || "today";
+    const done = e => { e.preventDefault();
+      const t = input.value.trim(); if (!t){ note.textContent = "Write one step, even a tiny one."; input.focus(); return; }
+      const n = Date.now(); commit({kind:"do", stepText:t, when:f.when, dueOn:f.when === "tomorrow" ? addDays(n,1) : n}); go("mineDone")(); };
+    kids.push(carried, head("What's the smallest next step?"), el("form",{on:{submit:done}},
+      el("label",{for:"stepText",class:"quiet",style:{display:"block",margin:"12px 0"}}, "One thing you could finish in 15 minutes."), input, note,
+      pills("when","When will you do it?",[["today","Today"],["tomorrow","Tomorrow"],["week","This week"]], f.when, v => { f.when = v; }),
+      el("div",{class:"row"}, el("button",{class:"btn main"}, "That's my step"))));
+  }
+  if (f.step === "mineDone"){
+    kids.push(head("That's all this one needs from you."), el("p",{class:"quote overwrap"}, f.stepText || ""), el("p",{}, "It's on your Today page. Whatever comes after that step can wait until you've taken it."), about(), el("div",{class:"row"}, btn("Done", closeFlow, true)));
+  }
+  if (f.step === "theirs" || f.step === "nobody"){
+    if (f.step === "theirs") kids.push(head("Then they get to handle it."), el("p",{}, "God loves them even more than you do. If they bring it up, you could say:"), el("p",{class:"quote"}, LISTEN[f.phrase||0]), el("p",{}, "Pray: Jesus, please look after them. I trust you with them."));
+    else kids.push(head("Then it's in God's hands."), el("p",{}, "Going over it again won't change how it turns out. You're allowed to stop."), el("p",{class:"quote"}, "Jesus, I can't control this. I'm giving it to you."));
+    kids.push(el("p",{class:"hint",id:"hint",role:"status",style:{marginTop:"18px"}}, "Press and hold the stone while you breathe in. Let go as you breathe out."));
+    released = false; stone.textContent = f.text; stone.getAnimations().forEach(a => a.cancel()); stone.classList.remove("held");
+    stone.setAttribute("aria-label", "Let go of: "+f.text);
+  }
+  if (f.step === "after"){
+    const it = byId(f.id);
+    kids.push(head("You gave it to God."), el("p",{}, "You don't have to keep checking on it. This page will ask you once how it turned out."));
+    if (f.before) kids.push(pills("now","How heavy is it now?", WEIGHTS.map((w,i) => [String(i+1),w]), String(f.after||""), v => { f.after = +v; if (it){ it.after = +v; save(); } $("eased").textContent = +v < f.before ? "Lighter than when you started." : "That's all right. It can take a few tries."; }), el("p",{class:"say",id:"eased",role:"status"}));
+    kids.push(pills("ask","Ask me",[["1","Tomorrow"],["7","In a week"],["30","In a month"]], f.ask || "7", v => { f.ask = v; if (it){ it.checkOn = addDays(Date.now(), +v); save(); } }));
+    const tv = TOPIC_VERSE[it ? topicOf(it) : "other"];
+    kids.push(el("div",{class:"before",style:{marginTop:"22px"}}, ...scripture(tv[0],tv[1])), about(), noteBox(), el("div",{class:"row"}, btn("Done", closeFlow, true)));
+  }
+  box.replaceChildren(...kids.filter(Boolean));
+  dlg.scrollTop = 0;
+  const h = $("flowHead"); if (h) h.focus({preventScroll:true});
+}
+
+/* the stone: hold, breathe in, let go */
+let released = false, held = false;
+function hold(){ if (released) return; held = true; stone.classList.add("held"); const n = $("hint"); if (n) n.textContent = "Breathe in slowly. Let go when you're ready."; }
+function letGo(){
+  if (released || !flow) return;
+  released = true; held = false; stone.classList.remove("held");
+  const n = $("hint"); if (n) n.textContent = "Breathe out.";
+  commit({kind:flow.step, checkOn:addDays(Date.now(),7)}); flow.ask = "7";
+  const next = () => { if (flow && (flow.step === "theirs" || flow.step === "nobody")){ flow.step = "after"; renderFlow(); } };
+  if (calmMotion.matches){ stone.animate([{opacity:1},{opacity:0}],{duration:500,fill:"forwards"}); setTimeout(next,700); return; }
+  const w = $("water").getBoundingClientRect(), s = stone.getBoundingClientRect();
+  const x = s.left-w.left+s.width/2, y = Math.min(w.height-50, s.top-w.top+s.height/2+110), dy = y-(s.top-w.top+s.height/2);
+  stone.animate([
+    {transform:"translateY(0) scale(.95)",opacity:1,easing:"cubic-bezier(.5,0,.85,.6)"},
+    {transform:"translateY("+dy+"px) scale(.42)",opacity:1,offset:.72,easing:"ease-out"},
+    {transform:"translateY("+(dy+16)+"px) scale(.34)",opacity:0}
+  ],{duration:1250,fill:"forwards"});
+  setTimeout(() => deepLake.drop(x,y), 860);
+  setTimeout(next, 2300);
+}
+stone.addEventListener("pointerdown", e => { if (e.button) return; try { stone.setPointerCapture(e.pointerId); } catch(x){} hold(); });
+stone.addEventListener("pointerup", () => { if (held) letGo(); });
+stone.addEventListener("pointercancel", () => { held = false; stone.classList.remove("held"); });
+stone.addEventListener("contextmenu", e => e.preventDefault());
+stone.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter"){ e.preventDefault(); if (!e.repeat) hold(); } });
+stone.addEventListener("keyup", e => { if ((e.key === " " || e.key === "Enter") && held) letGo(); });
+stone.addEventListener("click", () => { if (!held) letGo(); });
+
+/* ---------- the night screen ---------- */
+const ndlg = $("ndlg"); let nightTimer = 0, nightStep = null;
+function closeNight(){ clearTimeout(nightTimer); hush(); nightStep = null; if (ndlg.open) ndlg.close(); renderHead(); renderCards(); }
+ndlg.addEventListener("cancel", e => { e.preventDefault(); closeNight(); });
+$("goNight").addEventListener("click", () => { nightDraft = draft.value; openNight("write"); });
+function openNight(step){ if (!ndlg.open) ndlg.showModal(); nightStep = step; renderNight(); }
+function renderNight(){
+  clearTimeout(nightTimer);
+  const box = $("night"), head = t => el("h2",{id:"nHead",tabIndex:-1},t), leave = () => el("button",{type:"button",class:"link",on:{click:closeNight}}, "Leave the night screen");
+  if (nightStep === "write"){
+    const until = whenLabel(nextWorry(Date.now(),data.worryTime),Date.now());
+    const t = el("textarea",{id:"nightText",rows:3,maxLength:140,"aria-label":"What's on your mind",placeholder:"What's on your mind",on:{input(){ nightDraft = t.value; }}}); t.value = nightDraft;
+    box.replaceChildren(head("Nothing has to be solved tonight."), el("p",{}, "Write it down and it waits until "+until+"."), el("div",{class:"field"}, t),
+      el("div",{class:"row"}, btn("Park it and breathe", () => { const v = t.value.trim().replace(/\s+/g," "); if (v){ const n = Date.now(); data.items.push({id:uid(),text:v,at:n,kind:"parked",until:nextWorry(n,data.worryTime),outcome:null}); save(); draft.value = ""; say.textContent = ""; } nightDraft = ""; openNight("breathe"); }, true)), leave());
+  } else if (nightStep === "breathe"){
+    const word = el("h2",{id:"nHead",tabIndex:-1,style:{textAlign:"center"}}), moon = el("div",{class:"moon","aria-hidden":"true"}), ends = Date.now()+5*60e3;
+    box.replaceChildren(moon, word, el("p",{class:"quiet",style:{textAlign:"center"}}, (data.pray ? "Breathe in as the circle grows, out as it shrinks." : "In for 4, out for 6.")+" Five minutes, or until you're sleepy."), el("div",{class:"row",style:{justifyContent:"center"}}, btn("That's enough", () => openNight("end"))));
+    const lines = data.pray ? ["Lord Jesus","I trust you"] : ["Breathe in","Breathe out"];
+    const turn = inn => { if (Date.now() >= ends && inn) return openNight("end");
+      word.textContent = lines[inn ? 0 : 1]; speak(word.textContent);
+      if (!calmMotion.matches){ moon.style.transition = "transform "+(inn ? 4 : 6)+"s ease-in-out"; moon.style.transform = "scale("+(inn ? 1 : .5)+")"; }
+      nightTimer = setTimeout(turn, inn ? 4000 : 6000, !inn); };
+    nightTimer = setTimeout(turn, 60, true);
+  } else { hush(); box.replaceChildren(...[head("You're done for tonight."), el("p",{}, "Put the phone down. God is awake, so you don't have to be."), ...scripture("I will both lay me down in peace, and sleep: for thou, LORD, only makest me dwell in safety.","Psalm 4:8"), noteBox(), el("div",{class:"row"}, btn("Close", closeNight, true))].filter(Boolean)); }
+  $("nHead").focus({preventScroll:true});
+}
+
+/* ---------- prayer and stories ---------- */
+function pray(i, focus){
+  const box = $("prayBox"), end = i >= PRAYER.length, s = PRAYER[i];
+  box.replaceChildren(...(end ? scripture("And the peace of God, which passeth all understanding, shall keep your hearts and minds through Christ Jesus.","Philippians 4:7") : [el("p",{class:"quote",style:{marginTop:"0"}}, s[0]), el("p",{style:{marginTop:"10px"}}, s[1])]),
+    el("div",{class:"row"}, end ? btn("Pray again", () => pray(0,true)) : btn(i === PRAYER.length-1 ? "Amen" : "Next", () => pray(i+1,true), true)));
+  if (focus){ speak(end ? "The peace of God keep your heart and mind, through Christ Jesus." : s[0]+". "+s[1]); box.querySelector("button").focus({preventScroll:true}); }
+}
+function story(i, focus){
+  const box = $("storyBox"), s = STORIES[i];
+  box.replaceChildren(el("p",{class:"quote",style:{marginTop:"0"}}, s[0]), refLine(s[1]), el("p",{style:{marginTop:"10px"}}, s[2]), ...(s[3] ? [el("p",{class:"quote"}, "“"+s[3]+"”")] : []), el("p",{style:{marginTop:"12px"}}, el("strong",{}, s[4])),
+    el("div",{class:"row"}, btn("Next story", () => story((i+1)%STORIES.length,true))));
+  if (focus){ speak(s[0]+". "+s[2]+" "+(s[3]||"")+" "+s[4]); $("dStory").scrollIntoView({block:"start"}); box.querySelector("button").focus({preventScroll:true}); }
+}
+for (const n of ["bp0","bp1"]) $(n).addEventListener("change", () => { data.pray = $("bp1").checked; save(); });
+
+/* ---------- calm ---------- */
+let looseTimer = 0;
+function renderCalm(){
+  $("bp"+(data.pray ? 1 : 0)).checked = true;
+  $("voiceBox").hidden = !canSpeak; $("voiceBtn").textContent = data.voice ? "Turn off" : "Turn on"; $("voiceBtn").setAttribute("aria-pressed", String(!!data.voice));
+  const n = noteBox(), slot = $("noteSlot"); slot.hidden = !n; slot.replaceChildren(...(n ? [n] : [])); if (n) n.style.margin = "0";
+}
+$("voiceBtn").addEventListener("click", () => { data.voice = !data.voice; save(); renderCalm(); if (data.voice) speak("I'll read to you."); else { clearTimeout(looseTimer); hush(); } });
+let breath = null;
+const rings = [...document.querySelectorAll(".pool i")];
+const ease = p => .5-.5*Math.cos(Math.PI*p);
+function ringTo(p){ if (!calmMotion.matches) rings.forEach((r,i) => { r.style.transform = "scale("+(.5+.5*p*(1-i*.06)).toFixed(4)+")"; }); }
+function startBreath(){
+  const mins = +document.querySelector("input[name=mins]:checked").value;
+  breath = {t0:performance.now(), total:mins*60e3, mins};
+  $("bLen").hidden = $("bPray").hidden = true; $("bGo").textContent = "Stop"; $("bSay").textContent = "";
+  requestAnimationFrame(tickBreath);
+}
+function stopBreath(msg){
+  breath = null; $("bLen").hidden = $("bPray").hidden = false; $("bGo").textContent = "Start breathing";
+  $("bWord").textContent = "In for 4, out for 6"; $("bNum").textContent = ""; $("bSay").textContent = msg; ringTo(.24);
+}
+function tickBreath(t){
+  if (!breath) return;
+  const e = Math.max(0, t-breath.t0);
+  if (e >= breath.total) return stopBreath("That's "+(breath.mins === 1 ? "1 minute" : breath.mins+" minutes")+". Check your jaw and shoulders, and let them drop.");
+  const c = e%10000, inn = c < 4000;
+  ringTo(inn ? ease(c/4000) : 1-ease((c-4000)/6000));
+  const w = data.pray ? (inn ? "In: Lord Jesus" : "Out: I trust you") : inn ? "Breathe in" : "Breathe out", n = String(Math.ceil((inn ? 4000-c : 10000-c)/1000));
+  if ($("bWord").textContent !== w){ $("bWord").textContent = w; speak(w.replace(/^(In|Out): /,"")); }
+  if ($("bNum").textContent !== n) $("bNum").textContent = n;
+  requestAnimationFrame(tickBreath);
+}
+$("bGo").addEventListener("click", () => { clearTimeout(looseTimer); hush(); breath ? stopBreath("") : startBreath(); });
+$("dBody").addEventListener("toggle", () => { if (!$("dBody").open) clearTimeout(looseTimer); });
+
+function sense(step, got, focus){
+  const box = $("sense"), s = SENSES[step];
+  if (focus && got === 0) speak(s ? s.t+". "+s.h : "You're here, in this room, and you're all right.");
+  if (!s) box.replaceChildren(el("p",{class:"quote",style:{marginTop:"0"}}, "You're here, in this room, and you're all right."), el("div",{class:"row"}, btn("Start again", () => sense(0,0,true))));
+  else box.replaceChildren(el("p",{class:"quote",style:{marginTop:"0"}}, s.t), el("p",{class:"quiet"}, s.h),
+    el("div",{class:"dots",role:"img","aria-label":got+" of "+s.n+" found"}, Array.from({length:s.n},(_,i) => el("i",{class:i < got ? "on" : ""}))),
+    el("div",{class:"row"}, btn("Found one", () => got+1 >= s.n ? sense(step+1,0,true) : sense(step,got+1,true), true)));
+  if (focus) box.querySelector("button").focus({preventScroll:true});
+}
+function loose(i, focus){
+  const box = $("loose"), end = i >= LOOSE.length;
+  clearTimeout(looseTimer);
+  if (focus){ speak(end ? "Stay like this for one more breath." : LOOSE[i]); if (data.voice && canSpeak && !end) looseTimer = setTimeout(() => loose(i+1,true), 10000); }
+  box.replaceChildren(el("p",{class:"quote",style:{marginTop:"0"}}, end ? "Stay like this for one more breath." : LOOSE[i]),
+    el("div",{class:"row"}, end ? btn("Start again", () => loose(0,true)) : btn("Next", () => loose(i+1,true), true)));
+  if (focus) box.querySelector("button").focus({preventScroll:true});
+}
+
+/* ---------- paint: a small brush that draws each step ---------- */
+const hex = h => [1,3,5].map(i => parseInt(h.slice(i,i+2),16));
+const blend = (a,b,t) => { const x = hex(a), y = hex(b); return "#"+x.map((v,i) => Math.max(0,Math.min(255,Math.round(v+(y[i]-v)*t))).toString(16).padStart(2,"0")).join(""); };
+function dab(k, col, x, y, len, w, ang, bend){
+  const {c,r} = k, n = Math.max(3,Math.round(w*.9));
+  c.save(); c.translate(x,y); c.rotate(ang||0); c.lineCap = "round"; c.strokeStyle = col;
+  for (let i = 0; i < n; i++){
+    const o = (i/(n-1)-.5)*w; c.globalAlpha = .45+r()*.5; c.lineWidth = .8+r()*1.5;
+    c.beginPath(); c.moveTo(-len/2+r()*len*.12,o); c.quadraticCurveTo(0,o+(bend||0),len/2-r()*len*.15,o+(r()-.5)*1.5); c.stroke();
+  }
+  c.restore();
+}
+function wash(k, y0, y1, a, b){
+  const {c,r} = k, g = c.createLinearGradient(0,y0,0,y1); g.addColorStop(0,a); g.addColorStop(1,b);
+  c.fillStyle = g; c.fillRect(0,y0,320,y1-y0);
+  c.save(); c.beginPath(); c.rect(0,y0,320,y1-y0); c.clip();
+  for (let y = y0+3; y < y1+4; y += 8) for (let x = -10; x < 330; x += 46)
+    dab(k, blend(a,b,Math.max(0,Math.min(1,(y-y0)/(y1-y0)+(r()-.5)*.22))), x+r()*26, y+(r()-.5)*4, 74, 10, (r()-.5)*.09, (r()-.5)*4);
+  c.restore();
+}
+function shape(k, col, shade, box, path, ang){
+  const {c,r} = k; c.save(); c.beginPath(); path(c); c.fillStyle = col; c.fill(); c.clip();
+  const n = Math.max(12,Math.round(box[2]*box[3]/130));
+  for (let i = 0; i < n; i++) dab(k, blend(col,shade,r()*.6), box[0]+r()*box[2], box[1]+r()*box[3], 22, 6, (ang||0)+(r()-.5)*.4);
+  c.restore();
+}
+const oval = (x,y,a,b,t) => c => c.ellipse(x,y,a,b||a,t||0,0,6.29);
+const ridge = (y,amp,f,p) => c => { c.moveTo(0,y); for (let x = 0; x <= 320; x += 6) c.lineTo(x, y-amp*(.55+.3*Math.sin(x*f+p)+.15*Math.sin(x*f*2.7+p))); c.lineTo(320,y); };
+const poly = (...p) => c => { p.forEach((q,i) => i ? c.lineTo(q[0],q[1]) : c.moveTo(q[0],q[1])); c.closePath(); };
+const BIRDS = [[88,104,"#6D8794"],[158,112,"#A8694A"],[226,121,"#7C6A58"]];
+
+/* Each step: words, how it looks, and (where it differs) the words for watercolor. */
+const PAINTINGS = [
+  {name:"Calm lake at sunrise", time:"About 40 minutes", colors:[["Blue","#4F8299"],["Yellow","#F2C75C"],["White","#FFFFFF"],["A touch of red","#C4493D"]], steps:[
+    ["Paint the top half as sky. Start with soft blue at the top and add white and a little yellow as you come down. Use long, sideways strokes.", k => wash(k,0,110,"#8FB9CF","#F7DFA6"), "Leave a small circle of dry white paper for the sun. Then paint the top half with watery blue, and let it fade into watery yellow as you come down."],
+    ["Mix blue with a tiny bit of red and white to make a dusty blue-gray. Paint low hills along the middle. Wobbly is good, since hills are.", k => shape(k,"#7F97A8","#55707F",[0,64,320,46],ridge(110,44,.018,.8)), "Let the sky dry first. Mix blue with a tiny bit of red to get a dusty blue-gray, and paint low hills along the middle. Wobbly is good, since hills are."],
+    ["Paint the bottom half as water. Use the sky colors upside down: yellow near the hills, darker blue toward you.", k => wash(k,110,220,"#EBCF9F","#4F8299")],
+    ["Add a small round sun in white with a little yellow. Then drag a few hill-colored strokes sideways just below the hills for the reflection.", k => { shape(k,"#FFF0BE","#FFE08A",[108,28,28,28],oval(122,42,12)); for (let i = 0; i < 16; i++) dab(k,"#7C94A2",k.r()*320,114+k.r()*14,46,3); }, "Tint the white circle with the palest yellow for the sun. Then drag a few hill-colored strokes sideways just below the hills for the reflection."],
+    ["Put short, pale yellow strokes on the water under the sun. Six or seven is plenty. Then stop, even if you want to fix it.", k => { for (let i = 0; i < 17; i++) dab(k,"#FFF1C9",122+(k.r()-.5)*(12+i*4),118+i*5.6,12+i*2.2,2.4); }, "Lift a few pale strokes out of the water under the sun with a clean, damp brush. Then stop, even if you want to fix it."]
+  ]},
+  {name:"Field of poppies", time:"About 30 minutes", colors:[["Red","#CF3B2E"],["Blue","#6FA6C6"],["Yellow","#F0C24B"],["White","#FFFFFF"],["Black","#2A2A2A"]], steps:[
+    ["Paint the top third pale blue, getting lighter as you come down.", k => wash(k,0,92,"#7FB2CF","#E4EEE9")],
+    ["Mix yellow and blue for green. Fill the rest with it, lighter and yellower at the back, darker at the front.", k => wash(k,92,220,"#B7C774","#557A3B"), "Mix yellow and blue for green. Fill the rest with it, lighter at the back. Leave plenty of small white gaps, because red painted over green turns brown."],
+    ["Dab a bumpy row of dark green trees where the field meets the sky. Just push the brush down and lift it.", k => { for (let i = 0; i < 46; i++) dab(k,blend("#3F6142","#6C8A56",k.r()),i*7+k.r()*6,90-k.r()*11,9,8,1.2); }],
+    ["Now the poppies. Tiny red dots far away, big loose red blobs up close. Don't plan where they go.", k => { for (let i = 0; i < 62; i++){ const d = i/62, y = 102+d*d*108; dab(k,blend("#D8402F","#A92A22",k.r()),k.r()*320,y,3+d*17,2.5+d*11,(k.r()-.5)*.6); } }, "When it's dry, fill the white gaps with red. Tiny dots far away, big loose blobs up close. Don't worry if they spill over."],
+    ["Add a small dark dot to the biggest poppies and flick a few thin stems upward. That's a field.", k => { for (let i = 0; i < 12; i++) dab(k,"#2B2A28",14+i*26+(k.r()-.5)*14,178+k.r()*32,4,4); for (let i = 0; i < 34; i++) dab(k,blend("#3E5F2E","#9DB860",k.r()),k.r()*320,206+k.r()*8,24+k.r()*14,1.6,-1.57+(k.r()-.5)*.5,3); }]
+  ]},
+  {name:"Birds of the air", time:"About 35 minutes", note:"Matthew 6:26", colors:[["Blue","#6D8794"],["Brown","#7A5A41"],["Orange","#D98B3A"],["Green","#6E8F4E"],["White","#FFFFFF"]], steps:[
+    ["Cover everything in a pale wash, blue at the top and warm cream at the bottom.", k => wash(k,0,220,"#BFD8DF","#F4E6CC")],
+    ["Paint one long brown branch across the middle, sloping a little. Press harder at one end so it gets thicker.", k => { for (let x = 0; x < 330; x += 22) dab(k,blend("#6E513B","#4C3829",k.r()),x,122+x*.09,38,11-x*.02,.09); dab(k,"#5C4432",268,122,58,4,-.7); dab(k,"#5C4432",40,140,48,4,.6); }, "Let the background dry. Then paint one long brown branch across the middle, sloping a little. Press harder at one end so it gets thicker."],
+    ["Paint three birds. Each one is a fat egg with a smaller circle on top. Make them different colors.", k => BIRDS.forEach(([x,y,col]) => { shape(k,col,blend(col,"#2B2B2B",.35),[x-20,y-18,42,38],oval(x,y,20,16,-.35),.6); shape(k,col,blend(col,"#2B2B2B",.2),[x+4,y-30,24,24],oval(x+13,y-18,10)); })],
+    ["Give each bird a wing, a short straight tail and a tiny orange beak.", k => BIRDS.forEach(([x,y,col]) => { dab(k,blend(col,"#1F1F1F",.45),x-6,y+1,24,9,.35,4); dab(k,blend(col,"#1F1F1F",.35),x-26,y+10,22,5,-.5); shape(k,"#D98B3A","#B86F24",[x+22,y-22,10,8],poly([x+22,y-21],[x+31,y-17],[x+22,y-14])); })],
+    ["Add a dark dot for each eye and a few green leaves on the branch. They aren't worried about anything.", k => { BIRDS.forEach(([x,y]) => { k.c.fillStyle = "#1D1D1D"; k.c.beginPath(); k.c.arc(x+16,y-20,1.9,0,6.29); k.c.fill(); }); [[290,104],[276,112],[300,120],[24,130],[52,152],[34,148],[300,152],[190,142]].forEach(([x,y],i) => dab(k,blend("#6E8F4E","#A6B865",k.r()),x,y,16,7,i*.9,3)); }]
+  ]},
+  {name:"Light in the window", time:"About 35 minutes", note:"For a night you can't switch off", colors:[["Dark blue","#1E3552"],["Black","#1B1F24"],["White","#FFFFFF"],["Yellow","#F3C65A"]], steps:[
+    ["Paint the whole thing dark blue, a bit lighter near the bottom. Big brush, big strokes.", k => wash(k,0,220,"#15263F","#4A6A8B"), "Draw a small circle for the moon and a tiny square for a window, and keep both dry and white. Paint everything else dark blue, a bit lighter near the bottom."],
+    ["Add a round moon in white with a tiny bit of yellow. It doesn't need to be a perfect circle.", k => shape(k,"#F6EFD2","#DDD2A6",[214,24,44,44],oval(238,48,19)), "Touch the palest yellow onto one side of the moon."],
+    ["Mix dark blue with black and paint a rolling hill across the bottom.", k => shape(k,"#1A2733","#0E161E",[0,140,320,80],c => { ridge(196,52,.013,2.2)(c); c.lineTo(320,220); c.lineTo(0,220); c.closePath(); })],
+    ["Put a small dark house on the hill: a square with a triangle on top. Then give it one bright yellow window.", k => { shape(k,"#0F1820","#1C2934",[82,130,46,36],poly([84,166],[84,144],[126,144],[126,166])); shape(k,"#0B1218","#1C2934",[76,120,58,26],poly([77,146],[105,122],[133,146])); shape(k,"#FFD66B","#F3B93F",[98,150,12,12],poly([98,150],[109,150],[109,161],[98,161])); }, "Put a small dark house around the white square: a square with a triangle on top. Then fill the window with yellow."],
+    ["Dot in some stars with the tip of the brush. Someone in that house is safe and asleep.", k => { for (let i = 0; i < 40; i++){ const x = k.r()*320, y = k.r()*118; if (Math.hypot(x-238,y-48) < 24) continue; k.c.globalAlpha = .5+k.r()*.5; k.c.fillStyle = "#FFFBEA"; k.c.beginPath(); k.c.arc(x,y,.6+k.r()*1.3,0,6.29); k.c.fill(); } k.c.globalAlpha = 1; }, "Dot in some stars with a white gel pen or thick white paint. Someone in that house is safe and asleep."]
+  ]},
+  {name:"The boat after the storm", time:"About 40 minutes", note:"Mark 4:39", colors:[["Blue","#416F80"],["Gray","#8A979C"],["Yellow","#F1CE7A"],["Brown","#6A4630"],["White","#FFFFFF"]], steps:[
+    ["Paint the sky: storm gray at the very top, breaking into warm yellow lower down.", k => wash(k,0,120,"#76868E","#F6DDA0"), "Lightly pencil a sail and keep it dry and white. Then paint the sky: storm gray at the very top, breaking into warm yellow lower down."],
+    ["Paint the sea underneath in blue-green. Keep the strokes flat and quiet, because the wind has stopped.", k => wash(k,120,220,"#A9BDB0","#2F5C6D")],
+    ["Paint the boat: a brown shape like a smile with a flat top. Add one straight line up for the mast.", k => { dab(k,"#4B3222",162,96,96,3,-1.57); shape(k,"#6F4931","#3F2819",[108,138,110,30],c => { c.moveTo(108,139); c.quadraticCurveTo(162,147,218,137); c.quadraticCurveTo(204,168,164,168); c.quadraticCurveTo(122,168,108,139); }); }],
+    ["Add the sail as a tall white triangle, slightly curved.", k => shape(k,"#FBF4E4","#DCCFB4",[164,50,48,84],c => { c.moveTo(166,50); c.quadraticCurveTo(214,92,210,130); c.lineTo(166,132); c.closePath(); },-1.2), "Shade one edge of the white sail with watery gray. Leave the rest as paper."],
+    ["Drag soft yellow and dark strokes sideways on the water under the boat. It got through.", k => { for (let i = 0; i < 12; i++) dab(k,"#2A4A56",162+(k.r()-.5)*70,170+i*2.6,36,2.4); for (let i = 0; i < 20; i++) dab(k,"#F8E3AE",40+k.r()*250,(i%2 ? 172 : 124)+k.r()*(i%2 ? 42 : 10),24+k.r()*20,2); }]
+  ]},
+  {name:"One pear", time:"About 25 minutes", note:"Good for a first try", colors:[["Yellow","#E2BE4A"],["Green","#8FA047"],["Blue","#7FA3AD"],["Brown","#6A4A32"],["White","#FFFFFF"]], steps:[
+    ["Paint the top two thirds soft blue for the wall and the bottom third cream for the table.", k => { wash(k,0,146,"#89AEB7","#A9C6C8"); wash(k,146,220,"#EBDCC0","#D9C39C"); }, "Pencil in a pear and paint around it. Soft blue for the wall, cream for the table."],
+    ["Mix yellow with a little green. Paint a big round bottom, then a smaller round top, and join them up.", k => shape(k,"#D9BC4C","#B9A53E",[112,40,96,140],c => { c.moveTo(160,48); c.bezierCurveTo(192,48,180,92,200,118); c.bezierCurveTo(222,152,196,180,160,180); c.bezierCurveTo(124,180,98,152,120,118); c.bezierCurveTo(140,92,128,48,160,48); },1.2)],
+    ["Add more green to the mix and paint down one side. That's the side away from the light.", k => { k.c.save(); k.c.beginPath(); k.c.moveTo(160,48); k.c.bezierCurveTo(192,48,180,92,200,118); k.c.bezierCurveTo(222,152,196,180,160,180); k.c.lineTo(160,48); k.c.clip(); for (let i = 0; i < 46; i++){ const y = 56+i*2.7; dab(k,blend("#8C9A40","#6C7C34",k.r()),174+(y > 104 ? Math.min(20,(y-104)*.6) : 0)+k.r()*12,y,20,7,1.35); } k.c.restore(); }],
+    ["Paint a soft gray-blue shadow on the table next to the green side.", k => { for (let i = 0; i < 16; i++) dab(k,blend("#8D8A80","#A89C84",k.r()),222+(k.r()-.5)*40,174+(k.r()-.5)*12,48,4,-.05); }],
+    ["Add a brown stem and one small white dab where the light hits. One pear, finished.", k => { dab(k,"#5A3E2A",164,38,28,4,-1.2,3); for (let i = 0; i < 3; i++) dab(k,"#FFF6D2",140+i*3,126+i*5,16,3,1.9); }, "Add a brown stem. For the light, wet one small spot, wait a moment and dab it with a tissue. One pear, finished."]
+  ]}
+];
+const MEDIUM = {
+  acrylic:["Acrylic",["It dries in minutes, so squeeze out a little at a time.","Made a mark you don't like? Let it dry and paint over it, or leave it.","Rest your brushes in water while you work, then wash them with soap. Dried acrylic ruins a brush."]],
+  water:["Watercolor",["Go from light to dark. The white of the paper is your white paint.","Let one layer dry before the next, unless you want the colors to run together.","Tape the paper down at the edges so it dries flat."]],
+  oil:["Oil",["It stays wet for days, so there's no rush. Wait a few days between steps, or paint very gently over the wet layer.","Open a window, especially if you use thinner.","Rags with oil on them can heat up and catch fire by themselves. Never leave them in a pile. Spread them flat outside to dry before you throw them out."]],
+  unsure:["Not sure",["The tube or the box will say. Many beginner sets are acrylic.","If the label says to clean up with thinner, it's oil. If it says soap and water, it's probably acrylic or watercolor.","Come back and pick one, and the steps will match your paint."]]
+};
+const MOODS = {
+  worried:["Worried",["Paint your worry as weather. Then paint the sky the morning after.","Write the worry on the page in pencil. Then paint over it until you can't read it.","Cover a whole page in one color, as slowly as you can.","Paint a pair of open hands. Simple shapes are fine.","Close your eyes and paint for one minute. Then turn whatever you made into a garden."]],
+  tired:["Tired",["Paint a row of small squares, each one a little lighter than the last.","Paint your cup of tea or coffee before you drink it.","Put two colors next to each other and watch what happens where they meet.","Paint five leaves. No branches, only leaves."]],
+  happy:["Happy",["Paint something in your kitchen in colors it isn't.","Paint a bunch of flowers as blobs, then add stems at the end.","Paint the best meal you ever had with people you love.","Make a small card for someone, with one flower on the front."]],
+  praying:["Prayerful",["Read Psalm 23 and paint the still waters.","Paint a color for each person you're praying for, side by side.","Paint a single candle in a dark room.","Paint a sunrise and thank God for one thing with each color.","Paint a cross with flowers growing around the bottom."]]
+};
+const PAINT_RULES = [
+  "Leave one mark you don't like.",
+  "Stop five minutes before you think it's finished.",
+  "Don't wipe anything off today.",
+  "Use the biggest brush you have for the whole thing.",
+  "Don't show it to anybody unless you want to.",
+  "Pick your colors in ten seconds.",
+  "Paint it once. No starting over."
+];
+const TUBES = {red:["Red","#C8352B"],yellow:["Yellow","#F4C430"],blue:["Blue","#2A5CAA"],white:["White","#FAFAF7"],black:["Black","#1F1F21"]};
+const MIXES = {
+  "red+yellow":["Orange","#E5792B","Start with the yellow and add red a little at a time. Red takes over quickly."],
+  "blue+yellow":["Green","#4C8C4A","Start with the yellow. For a softer, more natural green, add a tiny bit of red."],
+  "blue+red":["Purple","#5E3A73","If it looks brown, your red has some orange in it. A pinker red makes a cleaner purple."],
+  "red+white":["Pink","#E8949A","Add the red to the white, not the other way round."],
+  "white+yellow":["Pale yellow","#F9E6A0","Good for sunlight and the glow around a window."],
+  "blue+white":["Sky blue","#8FB2DA","Add the blue to the white in tiny amounts. It's a good start for most skies."],
+  "black+red":["Deep maroon","#5B1F1F","Use only a speck of black."],
+  "black+yellow":["Olive green","#6F6A2C","Surprising, but true. It's lovely for leaves and shadows on grass."],
+  "black+blue":["Navy","#1B2C4A","Good for night skies and deep water."],
+  "black+white":["Gray","#8E9092","Add a little blue to it for stormy clouds."]
+};
+
+function drawPainting(cv, p, upto){
+  cv.width = 640; cv.height = 440;
+  const c = cv.getContext("2d"); c.scale(2,2); c.fillStyle = "#FBF8F0"; c.fillRect(0,0,320,220);
+  for (let i = 0; i <= upto && i < p.steps.length; i++){ c.save(); p.steps[i][1]({c, r:seeded(31+i*7)}); c.restore(); }
+}
+const stepWords = (p,i) => (data.art.medium === "water" && p.steps[i][2]) || p.steps[i][0];
+const setArt = o => { data.art = Object.assign({}, data.art, o); save(); };
+let artMood = "worried", artIdea = Math.floor(Math.random()*20), mixA = "blue", mixB = "yellow", paintTitle = "", dropping = null, artNote = "";
+
+function paintAlong(focus){
+  const box = $("along"), a = data.art, p = PAINTINGS[a.p];
+  if (!p){
+    box.replaceChildren(el("h2",{},"Follow along, step by step"), el("p",{class:"quiet"}, "Pick one. Each has five steps, with a picture for every step."),
+      el("div",{class:"easels"}, PAINTINGS.map((q,i) => { const cv = el("canvas",{"aria-hidden":"true"}); drawPainting(cv,q,9);
+        return el("button",{type:"button",on:{click(){ setArt({p:i,s:0}); paintAlong(true); }}}, cv, el("strong",{},q.name), el("small",{}, q.note || q.time)); })),
+      pills("medium","What kind of paint do you have?", Object.entries(MEDIUM).map(([k,v]) => [k,v[0]]), a.medium, v => { setArt({medium:v}); paintTips(); }));
+  } else {
+    const last = p.steps.length, done = a.s >= last, s = Math.min(a.s,last-1), cv = el("canvas",{class:"canvas",role:"img","aria-label":done ? "The finished painting: "+p.name : p.name+" after step "+(s+1)});
+    drawPainting(cv,p,s);
+    const move = n => () => { setArt({s:n}); paintAlong(true); };
+    const leave = el("button",{type:"button",class:"link",style:{display:"block",marginTop:"8px"},on:{click(){ setArt({p:null,s:0}); hush(); paintAlong(true); }}}, "Choose a different painting");
+    box.replaceChildren(...[el("h2",{},p.name), cv,
+      done ? el("p",{class:"quote"}, "You made that. Yours won't look like this one, and it isn't supposed to.") : el("p",{class:"quiet",style:{marginTop:"14px"}}, "Step "+(s+1)+" of "+last+(s ? "" : ". "+p.time)),
+      done ? el("p",{}, "Leave it somewhere you'll see it tomorrow, and don't touch it up tonight.") : el("p",{style:{fontSize:"1.25rem",marginTop:"6px"}}, stepWords(p,s)),
+      !done && s === 0 ? el("ul",{class:"tubes","aria-label":"Colors you'll need"}, p.colors.map(([n,h]) => el("li",{}, el("i",{style:{background:h}}), n))) : null,
+      el("div",{class:"row"}, done ? btn("Add a photo of mine", () => { const g = $("art-gallery"); g.scrollIntoView({block:"start"}); g.focus({preventScroll:true}); }, true) : btn(s === last-1 ? "I'm finished" : "Next step", move(s+1), true),
+        a.s > 0 ? btn("Go back a step", move(a.s-1)) : null),
+      leave].filter(Boolean));
+    if (focus && !done) speak(stepWords(p,s));
+  }
+  if (focus){ box.scrollIntoView({block:"start"}); box.focus({preventScroll:true}); }
+}
+function paintIdea(){
+  const l = MOODS[artMood][1];
+  $("idea").replaceChildren(el("h2",{},"What should I paint?"), pills("mood","How are you feeling?", Object.entries(MOODS).map(([k,v]) => [k,v[0]]), artMood, v => { artMood = v; artIdea = 0; $("ideaText").textContent = MOODS[v][1][0]; }),
+    el("p",{class:"quote",id:"ideaText",role:"status",style:{marginTop:"18px"}}, l[artIdea%l.length]), el("div",{class:"row"}, btn("Another idea", () => { const m = MOODS[artMood][1]; artIdea++; $("ideaText").textContent = m[artIdea%m.length]; })));
+}
+function paintRule(){
+  const [y,m,d] = dayKey(Date.now()).split("-").map(Number);
+  $("rule").replaceChildren(el("h2",{},"Today's painting rule"), el("p",{class:"quote"}, PAINT_RULES[Math.round(Date.UTC(y,m-1,d)/DAY)%PAINT_RULES.length]), el("p",{class:"quiet"}, "It's good practice for everything else."));
+}
+function paintMix(){
+  const spot = h => el("i",{class:"spot",style:{background:h}}), opts = Object.entries(TUBES).map(([k,v]) => [k,v[0]]), out = el("div",{role:"status"});
+  const result = () => {
+    const m = MIXES[[mixA,mixB].sort().join("+")];
+    out.replaceChildren(el("div",{class:"mix","aria-hidden":"true"}, spot(TUBES[mixA][1]), "+", spot(TUBES[mixB][1]), "=", spot(m ? m[1] : TUBES[mixA][1])),
+      el("p",{class:"quote"}, m ? m[0] : "Still "+TUBES[mixA][0].toLowerCase()), el("p",{}, m ? m[2] : "Pick two different colors to mix them."));
+  };
+  $("mixBox").replaceChildren(pills("mixa","First color",opts,mixA,v => { mixA = v; result(); }), pills("mixb","Second color",opts,mixB,v => { mixB = v; result(); }), out,
+    el("p",{class:"quiet",style:{marginTop:"14px"}}, "Screens can't match real paint exactly, so test it on a scrap first. If a color is too bright, add a tiny bit of its opposite: red and green, blue and orange, yellow and purple."));
+  result();
+}
+function paintTips(){ const m = MEDIUM[data.art.medium] || MEDIUM.unsure; $("tipTitle").textContent = data.art.medium === "unsure" ? "Which paint do I have?" : m[0]+" basics"; $("tips").replaceChildren(el("div",{class:"fine"}, el("ul",{}, m[1].map(t => el("li",{},t))))); }
+
+/* photos of paintings: kept in this browser, separate from the worries */
+let artDB = null, hasArt = false;
+function artStore(mode, fn){
+  artDB = artDB || new Promise((ok,no) => { const q = indexedDB.open("set-it-down",1); q.onupgradeneeded = () => q.result.createObjectStore("art",{keyPath:"id"}); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); });
+  return artDB.then(db => new Promise((ok,no) => { const t = db.transaction("art",mode), q = fn(t.objectStore("art")); t.oncomplete = () => ok(q.result); t.onerror = t.onabort = () => no(t.error); }), e => { artDB = null; throw e; });
+}
+function shrink(file){
+  return new Promise((ok,no) => { const u = URL.createObjectURL(file), im = new Image();
+    im.onload = () => { const s = Math.min(1,1000/Math.max(im.naturalWidth,im.naturalHeight)), cv = document.createElement("canvas"); cv.width = Math.max(1,Math.round(im.naturalWidth*s)); cv.height = Math.max(1,Math.round(im.naturalHeight*s));
+      const c = cv.getContext("2d"); c.fillStyle = "#fff"; c.fillRect(0,0,cv.width,cv.height); c.drawImage(im,0,0,cv.width,cv.height); URL.revokeObjectURL(u); ok(cv.toDataURL("image/jpeg",.84)); };
+    im.onerror = () => { URL.revokeObjectURL(u); no(new Error("picture")); }; im.src = u; });
+}
+async function addPhoto(file){
+  let src; try { src = await shrink(file); } catch(e){ artNote = "That file didn't open as a picture. Try a photo from your camera roll."; return paintGallery(); }
+  try { await artStore("readwrite", s => s.put({id:uid(), at:Date.now(), title:paintTitle.trim(), src})); paintTitle = ""; artNote = "Saved. You made that."; }
+  catch(e){ artNote = "This browser couldn't keep the photo. The original is still in your camera roll."; }
+  return paintGallery();
+}
+async function paintGallery(){
+  let list = [], ok = true; try { list = await artStore("readonly", s => s.getAll()); } catch(e){ ok = false; }
+  hasArt = list.length > 0;
+  list.sort((a,b) => b.at-a.at);
+  const title = el("input",{type:"text",id:"paintTitle",maxLength:60,autocomplete:"off",placeholder:"My first pear",on:{input(){ paintTitle = title.value; }}}); title.value = paintTitle;
+  const file = el("input",{type:"file",id:"paintFile",accept:"image/*",class:"hide",tabIndex:-1,"aria-hidden":"true",on:{change(){ if (file.files[0]) addPhoto(file.files[0]); }}});
+  $("art-gallery").replaceChildren(...[el("h2",{}, list.length ? (list.length === 1 ? "1 painting so far" : list.length+" paintings so far") : "Your paintings"),
+    el("p",{class:"quiet"}, ok ? "Take a photo of each one, even the ones you don't love. In a few months you'll want to see where you started." : "This browser won't keep photos. A regular (not private) window usually fixes that."),
+    ok ? el("div",{class:"field"}, el("label",{for:"paintTitle",class:"quiet",style:{display:"block",marginBottom:"10px"}}, "Name it, if you like"), title, el("div",{class:"row"}, file, btn("Add a photo", () => file.click(), true))) : null,
+    el("p",{class:"say",role:"status"}, artNote),
+    list.length ? el("ul",{class:"wall"}, list.map(x => el("li",{}, el("img",{src:x.src,alt:x.title || "Painting from "+longDay(x.at)}), x.title ? el("strong",{class:"overwrap"},x.title) : null, el("small",{},longDay(x.at)),
+      el("button",{type:"button",class:"link","aria-label":(dropping === x.id ? "Tap again to remove " : "Remove ")+(x.title || "this painting"),on:{async click(){ if (dropping !== x.id){ dropping = x.id; return paintGallery(); } dropping = null; artNote = ""; try { await artStore("readwrite", s => s.delete(x.id)); } catch(e){} paintGallery(); }}}, dropping === x.id ? "Tap again to remove" : "Remove")))) : null].filter(Boolean));
+}
+function renderPaint(){ artNote = ""; dropping = null; paintAlong(); paintIdea(); paintRule(); paintMix(); paintTips(); paintGallery(); }
+
+/* ---------- shore ---------- */
+const kindOf = i => i.outcome || "out";
+function pebbleStyle(id){
+  let a = 7; for (const ch of id) a = Math.imul(a^ch.charCodeAt(0),16777619);
+  const r = seeded(a), w = 48+Math.round(r()*36), q = () => 42+Math.round(r()*16);
+  const p = [q(),q()], v = [q(),q()];
+  return {width:w+"px", height:Math.max(44,Math.round(w*(.68+r()*.16)))+"px", borderRadius:p[0]+"% "+(100-p[0])+"% "+p[1]+"% "+(100-p[1])+"%/"+v[0]+"% "+v[1]+"% "+(100-v[1])+"% "+(100-v[0])+"%", transform:"rotate("+Math.round(r()*24-12)+"deg)"};
+}
+function score(c){
+  const seen = c.never+c.through, total = seen+c.handled+c.faded+c.out;
+  if (!seen) return [total === 1 ? "1 worry set down" : total+" worries set down", "When it's time to look back on one, you'll see here whether it came true."];
+  if (!c.never) return [seen === 1 ? "It happened, and you got through it" : seen+" happened, and you got through them", "You handled the real thing. You didn't need to rehearse it."];
+  if (seen === 1) return ["It never happened", "That's the first one you've looked back on."];
+  return [c.never+" of "+seen+" never happened", c.through ? "You got through the "+(c.through === 1 ? "one" : c.through)+" that did." : "Not one of them came true so far."];
+}
+function renderShore(focus){
+  const box = $("v-shore"), items = data.items.filter(i => i.kind !== "parked"), kids = [];
+  const c = {never:0,through:0,handled:0,faded:0,out:0}; items.forEach(i => c[kindOf(i)]++);
+  const left = Object.keys(data.done).length;
+  if (!items.length){
+    const eg = ["never","never","handled","never","through","never","faded","never","never","out","never","handled","never","out"];
+    kids.push(el("div",{class:"panel lead"}, el("h2",{class:"score"}, "No stones yet"), el("p",{}, "Set down your first worry and it will land here. Later you'll come back and mark whether it ever happened."),
+      el("div",{class:"beach eg"}, el("span",{class:"tag"},"Example"), el("div",{class:"pile","aria-hidden":"true"}, eg.map((k,i) => el("span",{class:"peb k-"+k,style:pebbleStyle("example"+i)})))),
+      el("p",{class:"quiet",style:{marginTop:"16px"}}, "What a few weeks could look like. Pale stones are worries that never happened.")));
+  } else {
+    const [a,b] = score(c), sel = picked && byId(picked);
+    const again = id => { renderShore(); const n = box.querySelector('[data-id="'+id+'"]'); if (n) n.focus({preventScroll:true}); };
+    kids.push(el("div",{class:"panel lead",id:"s-top",tabIndex:-1}, el("h2",{class:"score"},a), el("p",{},b),
+      el("div",{class:"beach"}, el("div",{class:"pile"}, items.map(i => el("button",{type:"button",class:"peb k-"+kindOf(i),style:pebbleStyle(i.id),"data-id":i.id,"aria-pressed":String(picked === i.id),"aria-label":i.text+". "+KINDS[kindOf(i)],on:{click(){ picked = picked === i.id ? null : i.id; again(i.id); }}})))),
+      sel ? el("div",{class:"pick",role:"status"}, el("p",{class:"quiet"}, longDay(sel.at)+". "+KINDS[kindOf(sel)]+"."), el("p",{class:"quote overwrap"}, sel.text),
+        el("button",{type:"button",class:"link",on:{click(){ data.items = data.items.filter(x => x.id !== sel.id); picked = null; save(); renderShore("s-top"); }}}, "Remove this stone"))
+        : el("p",{class:"quiet",style:{marginTop:"16px"}}, "Tap a stone to read it."),
+      el("ul",{class:"key"}, Object.keys(KINDS).filter(k => c[k]).map(k => el("li",{}, el("span",{class:"peb k-"+k}), el("span",{},KINDS[k]), el("b",{},String(c[k])))))));
+  }
+  if (left) kids.push(el("div",{class:"panel"}, el("h2",{}, left === 1 ? "1 thing left alone" : left+" things left alone"), el("p",{class:"quote"}, data.done[Object.keys(data.done).sort().pop()]), el("p",{class:"quiet"}, "That was the most recent one.")));
+
+  const fine = Object.keys(data.fine).sort().reverse();
+  if (fine.length) kids.push(el("div",{class:"panel fine"}, el("h2",{}, fine.length === 1 ? "1 thing went fine without you" : fine.length+" things went fine without you"),
+    el("ul",{}, fine.slice(0,7).map(k => el("li",{class:"overwrap"}, data.fine[k]))), fine.length > 7 ? el("p",{class:"quiet"}, "These are the 7 most recent.") : null));
+
+  const wk = weekLines(Date.now());
+  if (wk) kids.push(el("div",{class:"panel"}, el("h2",{},"Your last 7 days"), weekList(wk)));
+  if (items.length >= 3){
+    const by = {}; items.forEach(i => { const t = topicOf(i); (by[t] = by[t] || []).push(i); });
+    const rows = Object.entries(by).sort((a,b) => b[1].length-a[1].length);
+    const rated = items.filter(i => i.before && i.after), easier = rated.filter(i => i.after < i.before).length;
+    const guessed = items.filter(i => i.closer && i.worst && i.likely), calm = guessed.filter(i => i.closer === "likely").length;
+    kids.push(el("div",{class:"panel"}, el("h2",{},"What you worry about most"), el("ul",{class:"topics",style:{marginTop:"12px"}}, rows.map(([k,l]) => {
+      const never = l.filter(i => i.outcome === "never").length, seen = never+l.filter(i => i.outcome === "through").length;
+      return el("li",{}, el("strong",{}, TOPICS[k]+": "+l.length), el("small",{}, seen ? never+" of the "+seen+" you looked back on never happened" : "None looked back on yet")); })),
+      rated.length ? el("p",{}, easier+" of "+rated.length+" felt lighter after you let go.") : null,
+      guessed.length ? el("p",{}, "Your calmer guess was closer "+calm+" of "+guessed.length+(guessed.length === 1 ? " time." : " times.")) : null));
+  }
+
+  const time = el("input",{type:"time",id:"worryTime",on:{change(){ if (!time.value) { time.value = data.worryTime; return; }
+    const now = Date.now(); data.worryTime = time.value; parked().forEach(i => { if (i.until > now) i.until = nextWorry(now, data.worryTime); }); save(); renderHead(); }}});
+  time.value = data.worryTime;
+  kids.push(el("div",{class:"panel"}, el("div",{class:"set"}, el("h2",{}, el("label",{for:"worryTime"},"Daily worry time")), time),
+    el("p",{class:"quiet",style:{marginTop:"12px"}}, "Parked worries wait until then. Pick a time that isn't close to bedtime. This page can't send reminders, so set an alarm on your phone if you'd like a nudge.")));
+  kids.push(ownPanel("notes","Notes from people who love you","They show up on the Calm page, the night screen and after you let a worry go.","You raised us well. We've got this."),
+    ownPanel("own","Your own things to leave alone","These take turns with the daily ones on the Today page.","Let everyone pack their own bag"), pillsPanel(), backupPanel());
+  kids.push(el("div",{class:"foot",id:"s-foot",tabIndex:-1}, el("p",{}, "Verses shown here are from the King James Version. The NIV links open Bible Gateway. What you write stays in this browser on this device. Nobody else can read it, and clearing your browser's data erases it."),
+    erasing ? el("div",{class:"row"}, btn("Erase everything for good, photos too", () => { artStore("readwrite", s => s.clear()).catch(() => {}); data = Object.assign(blank(),{big:data.big}); session = null; picked = null; erasing = hasArt = false; save(); renderShore("s-foot"); }), btn("Keep it", () => { erasing = false; renderShore("s-foot"); }))
+      : (data.items.length || left || hasArt || fine.length || data.notes.length || data.own.length) ? el("button",{type:"button",class:"link",on:{click(){ erasing = true; renderShore("s-foot"); }}}, "Erase everything") : null));
+  box.replaceChildren(...kids);
+  if (focus === "s-restored"){ box.prepend(el("div",{class:"panel",id:"s-restored",tabIndex:-1}, el("h2",{},"Your backup is restored"))); scrollTo(0,0); }
+  if (focus) focusCard(focus);
+}
+
+const applyBig = () => document.documentElement.classList.toggle("big", !!data.big);
+function ownPanel(key, title, why, ph){
+  const drafts = {notes:() => noteDraft, own:() => ownDraft}, note = el("p",{class:"say",role:"status"});
+  const setDraft = v => { if (key === "notes") noteDraft = v; else ownDraft = v; };
+  const t = el("textarea",{id:"new-"+key,rows:2,maxLength:240,placeholder:ph,style:{minHeight:"84px"},on:{input(){ setDraft(t.value); note.textContent = ""; }}}); t.value = drafts[key]();
+  const d = el("details",{class:"panel",id:"p-"+key,tabIndex:-1,on:{toggle(){ d.open ? openBits.add(key) : openBits.delete(key); }}}, el("summary",{}, el("span",{}, el("strong",{},title), el("small",{}, data[key].length ? data[key].length+" added" : "None added yet"))),
+    el("div",{class:"inner"}, el("label",{for:"new-"+key,class:"quiet",style:{display:"block",marginBottom:"10px"}}, why), t, note,
+      el("div",{class:"row"}, btn("Add it", () => { const v = t.value.trim(); if (!v){ note.textContent = "Write something first."; t.focus(); return; } data[key].push(v); setDraft(""); save(); renderShore("p-"+key); })),
+      data[key].length ? el("ul",{class:"list"}, data[key].map((x,i) => el("li",{}, el("span",{class:"overwrap"},x), el("button",{type:"button",class:"link","aria-label":"Remove: "+x,on:{click(){ data[key].splice(i,1); save(); renderShore("p-"+key); }}}, "Remove")))) : null));
+  d.open = openBits.has(key); return d;
+}
+function pillsPanel(){
+  return el("div",{class:"panel"}, el("h2",{},"Text size"), pills("size","Applies to every page",[["std","Standard"],["big","Larger"]], data.big ? "big" : "std", v => { data.big = v === "big"; save(); applyBig(); }));
+}
+function backupPanel(){
+  const note = el("p",{class:"say",role:"status"});
+  const box = el("textarea",{id:"restoreText",rows:3,placeholder:"Paste a backup code here",autocomplete:"off",spellcheck:false,on:{input(){ restoreDraft = box.value; note.textContent = ""; }}});
+  box.value = restoreDraft;
+  return el("div",{class:"panel"}, el("h2",{},"Back up or change phones"),
+    el("p",{class:"quiet"}, "Copy a code and keep it somewhere private, like your notes. Anyone who has the code can read your worries. Photos of your paintings aren't in the code."),
+    el("div",{class:"row"}, btn("Copy my backup code", async () => {
+      const code = makeCode();
+      try { await navigator.clipboard.writeText(code); note.textContent = "Copied. Paste it into your notes to keep it."; }
+      catch(e){ box.value = code; box.focus(); box.select(); note.textContent = "Copying was blocked, so the code is in the box below. Select it and copy it from there."; }
+    })),
+    el("label",{for:"restoreText",class:"quiet",style:{display:"block",margin:"20px 0 10px"}}, "Have a code already? Paste it to add those stones here."), box,
+    el("div",{class:"row"}, btn("Restore from code", () => {
+      const n = restore(box.value);
+      if (n < 0){ note.textContent = "That code didn't work. Copy the whole thing, starting with SID1, and try again."; return; }
+      restoreDraft = ""; renderShore("s-restored");
+    })), note);
+}
+
+/* ---------- keep the page honest while it stays open ---------- */
+let stamp = "";
+const signature = () => { const n = Date.now(); return dayKey(n)+isNight(n)+parked().filter(i => i.until <= n).length+"/"+toCheck(n).length+whenLabel(nextWorry(n,data.worryTime),n); };
+setInterval(() => {
+  if (session && !session.over){ const c = $("clock"); if (c) c.textContent = leftText(); if (Date.now() >= session.end){ session.over = true; renderCards(); } }
+  const s = signature(); if (s !== stamp){ stamp = s; renderHead(); if (view === "today" && !$("cards").contains(document.activeElement)) renderCards(); }
+}, 1000);
+addEventListener("storage", e => { if (e.key === KEY){ data = load(); applyBig(); if (!flow && !nightStep) show(view); } });
+
+/* ---------- start ---------- */
+function start(d){
+  d = d || {};
+  applyBig(); fineDraft = d.fineDraft || ""; restoreDraft = d.restoreDraft || ""; noteDraft = d.noteDraft || ""; ownDraft = d.ownDraft || ""; nightDraft = d.nightDraft || ""; paintTitle = d.paintTitle || "";
+  if (d.draft) draft.value = d.draft;
+  if (d.session) session = d.session;
+  try { localStorage.setItem(KEY+".test","1"); localStorage.removeItem(KEY+".test"); } catch(e){ canSave = false; }
+  $("noSave").hidden = canSave;
+  sense(0,0); loose(0); pray(0); story(0); ringTo(.24); stamp = signature();
+  artStore("readonly", s => s.count()).then(n => { hasArt = n > 0; }, () => {});
+  show(location.hash.slice(1) || d.view);
+  if (d.flow && d.flow.step) openFlow(d.flow); else if (d.nightStep) openNight(d.nightStep);
+}
+start();
+</script>
+</body>
+</html>
