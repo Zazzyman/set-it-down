@@ -423,6 +423,30 @@ html.opening{background:#071320}
 }
 @media (min-width:780px) and (max-width:900px){nav{left:auto;right:18px;transform:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* music */
+.tune{display:inline-flex;align-items:center;gap:8px;margin-left:auto;min-width:46px;min-height:46px;padding:0 16px 0 12px;border-radius:23px;border:1px solid rgba(16,48,58,.16);background:rgba(255,255,255,.3);color:inherit;font-weight:600;font-size:1rem;white-space:nowrap;transition:background .3s}
+.palesky .tune,#wTune{border-color:rgba(255,255,255,.24);background:rgba(6,20,32,.34)}
+.tune .i{width:22px;height:22px;flex:none}
+.tune[hidden]{display:none}
+#wTune{position:absolute;z-index:3;right:max(16px,env(safe-area-inset-right));top:calc(14px + env(safe-area-inset-top));color:#F3F7F5}
+/* the gift */
+#wGift{position:absolute;inset:0;z-index:2;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s;pointer-events:none;text-align:center}
+#wdlg.gift{cursor:pointer}
+#wdlg.gift #wGift{opacity:1;visibility:visible;transition:opacity 1.2s .3s}
+#wGift p{position:absolute;left:0;right:0;top:25vh;top:25vh;top:25svh;padding:0 24px;font:400 clamp(2.5rem,11.5vw,4.25rem)/1.1 var(--display);text-shadow:0 2px 30px rgba(4,12,26,.8)}
+#wGift div{position:absolute;left:0;right:0;bottom:calc(5vh + env(safe-area-inset-bottom));bottom:calc(5vh + env(safe-area-inset-bottom));bottom:calc(5svh + env(safe-area-inset-bottom))}
+#wGift .btn{pointer-events:auto;min-width:170px}
+#wdlg.gift #wNote{opacity:0;animation:none}
+/* a verse to send */
+#c-verse .btn{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff;box-shadow:none}
+#vdlg .flow{text-align:center}
+#vdlg img{display:block;width:auto;height:auto;max-width:100%;max-height:60vh;margin:20px auto 4px;border-radius:18px;box-shadow:0 0 0 1px var(--hair),0 28px 44px -22px rgba(8,28,34,.6)}
+@media (min-width:780px) and (max-width:1120px){#tuneBtn span{display:none}}
+@media (min-width:780px) and (max-width:900px){.bar{padding-right:460px}}
+.brand{white-space:nowrap}
+@media (max-width:359px){#tuneBtn.on span{display:none}}
+@media (max-width:480px){html.big #tuneBtn.on span{display:none}}
 </style>
 </head>
 <body>
@@ -430,13 +454,13 @@ html.opening{background:#071320}
 /* decide before anything is drawn whether the opening should play */
 try { var q = JSON.parse(localStorage.getItem("set-it-down.v1")||"null")||{}; if (matchMedia("(prefers-reduced-motion: no-preference)").matches && (!q.welcomed || (q.opening !== "off" && localStorage.getItem("set-it-down.opened") !== new Date().toDateString()))) { document.documentElement.classList.add("opening"); history.scrollRestoration = "manual"; } } catch(e){}
 </script>
-<svg class="sprite" aria-hidden="true"><symbol id="i-waves" viewBox="0 0 24 24"><path d="M3 8.5c3-3 6-3 9 0s6 3 9 0M3 15.5c3-3 6-3 9 0s6 3 9 0"/></symbol><symbol id="i-brush" viewBox="0 0 24 24"><path d="M3.5 20.5c0-3.6 1.5-5.9 4.4-5.9a3.4 3.4 0 0 1 3.5 3.2c0 2.3-2.9 2.7-7.9 2.7zM10.7 15.2 19 5.4a1.6 1.6 0 0 1 2.4 2.1l-8.7 9.4"/></symbol><symbol id="i-sign" viewBox="0 0 24 24"><path d="M11 3v18M8 21h6M5 5.5h12l3 2.75L17 11H5z"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.6A8.3 8.3 0 1 1 9.4 4a6.6 6.6 0 0 0 10.6 10.6zM17 3.5v3M15.5 5h3"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.3S4 15.6 4 9.8A4.4 4.4 0 0 1 12 7.2a4.4 4.4 0 0 1 8 2.6c0 5.8-8 10.5-8 10.5z"/></symbol><symbol id="i-cross" viewBox="0 0 24 24"><path d="M12 3.5v17M6.8 8.8h10.4"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7c-2-1.6-4.7-2.1-8.5-2.1v13.3c3.8 0 6.5.5 8.5 2.1 2-1.6 4.7-2.1 8.5-2.1V4.9C16.700 4.9 14 5.4 12 7zM12 7v13.300"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.500 12S6 5.700 12 5.700 21.500 12 21.500 12 18 18.300 12 18.300 2.500 12 2.500 12zM12 9.200a2.800 2.800 0 1 1 0 5.600 2.800 2.800 0 0 1 0-5.600z"/></symbol><symbol id="i-feather" viewBox="0 0 24 24"><path d="M20.300 3.700C13 3.400 7.600 7.200 6.700 14.600l-.4 3 3-.3c7.400-1 11.300-6.300 11-13.600zM3.500 20.500l10-10M8.800 15.200h5.700"/></symbol><symbol id="i-page" viewBox="0 0 24 24"><path d="M6 3.500h8.500L18.500 7.500v13H6zM14.300 3.700v4h4M9 12h6.500M9 15.800h4.500"/></symbol><symbol id="i-photo" viewBox="0 0 24 24"><path d="M3.500 5.500h17v13h-17zM3.800 16l4.900-4.800 4 3.900 2.600-2.400 5 4.300M15.500 8.600h.01"/></symbol><symbol id="i-gift" viewBox="0 0 24 24"><path d="M4.500 11h15v9.500h-15zM3.300 7.300h17.400V11H3.300zM12 7.300v13.200M12 7.300C11 4.200 7 3.300 7 5.700c0 1.600 2.400 1.600 5 1.600zM12 7.300c1-3.100 5-4 5-1.600 0 1.600-2.400 1.600-5 1.600z"/></symbol><symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.500s6.200 6.500 6.200 10.800a6.200 6.200 0 0 1-12.400 0C5.800 10 12 3.500 12 3.500zM9 14.500a3 3 0 0 0 2.700 3"/></symbol><symbol id="i-jar" viewBox="0 0 24 24"><path d="M6.500 11.500h11l-1 9h-9zM9 11.500 7.500 4M12 11.500v-8M15 11.500l1.700-6.500"/></symbol><symbol id="i-letter" viewBox="0 0 24 24"><path d="M3.500 5.800h17v12.700h-17zM3.800 6.500l8.200 6.400 8.200-6.400"/></symbol><symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-9.500M12 13.500c0-4.200-2.700-6.500-7.500-6.500 0 4.500 2.700 6.700 7.500 6.500zM12 11.300c0-4 2.500-6.600 7.500-6.800 0 4.600-2.500 7-7.500 6.800z"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M3.500 7.500h9M17.500 7.500h3M3.500 16.500h3M11.500 16.500h9M15 5a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5zM9 14a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5z"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 3.500a3 3 0 0 1 3 3V11a3 3 0 0 1-6 0V6.500a3 3 0 0 1 3-3zM5.500 11.300a6.500 6.500 0 0 0 13 0M12 17.800V21"/></symbol></svg>
+<svg class="sprite" aria-hidden="true"><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5.5v13M15.5 5.5v13"/></symbol><symbol id="i-note" viewBox="0 0 24 24"><path d="M9 18V5.8l10-2.3v11.8M9 9.6l10-2.3"/><circle cx="6.4" cy="18" r="2.6"/><circle cx="16.4" cy="15.3" r="2.6"/></symbol><symbol id="i-waves" viewBox="0 0 24 24"><path d="M3 8.5c3-3 6-3 9 0s6 3 9 0M3 15.5c3-3 6-3 9 0s6 3 9 0"/></symbol><symbol id="i-brush" viewBox="0 0 24 24"><path d="M3.5 20.5c0-3.6 1.5-5.9 4.4-5.9a3.4 3.4 0 0 1 3.5 3.2c0 2.3-2.9 2.7-7.9 2.7zM10.7 15.2 19 5.4a1.6 1.6 0 0 1 2.4 2.1l-8.7 9.4"/></symbol><symbol id="i-sign" viewBox="0 0 24 24"><path d="M11 3v18M8 21h6M5 5.5h12l3 2.75L17 11H5z"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.6A8.3 8.3 0 1 1 9.4 4a6.6 6.6 0 0 0 10.6 10.6zM17 3.5v3M15.5 5h3"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.3S4 15.6 4 9.8A4.4 4.4 0 0 1 12 7.2a4.4 4.4 0 0 1 8 2.6c0 5.8-8 10.5-8 10.5z"/></symbol><symbol id="i-cross" viewBox="0 0 24 24"><path d="M12 3.5v17M6.8 8.8h10.4"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7c-2-1.6-4.7-2.1-8.5-2.1v13.3c3.8 0 6.5.5 8.5 2.1 2-1.6 4.7-2.1 8.5-2.1V4.9C16.700 4.9 14 5.4 12 7zM12 7v13.300"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.500 12S6 5.700 12 5.700 21.500 12 21.500 12 18 18.300 12 18.300 2.500 12 2.500 12zM12 9.200a2.800 2.800 0 1 1 0 5.600 2.800 2.800 0 0 1 0-5.600z"/></symbol><symbol id="i-feather" viewBox="0 0 24 24"><path d="M20.300 3.700C13 3.400 7.600 7.200 6.700 14.600l-.4 3 3-.3c7.400-1 11.300-6.300 11-13.600zM3.500 20.500l10-10M8.800 15.200h5.700"/></symbol><symbol id="i-page" viewBox="0 0 24 24"><path d="M6 3.500h8.500L18.500 7.500v13H6zM14.300 3.700v4h4M9 12h6.500M9 15.800h4.500"/></symbol><symbol id="i-photo" viewBox="0 0 24 24"><path d="M3.500 5.500h17v13h-17zM3.800 16l4.900-4.800 4 3.900 2.600-2.400 5 4.300M15.500 8.600h.01"/></symbol><symbol id="i-gift" viewBox="0 0 24 24"><path d="M4.500 11h15v9.500h-15zM3.300 7.300h17.400V11H3.300zM12 7.300v13.200M12 7.300C11 4.200 7 3.300 7 5.700c0 1.600 2.400 1.600 5 1.600zM12 7.300c1-3.100 5-4 5-1.600 0 1.600-2.400 1.600-5 1.600z"/></symbol><symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.500s6.200 6.500 6.200 10.800a6.200 6.200 0 0 1-12.400 0C5.800 10 12 3.500 12 3.500zM9 14.500a3 3 0 0 0 2.700 3"/></symbol><symbol id="i-jar" viewBox="0 0 24 24"><path d="M6.500 11.500h11l-1 9h-9zM9 11.500 7.500 4M12 11.500v-8M15 11.500l1.700-6.500"/></symbol><symbol id="i-letter" viewBox="0 0 24 24"><path d="M3.500 5.800h17v12.700h-17zM3.800 6.500l8.200 6.400 8.200-6.400"/></symbol><symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-9.500M12 13.500c0-4.200-2.700-6.500-7.500-6.500 0 4.500 2.700 6.700 7.500 6.500zM12 11.300c0-4 2.500-6.600 7.500-6.800 0 4.600-2.500 7-7.500 6.800z"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M3.500 7.500h9M17.500 7.500h3M3.500 16.500h3M11.500 16.500h9M15 5a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5zM9 14a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5z"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 3.500a3 3 0 0 1 3 3V11a3 3 0 0 1-6 0V6.500a3 3 0 0 1 3-3zM5.500 11.300a6.500 6.500 0 0 0 13 0M12 17.800V21"/></symbol></svg>
 <div id="intro"><canvas id="introc" aria-hidden="true"></canvas><div class="title"><b>Set it down</b><span id="introHi"></span></div><button class="ghost" type="button" id="introSkip">Skip</button></div>
 
 <header class="lake">
   <canvas id="lake" aria-hidden="true"></canvas>
   <div class="lake-in">
-    <div class="bar"><span class="brand">Set it down</span></div>
+    <div class="bar"><span class="brand">Set it down</span><button class="tune" type="button" id="tuneBtn" aria-label="Play soft hymns" title="Play soft hymns"><svg class="i" aria-hidden="true"><use href="#i-note"/></svg><span>Music</span></button></div>
     <h1 id="head">What are you carrying?</h1>
     <p id="sub">Write one worry. Decide whose it is. Give God the rest.</p>
   </div>
@@ -492,7 +516,8 @@ try { var q = JSON.parse(localStorage.getItem("set-it-down.v1")||"null")||{}; if
     </div>
     <div class="stack">
       <div class="panel">
-        <div id="waterBox"><div class="set"><h2>Water sound</h2><button class="btn" type="button" id="waterBtn" aria-pressed="false" aria-label="Water sound">Turn on</button></div><p class="quiet" style="margin-top:10px">Slow waves while you breathe, here and on the night screen. If you can't hear them, check that your phone isn't on silent.</p></div>
+        <div id="hymnBox"><div class="set"><h2>Soft hymns</h2><button class="btn" type="button" id="hymnBtn" aria-pressed="false" aria-label="Soft hymns">Play</button></div><p class="quiet" style="margin-top:10px">Amazing Grace and Jesus Loves Me, slow and gentle, with Silent Night in December. They keep playing while you breathe or paint.</p></div>
+        <div id="waterBox"><div class="set" style="margin-top:22px"><h2>Water sound</h2><button class="btn" type="button" id="waterBtn" aria-pressed="false" aria-label="Water sound">Turn on</button></div><p class="quiet" style="margin-top:10px">Slow waves while you breathe, here and on the night screen, and a soft splash when you let a worry go. If you can't hear anything, check that your phone isn't on silent.</p></div>
         <div id="voiceBox" hidden><div class="set" style="margin-top:22px"><h2>Read aloud</h2><button class="btn" type="button" id="voiceBtn" aria-pressed="false" aria-label="Read aloud">Turn on</button></div><p class="quiet" style="margin-top:10px">Close your eyes and listen. This uses your device's own voice.</p></div>
       </div>
       <div id="noteSlot"></div>
@@ -531,7 +556,8 @@ try { var q = JSON.parse(localStorage.getItem("set-it-down.v1")||"null")||{}; if
 
 <dialog id="ndlg" aria-labelledby="nHead"><div class="flow" id="night"></div></dialog>
 
-<dialog id="wdlg" aria-labelledby="wHead"><canvas id="wlake" aria-hidden="true"></canvas><div class="shade"></div><div class="flow" id="welcome"></div><div id="wNote" aria-hidden="true"></div></dialog>
+<dialog id="wdlg" aria-labelledby="wHead"><canvas id="wlake" aria-hidden="true"></canvas><div class="shade"></div><div class="flow" id="welcome"></div><div id="wNote" aria-hidden="true"></div><div id="wGift"><p>A gift for you</p><div><button class="btn main" type="button" id="giftBtn">Open it</button></div></div><button class="tune" type="button" id="wTune" hidden><svg class="i" aria-hidden="true"><use href="#i-note"/></svg><span></span></button></dialog>
+<dialog id="vdlg" aria-labelledby="vHead"><div class="flow" id="vcard"></div></dialog>
 
 <dialog id="film" aria-label="Letting it go"><canvas id="filmc" aria-hidden="true"></canvas><div class="words" id="filmWords" role="status"></div><button class="ghost" type="button" id="filmSkip">Go on</button></dialog>
 
@@ -961,7 +987,7 @@ function Lake(canvas, opt){
     if (me.after) me.after(cx,t,w,h,hz);
   }
   function size(){
-    const b = canvas.getBoundingClientRect(), nd = Math.min(devicePixelRatio||1,2), nw = Math.round(b.width), nh = Math.round(b.height);
+    const b = canvas.getBoundingClientRect(), nd = opt.d || Math.min(devicePixelRatio||1,2), nw = Math.round(b.width), nh = Math.round(b.height);
     if (!nw || !nh){ w = 0; return; } if (nw === w && nh === h && nd === d) return;
     if (nw !== w || nd !== d) lands = {};
     w = nw; h = nh; d = nd; canvas.width = Math.round(w*d); canvas.height = Math.round(h*d); dirty = true; paint(performance.now());
@@ -1073,9 +1099,9 @@ addEventListener("keydown", e => { if (e.key === "Escape" && introEnd){ e.preven
 /* the first time: snow, a star over the water, and the note */
 const welcomeLake = Lake($("wlake"), {hz:.7,sky:"eve",snow:true,pace:16});
 let starTimer = 0;
-function welcomeFilm(){
+function welcomeFilm(long){
   let t0 = 0; clearTimeout(starTimer); wdlg.classList.add("film"); welcomeLake.star = 0; $("wNote").textContent = GIFT_NOTES[0];
-  const up = t => { if (!t0){ t0 = t; if (wdlg.classList.contains("film")) starTimer = setTimeout(settleWelcome,6200); } welcomeLake.star = glide((t-t0-700)/2100); if (welcomeLake.star < 1 && wdlg.open) requestAnimationFrame(up); }; requestAnimationFrame(up);
+  const up = t => { if (!t0){ t0 = t; if (wdlg.classList.contains("film")) starTimer = setTimeout(settleWelcome,long || 6200); } welcomeLake.star = glide((t-t0-700)/2100); if (welcomeLake.star < 1 && wdlg.open) requestAnimationFrame(up); }; requestAnimationFrame(up);
 }
 function settleWelcome(){ clearTimeout(starTimer); if (!wdlg.classList.contains("film")) return; wdlg.classList.remove("film"); $("welcome").inert = false; const h = $("wHead"); if (h) h.focus({preventScroll:true}); }
 
@@ -1165,16 +1191,165 @@ function seaOff(){ if (!sea) return; const {s,g} = sea, now = ac.currentTime; se
 
 /* ---------- first time it is opened ---------- */
 const wdlg = $("wdlg");
-function closeWelcome(){ if (!data.welcomed){ scrollTo(0,0); uncover(); if (!calmMotion.matches) enterView(); } data.welcomed = dayKey(Date.now()); save(); if (wdlg.open) wdlg.close(); homeTip(); renderHead(); }
-wdlg.addEventListener("cancel", e => { e.preventDefault(); closeWelcome(); });
-wdlg.addEventListener("click", settleWelcome);
+function closeWelcome(){ if (!data.welcomed){ scrollTo(0,0); uncover(); if (!calmMotion.matches) enterView(); } data.welcomed = dayKey(Date.now()); save(); wrapUp(); if (wdlg.open) wdlg.close(); homeTip(); renderHead(); }
+wdlg.addEventListener("cancel", e => { e.preventDefault(); gift && !gift.open ? openGift() : wdlg.classList.contains("film") ? settleWelcome() : closeWelcome(); });
+wdlg.addEventListener("close", () => { if (!data.welcomed) closeWelcome(); });
+wdlg.addEventListener("click", () => { if (gift && !gift.open) openGift(); else if (!gift || performance.now()-gift.open > 1800) settleWelcome(); });
 function openWelcome(){
-  if (!wdlg.open) wdlg.showModal(); if (!calmMotion.matches) welcomeFilm();
+  if (!wdlg.open) wdlg.showModal(); if (!calmMotion.matches) giftFilm();
   $("welcome").replaceChildren(el("h2",{id:"wHead",tabIndex:-1}, GIFT_NOTES[0]),
     el("p",{}, "This is a quiet place to set your worries down and give them to God. What you write stays on this device."),
     pills("wsize","Is this easy to read?",[["std","Yes"],["big","Make it larger"]], data.big ? "big" : "std", v => { data.big = v === "big"; save(); applyBig(); }),
     el("div",{class:"row"}, btn("Come in", closeWelcome, true)));
-  wdlg.scrollTop = 0; $("welcome").inert = wdlg.classList.contains("film"); if (!wdlg.classList.contains("film")) $("wHead").focus({preventScroll:true});
+  wdlg.scrollTop = 0; $("welcome").inert = wdlg.classList.contains("film"); (wdlg.classList.contains("film") ? $("giftBtn") : $("wHead")).focus({preventScroll:true});
+}
+
+/* ---------- soft hymns: old tunes anyone may use, on a small music box ----------
+   A melody is "note/beats": 1 to 7 up the scale, ' an octave up, a comma an octave down. One chord a bar. */
+const TUNES = [
+  {name:"Amazing Grace", key:67, meter:3, pickup:1, beat:.9, chords:"1 1 4 1 1 1 5 5 1 1 4 1 6 5 1 1",
+    notes:"5,/1 1/2 3/.5 1/.5 3/2 2/1 1/2 6,/1 5,/2 5,/1 1/2 3/.5 1/.5 3/2 2/1 5/5 3/1 5/2 3/.5 1/.5 3/2 2/1 1/2 6,/1 5,/2 5,/1 1/2 3/.5 1/.5 3/2 2/1 1/5"},
+  {name:"Jesus Loves Me", key:65, meter:4, pickup:0, beat:.74, chords:"1 1 4 1 1 1 4:1 5:1 1 4 1 1:5 1 4 1:5 1",
+    notes:"5/1 3/1 3/1 2/1 3/1 5/1 5/2 6/1 6/1 1'/1 6/1 6/1 5/1 5/2 5/1 3/1 3/1 2/1 3/1 5/1 5/2 6/1 6/1 5/1 1/1 3/1 2/1 1/2 5/2 3/1 5/1 6/2 1'/2 5/2 3/1 1/1 3/2 2/2 5/2 3/1 5/1 6/2 1'/1 6/1 5/1 1/1 3/1 2/1 1/4"},
+  {name:"Silent Night", key:67, meter:3, pickup:0, beat:.68, chords:"1 1 1 1 5 5 1 1 4 4 1 1 4 4 1 1 5 5 1 1 1 5 1 1",
+    notes:"5/1.5 6/.5 5/1 3/3 5/1.5 6/.5 5/1 3/3 2'/2 2'/1 7/3 1'/2 1'/1 5/3 6/2 6/1 1'/1.5 7/.5 6/1 5/1.5 6/.5 5/1 3/3 6/2 6/1 1'/1.5 7/.5 6/1 5/1.5 6/.5 5/1 3/3 2'/2 2'/1 4'/1.5 2'/.5 7/1 1'/3 3'/3 1'/1.5 5/.5 3/1 5/1.5 4/.5 2/1 1/6"}
+];
+const SCALE = [0,2,4,5,7,9,11], CHORD = {1:[0,7,16], 4:[-7,0,9], 5:[-5,2,11], 6:[-3,4,12]};
+/* every note of a tune as [seconds, pitch, loudness], slowing a little at the end */
+function tuneNotes(tune){
+  const out = [], total = tune.chords.split(" ").length*tune.meter, at = b => { const late = Math.max(0,b-(total-5)); return (b*(1)+late*late*.05)*tune.beat; }; let b = 0;
+  for (const n of tune.notes.split(" ")){ const m = n.match(/^(\d)([',]?)\/([\d.]+)$/); out.push([at(b), tune.key+SCALE[m[1]-1]+(m[2] === "'" ? 12 : m[2] ? -12 : 0), .34]); b += +m[3]; }
+  const bars = tune.chords.split(" "); bars.forEach((bar,i) => {
+    const from = i*tune.meter+(tune.pickup||0), parts = bar.split(":"), each = tune.meter/parts.length;
+    if (from >= total-(tune.pickup||0)-.01 && i) return;
+    parts.forEach((c,k) => { const v = CHORD[c].map(x => tune.key-12+x), s = from+k*each;
+      if (i >= bars.length-1) return v.forEach((x,j) => out.push([at(s)+j*.13,x,.13]));
+      const steps = tune.meter === 3 ? [0,1,2] : each === 4 ? [0,1,2,1] : [0,2]; steps.forEach((j,q) => out.push([at(s+q),v[j],q ? .1 : .16])); });
+  });
+  out.sort((x,y) => x[0]-y[0]); return {notes:out, len:at(total)+2.4};
+}
+/* two sounds: a bright music box for the gift, a soft felt piano for everything else */
+const VOICES = {box:{at:81, long:2.6, soft:.002, parts:[[1,1,.95],[2,.24,.5],[3.01,.13,.3],[4.18,.08,.16],[5.43,.06,.09]]}, felt:{at:64, long:4.4, soft:.012, parts:[[1,1,1.35],[1.0014,.4,1.5],[2,.36,.9],[3,.15,.6],[4,.06,.4],[5,.03,.28]]}};
+function voiceBuffer(ctx, kind){
+  const v = VOICES[kind], sr = ctx.sampleRate, n = Math.round(sr*v.long), b = ctx.createBuffer(1,n,sr), d = b.getChannelData(0), f = 440*Math.pow(2,(v.at-69)/12);
+  for (const [mul,amp,fade] of v.parts) for (let i = 0, w = 6.28318531*f*mul/sr, k = Math.exp(-1/(sr*fade)), a = amp; i < n; i++, a *= k) d[i] += Math.sin(w*i)*a;
+  const rise = sr*v.soft, tail = sr*.25; for (let i = 0; i < n; i++) d[i] *= Math.min(1,i/rise)*Math.min(1,(n-i)/tail)*.6; return b;
+}
+function roomBuffer(ctx){
+  const sr = ctx.sampleRate, n = Math.round(sr*2.2), b = ctx.createBuffer(2,n,sr);
+  for (let ch = 0; ch < 2; ch++){ const d = b.getChannelData(ch); let low = 0; for (let i = 0; i < n; i++){ low += .32*((Math.random()*2-1)-low); d[i] = low*Math.exp(-i/sr*2.6)*Math.min(1,i/(sr*.012)); } }
+  return b;
+}
+function musicOut(ctx, kind){
+  const g = ctx.createGain(), wet = ctx.createGain(), room = ctx.createConvolver(), hold = ctx.createDynamicsCompressor(); room.buffer = ctx.room = ctx.room || roomBuffer(ctx); wet.gain.value = kind === "box" ? .5 : .36;
+  g.connect(hold); g.connect(room); room.connect(wet); wet.connect(hold); hold.connect(ctx.destination); g.end = hold; return g;
+}
+function strike(ctx, out, kind, when, pitch, loud){
+  const s = ctx.createBufferSource(), g = ctx.createGain(); ctx.kit = ctx.kit || {}; s.buffer = ctx.kit[kind] = ctx.kit[kind] || voiceBuffer(ctx,kind); s.playbackRate.value = Math.pow(2,(pitch-VOICES[kind].at)/12); g.gain.value = loud; s.connect(g); g.connect(out); s.start(when);
+}
+let music = null;
+const hymns = () => { const m = new Date().getMonth(); return m === 11 ? [2,0,1] : [0,1]; };
+function tuneOn(list, kind, loop){
+  tuneOff(.3); const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+  try {
+    ac = ac || new AC(); ac.resume(); const me = {out:musicOut(ac,kind), kind, list, i:0, n:0}, load = when => { const t = TUNES[list[me.i]]; me.name = t.name; me.start = when; me.n = 0; Object.assign(me,tuneNotes(t)); };
+    me.out.gain.value = .85; load(ac.currentTime+.2);
+    const feed = () => {
+      while (me.n < me.notes.length && me.start+me.notes[me.n][0] < ac.currentTime+2.4){ const [t,p,v] = me.notes[me.n++]; strike(ac,me.out,kind,Math.max(ac.currentTime,me.start+t),p,v); }
+      if (me.n >= me.notes.length && ac.currentTime > me.start+me.len+1){ if (me.i+1 >= list.length && !loop) return tuneOff(.5); me.i = (me.i+1)%list.length; load(ac.currentTime+.3); showTune(); }
+    };
+    feed(); me.timer = setInterval(feed,400); music = me;
+  } catch(e){ music = null; }
+  showTune();
+}
+function tuneOff(fade){
+  if (!music) return; const m = music, now = ac.currentTime; music = null; clearInterval(m.timer);
+  try { m.out.gain.setValueAtTime(m.out.gain.value,now); m.out.gain.linearRampToValueAtTime(0,now+fade); setTimeout(() => { m.out.disconnect(); m.out.end.disconnect(); },fade*1000+300); } catch(e){} showTune();
+}
+const flipTune = () => { music ? tuneOff(1.4) : tuneOn(hymns(),"felt",true); };
+function showTune(){
+  for (const id of ["tuneBtn","wTune"]){ const b = $(id); b.classList.toggle("on",!!music); b.setAttribute("aria-label", music ? "Stop the music. Now playing: "+music.name : "Play soft hymns"); b.title = music ? "Stop the music" : "Play soft hymns"; b.lastElementChild.textContent = music ? music.name : "Music"; b.querySelector("use").setAttribute("href", music ? "#i-pause" : "#i-note"); }
+  $("wTune").hidden = !music; $("hymnBtn").textContent = music ? "Stop" : "Play"; $("hymnBtn").setAttribute("aria-pressed",String(!!music));
+  document.querySelectorAll("[data-tune]").forEach(n => { n.textContent = music ? "Stop the music" : n.dataset.tune; });
+}
+const tuneLink = words => el("button",{type:"button",class:"link","data-tune":words,on:{click:flipTune}}, music ? "Stop the music" : words);
+$("tuneBtn").addEventListener("click", flipTune); $("hymnBtn").addEventListener("click", flipTune);
+$("wTune").addEventListener("click", e => { e.stopPropagation(); flipTune(); });
+/* quiet while the app is out of sight, then back where it was */
+document.addEventListener("visibilitychange", () => { if (!ac || (!music && !sea)) return; if (document.hidden){ if (!sea) ac.suspend(); } else ac.resume(); });
+/* a stone going into water */
+function plop(wait){
+  if (!data.water) return; const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+  try { ac = ac || new AC(); ac.resume(); const t = ac.currentTime+wait, o = ac.createOscillator(), g = ac.createGain(), n = ac.createBufferSource(), ng = ac.createGain(), f = ac.createBiquadFilter();
+    o.frequency.setValueAtTime(210,t); o.frequency.exponentialRampToValueAtTime(74,t+.1); o.frequency.exponentialRampToValueAtTime(320,t+.26); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.5,t+.012); g.gain.exponentialRampToValueAtTime(.001,t+.42); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+.5);
+    n.buffer = ac.sea = ac.sea || waves(ac); f.type = "bandpass"; f.frequency.value = 1500; f.Q.value = .7; ng.gain.setValueAtTime(0,t); ng.gain.linearRampToValueAtTime(1.5,t+.02); ng.gain.exponentialRampToValueAtTime(.001,t+1.1); n.connect(f); f.connect(ng); ng.connect(ac.destination); n.start(t,3); n.stop(t+1.2);
+  } catch(e){}
+}
+
+/* ---------- the gift: a stone tied with ribbon, waiting on the water ---------- */
+function drawBow(c, x, y, w, turn, gone){
+  const h = w*.7, a = 1-glide(gone*1.25); if (a <= 0) return; const band = w*.075;
+  const gold = (x0,y0,x1,y1) => { const g = c.createLinearGradient(x0,y0,x1,y1); g.addColorStop(0,"#FBEFC9"); g.addColorStop(.45,"#E0BC6C"); g.addColorStop(1,"#A97C31"); return g; };
+  c.save(); c.globalAlpha *= a; c.translate(x,y); c.rotate(turn); c.lineCap = "butt";
+  c.save(); stonePath(c,w,h); c.clip();
+  for (const [dy,col] of [[2.4,"rgba(4,14,18,.42)"],[0,null]]){
+    c.lineWidth = band; c.strokeStyle = col || gold(-w*.5,-h*.3,w*.5,h*.35); c.beginPath(); c.moveTo(-w*.62,-h*.06+dy); c.quadraticCurveTo(0,h*.2+dy,w*.62,-h*.1+dy); c.stroke();
+    c.strokeStyle = col || gold(-band,-h*.5,band*1.2,h*.5); c.beginPath(); c.moveTo(-w*.03+dy,-h*.62); c.quadraticCurveTo(w*.045+dy,0,-w*.02+dy,h*.62); c.stroke();
+  }
+  c.restore();
+  const s = w*(1-.35*gone); c.translate(w*.008,h*.055+gone*w*.05);
+  for (const k of [-1,1]){ /* tails, then loops */
+    c.save(); c.scale(k,1); c.rotate(gone*.7); c.fillStyle = gold(0,0,s*.16,s*.26); c.beginPath(); c.moveTo(0,0); c.quadraticCurveTo(s*.05,s*.13,s*.15,s*.22); c.lineTo(s*.155,s*.16); c.lineTo(s*.21,s*.175); c.quadraticCurveTo(s*.1,s*.09,s*.035,-s*.01); c.fill(); c.restore();
+  }
+  for (const k of [-1,1]){
+    c.save(); c.scale(k,1); c.rotate(-.1-gone*.6); c.fillStyle = gold(0,-s*.2,s*.3,s*.06); c.beginPath(); c.moveTo(0,0); c.bezierCurveTo(s*.05,-s*.17,s*.24,-s*.25,s*.3,-s*.13); c.bezierCurveTo(s*.34,-s*.03,s*.16,s*.07,0,0); c.fill();
+    c.fillStyle = "rgba(112,76,20,.62)"; c.beginPath(); c.moveTo(s*.05,-s*.022); c.bezierCurveTo(s*.1,-s*.11,s*.2,-s*.165,s*.245,-s*.105); c.bezierCurveTo(s*.265,-s*.045,s*.15,.004*s,s*.05,-s*.022); c.fill(); c.restore();
+  }
+  c.fillStyle = gold(-s*.04,-s*.05,s*.04,s*.05); c.beginPath(); c.ellipse(0,-s*.006,s*.05,s*.043,0,0,6.29); c.fill(); c.strokeStyle = "rgba(112,76,20,.4)"; c.lineWidth = 1; c.stroke(); c.restore();
+}
+let gift = null;
+function giftFilm(){
+  clearTimeout(starTimer); welcomeLake.star = 0; gift = {next:0, open:0, hit:0, spray:[]}; wdlg.classList.add("film","gift");
+  welcomeLake.after = (c,t,w,h,hz) => {
+    const me = gift; if (!me) return; const x = w/2, y = hz+(h-hz)*.05, big = Math.min(210,w*.5), T = me.open ? t-me.open : 0, sink = glide((T-650)/1000);
+    if (!me.open && t > me.next){ if (me.next) welcomeLake.drop(x,y+big*.2,.55); me.next = t+3600; }
+    if (T > 700 && !me.hit){ me.hit = t; welcomeLake.drop(x,y+big*.2,1.2); me.spray = makeSplash(x,y+big*.12,.8); }
+    if (sink < 1){ const by = y+(me.open ? 0 : Math.sin(t/1250)*2.6)+sink*big*.75, line = y+big*.27;
+      c.save(); c.beginPath(); c.rect(0,0,w,line); c.clip(); drawStone(c,x,by,big,-.05+Math.sin(t/1900)*.012,.05); drawBow(c,x,by,big,-.05+Math.sin(t/1900)*.012,near01(T/700)); c.restore();
+      c.strokeStyle = "rgba(255,255,255,"+(.34*(1-sink)).toFixed(3)+")"; c.lineWidth = 1.6; c.beginPath(); c.ellipse(x,line-2,big*.43*(1-sink*.6),big*.05,0,.1,3.04); c.stroke(); }
+    if (me.hit) drawSplash(c,me.spray,(t-me.hit)/1000,y+big*.27);
+    if (T > 6000){ gift = null; welcomeLake.after = null; }
+  };
+}
+function openGift(){ if (!gift || gift.open) return; gift.open = performance.now(); wdlg.classList.remove("gift"); tuneOn([2],"box",false); welcomeFilm(9000); }
+const wrapUp = () => { gift = null; welcomeLake.after = null; clearTimeout(starTimer); wdlg.classList.remove("film","gift"); };
+
+/* ---------- a verse as a picture to send ---------- */
+const vdlg = $("vdlg"); let cardLake = null, cardUrl = "";
+function cardLines(c, text, width){ const l = [""]; for (const w of text.split(" ")){ const t = l[l.length-1] ? l[l.length-1]+" "+w : w; if (c.measureText(t).width > width && l[l.length-1]) l.push(w); else l[l.length-1] = t; } return l; }
+async function verseCanvas(ref){
+  try { await Promise.all([document.fonts.load("400 40px Marcellus"),document.fonts.load("500 20px 'Atkinson Hyperlegible Next'")]); } catch(e){}
+  if (!cardLake){ const cv = el("canvas",{"aria-hidden":"true",style:{position:"fixed",left:"-3000px",top:"0",width:"540px",height:"675px",pointerEvents:"none"}}); document.body.append(cv); cardLake = Lake(cv,{hz:.77,d:2}); cardLake.cv = cv; }
+  const k = skyNow() === "dim" ? "dusk" : skyNow(), ink = SKIES[k].ink, pale = ink !== "#10303A", text = "“"+verse(ref)+"”";
+  cardLake.size(); cardLake.after = (c,t,w,h,hz) => {
+    let px = 47, lines; do { px -= 1; c.font = "400 "+px+"px Marcellus, Georgia, serif"; lines = cardLines(c,text,w-92); } while (px > 21 && lines.length*px*1.24 > hz-190);
+    const tall = lines.length*px*1.24, top = Math.max(50,(hz-96-tall-44)/2+6); c.textAlign = "center"; c.textBaseline = "alphabetic";
+    if (pale){ const g = c.createRadialGradient(w/2,top+tall/2,20,w/2,top+tall/2,w*.72); g.addColorStop(0,"rgba(4,12,26,.4)"); g.addColorStop(1,"rgba(4,12,26,0)"); c.fillStyle = g; c.fillRect(0,0,w,hz); }
+    c.fillStyle = ink; lines.forEach((l,i) => c.fillText(l,w/2,top+px*.9+i*px*1.24)); c.font = "500 21px 'Atkinson Hyperlegible Next', Verdana, sans-serif"; c.fillStyle = pale ? "#EBC468" : ink; c.fillText(ref,w/2,top+tall+32);
+    c.font = "400 17px Marcellus, Georgia, serif"; c.fillStyle = "rgba(255,255,255,.78)"; c.fillText("Set it down",w/2,h-26); cardLake.fit = {px, lines:lines.length, bottom:top+tall+32, hz};
+  };
+  cardLake.touch(); cardLake.sky(k); return cardLake.cv;
+}
+async function sendVerse(ref){
+  const cv = await verseCanvas(ref), blob = await new Promise(ok => cv.toBlob(ok,"image/jpeg",.92)); if (!blob) return;
+  if (cardUrl) URL.revokeObjectURL(cardUrl); cardUrl = URL.createObjectURL(blob);
+  const name = ref.replace(/[^\w]+/g,"-")+".jpg", note = el("p",{class:"say",role:"status"}); let can = false, file = null;
+  try { file = new File([blob],name,{type:"image/jpeg"}); can = !!(navigator.canShare && navigator.canShare({files:[file]})); } catch(e){}
+  const save = () => { const a = el("a",{href:cardUrl,download:name}); document.body.append(a); a.click(); a.remove(); note.textContent = "If it didn't save, press and hold the picture instead."; };
+  $("vcard").replaceChildren(el("div",{class:"top"}, el("button",{type:"button",class:"link",on:{click(){ vdlg.close(); }}}, "Close")), el("h2",{id:"vHead",tabIndex:-1},"A verse to send"), el("p",{class:"quiet"}, "For someone who could use it today."),
+    el("img",{src:cardUrl,width:1080,height:1350,alt:"“"+verse(ref)+"” "+ref+", over a painted lake"}),
+    el("div",{class:"row",style:{justifyContent:"center"}}, can ? btn("Send it", async () => { try { await navigator.share({files:[file]}); } catch(e){ if (e && e.name !== "AbortError") save(); } }, true) : btn("Save the picture", save, true)), note);
+  if (!vdlg.open) vdlg.showModal(); vdlg.scrollTop = 0; $("vHead").focus({preventScroll:true});
 }
 
 /* ---------- a place on the home screen ---------- */
@@ -1329,7 +1504,7 @@ const verse = ref => BIBLE[ref][data.bible === "kjv" ? 1 : 0];
 const scripture = ref => [el("p",{class:"quote"}, "“"+verse(ref)+"”"), refLine(ref)];
 function verseCard(now){
   const [y,m,d] = dayKey(now).split("-").map(Number), special = DAY_VERSE[m+"-"+d], v = special || VERSES[Math.round(Date.UTC(y,m-1,d)/DAY)%VERSES.length];
-  return card("c-verse","Today's verse", ...scripture(v[0]), el("p",{style:{marginTop:"12px"}}, data.bible === "kjv" && v[2] || v[1]));
+  return card("c-verse","Today's verse", ...scripture(v[0]), el("p",{style:{marginTop:"12px"}}, data.bible === "kjv" && v[2] || v[1]), el("div",{class:"row"}, btn("Send this verse", () => sendVerse(v[0]))));
 }
 function practiceCard(now){
   const k = dayKey(now), done = data.done[k];
@@ -1474,7 +1649,7 @@ function letGo(){
   const mine = flow, next = () => { if (flow === mine && (flow.step === "theirs" || flow.step === "nobody")){ flow.step = "after"; renderFlow(); } };
   if (calmMotion.matches){ stone.animate([{opacity:1},{opacity:0}],{duration:500,fill:"forwards"}); setTimeout(next,700); return; }
   const it = byId(flow.id), used = TOPIC_VERSE[it ? topicOf(it) : "other"], l = FILM_VERSES.filter(r => r !== used); stone.classList.add("gone");
-  letGoFilm(stone.getBoundingClientRect(), l[Math.floor(Math.random()*l.length)], () => { next(); setTimeout(() => deepLake.drop(deepLake.w/2,deepLake.h*.6,1),500); });
+  plop(1.2); letGoFilm(stone.getBoundingClientRect(), l[Math.floor(Math.random()*l.length)], () => { next(); setTimeout(() => deepLake.drop(deepLake.w/2,deepLake.h*.6,1),500); });
 }
 stone.addEventListener("pointerdown", e => { if (e.button) return; try { stone.setPointerCapture(e.pointerId); } catch(x){} hold(); });
 stone.addEventListener("pointerup", () => { if (held) letGo(); });
@@ -1501,7 +1676,7 @@ function renderNight(){
   } else if (nightStep === "breathe"){
     const word = el("h2",{id:"nHead",tabIndex:-1,style:{textAlign:"center"}}), moon = el("div",{class:"moon","aria-hidden":"true"}), label = () => data.water ? "Turn off the water sound" : "Turn on the water sound", wbtn = el("button",{type:"button",class:"link",on:{click(){ data.water = !data.water; save(); wbtn.textContent = label(); data.water ? seaOn() : seaOff(); }}}, label()), ends = Date.now()+5*60e3;
     box.replaceChildren(moon, word, el("p",{class:"quiet",style:{textAlign:"center"}}, (data.pray ? "Breathe in as the circle grows, out as it shrinks." : "In for 4, out for 6.")+" Five minutes, or until you're sleepy."), el("div",{class:"row",style:{justifyContent:"center"}}, btn("That's enough", () => openNight("end"))),
-      el("p",{style:{textAlign:"center"}}, wbtn));
+      el("p",{style:{textAlign:"center"}}, wbtn, el("br"), tuneLink("Play soft hymns")));
     awake(5*60e3+15e3); if (data.water) seaOn();
     const lines = data.pray ? ["Lord Jesus","I trust you"] : ["Breathe in","Breathe out"];
     const turn = inn => { if (Date.now() >= ends && inn) return openNight("end");
@@ -1509,7 +1684,7 @@ function renderNight(){
       if (!calmMotion.matches){ moon.style.transition = "transform "+(inn ? 4 : 6)+"s ease-in-out"; moon.style.transform = "scale("+(inn ? 1 : .5)+")"; }
       nightTimer = setTimeout(turn, inn ? 4000 : 6000, !inn); };
     nightTimer = setTimeout(turn, 60, true);
-  } else { hush(); seaOff(); awake(0); box.replaceChildren(...[head("You're done for tonight."), el("p",{}, "Put the phone down. God is awake, so you don't have to be."), ...scripture("Psalm 4:8"), noteBox(), el("div",{class:"row"}, btn("Close", closeNight, true))].filter(Boolean)); }
+  } else { hush(); seaOff(); tuneOff(8); awake(0); box.replaceChildren(...[head("You're done for tonight."), el("p",{}, "Put the phone down. God is awake, so you don't have to be."), ...scripture("Psalm 4:8"), noteBox(), el("div",{class:"row"}, btn("Close", closeNight, true))].filter(Boolean)); }
   $("nHead").focus({preventScroll:true});
 }
 
@@ -1975,7 +2150,7 @@ function paintAlong(focus){
       !done && s === 0 ? el("ul",{class:"tubes","aria-label":"Colors you'll need"}, p.colors.map(([n,h]) => el("li",{}, el("i",{style:{background:h}}), n))) : null,
       el("div",{class:"row"}, done ? btn("Add a photo of mine", () => { const g = $("art-gallery"); g.scrollIntoView({block:"start"}); g.focus({preventScroll:true}); }, true) : btn(s === last-1 ? "I'm finished" : "Next step", move(s+1), true),
         done && !calmMotion.matches ? btn("Watch it come together", () => { cv.scrollIntoView({block:"center",behavior:"smooth"}); again(); }) : null, a.s > 0 ? btn("Go back a step", move(a.s-1)) : null),
-      leave].filter(Boolean));
+      done ? null : el("div",{style:{marginTop:"8px"}}, tuneLink("Play soft hymns while you paint")), leave].filter(Boolean));
     if (focus && !done) speak(stepWords(p,s));
   }
   if (focus){ box.scrollIntoView({block:"start"}); box.focus({preventScroll:true}); }
