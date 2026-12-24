@@ -447,6 +447,62 @@ html.opening{background:#071320}
 .brand{white-space:nowrap}
 @media (max-width:359px){#tuneBtn.on span{display:none}}
 @media (max-width:480px){html.big #tuneBtn.on span{display:none}}
+/* tidy: one thing at a time, even edges, folded rows that share one card */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.pills label{flex:1 1 40%}
+.pills.three label{flex:1 1 28%}
+.pills.one label{flex:1 1 100%}
+.pills span{padding:11px 10px;text-align:center}
+.pills.three span{white-space:nowrap}
+.group{padding:6px 0}
+.group>details.panel{background:none;box-shadow:none;border-radius:0}
+.group>details.panel+details.panel::before{content:"";position:absolute;left:74px;right:20px;top:0;height:1px;background:var(--hair)}
+.group>details.panel:focus-visible{outline-offset:-4px}
+.group>details.panel>summary{padding-top:15px;padding-bottom:15px}
+.ref{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 18px}
+.sound{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--hair)}
+.panel h2+.sound{border-top:0;padding-top:16px}
+.sound strong{display:block;font:400 1.25rem/1.2 var(--display)}
+.sound small{display:block;margin-top:3px;font-size:1rem;line-height:1.35;color:var(--muted)}
+.sound .btn{flex:none;min-width:104px;min-height:48px;padding:10px 16px}
+.sounds>p{padding-top:12px;font-size:1rem}
+.links{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:8px}
+.mic{margin-top:14px}
+.tiles button{min-height:112px;gap:14px;font-size:1.125rem}
+#c-verse .long{font-size:1.4375rem;line-height:1.34}
+.topics li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px}
+.topics small{grid-column:1/-1}
+.topics+p{margin-top:14px}
+.keepsake p.quote{margin-top:14px}
+.keepsake .list{margin-top:18px}
+.unfold>summary{display:inline-flex;gap:10px;padding:12px 0;border-radius:8px;font-weight:500;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;text-decoration-color:var(--lichen)}
+.keepsake .unfold{margin:12px 0 -10px}
+.keepsake .unfold[open]{margin-bottom:0}
+.flow .more{margin-top:22px;background:none;box-shadow:none;border-top:1px solid var(--hair);border-radius:0}
+.flow .more>summary{padding:18px 4px}
+.flow .more .inner{padding:0 4px 8px}
+.flow .more .pills:first-child{margin-top:4px}
+@media (max-width:560px){
+  .row>.btn{flex:1 1 auto}
+  .people .row>.btn{flex:none}
+  .breath:not(.on) .pool{width:min(228px,60vw)}
+}
+.breath:not(.on) .row>.btn{flex:1 1 auto}
+.breath.on .row>.btn{flex:none;min-width:140px}
+.breath .pills{gap:9px;margin-top:12px}
+.breath .pool+.pills{margin-top:24px}
+@media (min-width:780px){.group{padding:8px 0}.group>details.panel+details.panel::before{left:80px;right:26px}}
+.breath:not(.on) .pool b span{min-height:0}
+.pills label{display:flex}
+.pills span{flex:1;display:grid;place-items:center;padding:11px 6px;line-height:1.3}
+.n{color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums}
+.inner .fine li:first-child,.inner .topics li:first-child{border-top:0;padding-top:0}
+.quiet,.foot{text-wrap:pretty}
+.keepsake h2{font:500 1.0625rem/1.35 var(--body);opacity:.82}
+.keepsake p.quote{font-size:1.875rem;line-height:1.2;margin-top:10px;text-wrap:balance}
+.keepsake,.keepsake .link,.keepsake .unfold>summary{color:var(--paper-ink)}
+.keepsake .list li,.keepsake{--hair:var(--paper-line)}
+.keepsake textarea{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -483,14 +539,14 @@ try { var q = JSON.parse(localStorage.getItem("set-it-down.v1")||"null")||{}; if
         <p class="say" id="say" role="status"></p>
         <div class="row" id="composeBtns">
           <button class="btn main" type="button" id="goSort">Set it down</button>
-          <button class="btn" type="button" id="goPark">Park it</button>
+          <button class="btn" type="button" id="goPark">Save it for later</button>
         </div>
-        <p class="mic"><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg><span>Rather talk? Tap the box, then the microphone on your phone's keyboard.</span></p>
+        <p class="mic" id="micTip"><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg><span>You can also tap the microphone on your keyboard and say it.</span></p>
       </div>
       <div class="tiles">
-        <button type="button" id="goCalm"><span class="ic sea" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-waves"/></svg></span>I need a minute to breathe</button>
-        <button type="button" id="goPaint"><span class="ic clay" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-brush"/></svg></span>I'd rather paint for a while</button>
-        <button type="button" id="goStep"><span class="ic moss" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-sign"/></svg></span>Should I step in and help?</button>
+        <button type="button" id="goCalm"><span class="ic sea" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-waves"/></svg></span>Take a breath</button>
+        <button type="button" id="goPaint"><span class="ic clay" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-brush"/></svg></span>Paint a while</button>
+        <button type="button" id="goStep"><span class="ic moss" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-sign"/></svg></span>Should I step in?</button>
         <button type="button" id="goNight"><span class="ic dusk" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg></span>I can't sleep</button>
       </div>
       <p class="quiet" id="noSave" hidden>This browser isn't saving anything, so what you write here will be gone when you close the page. Opening it in a regular (not private) window usually fixes that.</p>
@@ -502,31 +558,34 @@ try { var q = JSON.parse(localStorage.getItem("set-it-down.v1")||"null")||{}; if
     <div class="panel lead breath" id="breath"><canvas id="bsky" aria-hidden="true"></canvas>
       <h2>Breathe with the water</h2>
       <div class="pool" id="pool"><svg class="arc" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49"/><circle id="bArc" cx="50" cy="50" r="49" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg><i></i><i></i><i></i><b><em id="bWord" style="font-style:normal">In for 4, out for 6</em><span id="bNum"></span></b></div>
-      <fieldset class="pills" id="bLen"><legend class="quiet" style="width:100%">How long?</legend>
-        <label><input type="radio" name="mins" id="m1" value="1"><span>1 minute</span></label>
-        <label><input type="radio" name="mins" id="m2" value="2" checked><span>2 minutes</span></label>
-        <label><input type="radio" name="mins" id="m5" value="5"><span>5 minutes</span></label>
+      <fieldset class="pills three" id="bLen"><legend class="vh">How long?</legend>
+        <label><input type="radio" name="mins" id="m1" value="1"><span>1 min</span></label>
+        <label><input type="radio" name="mins" id="m2" value="2" checked><span>2 min</span></label>
+        <label><input type="radio" name="mins" id="m5" value="5"><span>5 min</span></label>
       </fieldset>
-      <fieldset class="pills" id="bPray"><legend class="quiet" style="width:100%">What would you like to say?</legend>
-        <label><input type="radio" name="bp" id="bp1" value="1"><span>A short prayer</span></label>
-        <label><input type="radio" name="bp" id="bp0" value="0"><span>Just breathe</span></label>
+      <fieldset class="pills" id="bPray"><legend class="vh">With a prayer, or just breathing?</legend>
+        <label><input type="radio" name="bp" id="bp1" value="1"><span>With a prayer</span></label>
+        <label><input type="radio" name="bp" id="bp0" value="0"><span>Just breathing</span></label>
       </fieldset>
       <div class="row"><button class="btn main" type="button" id="bGo">Start breathing</button></div>
       <p class="say" id="bSay" role="status"></p>
     </div>
     <div class="stack">
-      <div class="panel">
-        <div id="hymnBox"><div class="set"><h2>Soft hymns</h2><button class="btn" type="button" id="hymnBtn" aria-pressed="false" aria-label="Soft hymns">Play</button></div><p class="quiet" style="margin-top:10px">Amazing Grace and Jesus Loves Me, slow and gentle, with Silent Night in December. They keep playing while you breathe or paint.</p></div>
-        <div id="waterBox"><div class="set" style="margin-top:22px"><h2>Water sound</h2><button class="btn" type="button" id="waterBtn" aria-pressed="false" aria-label="Water sound">Turn on</button></div><p class="quiet" style="margin-top:10px">Slow waves while you breathe, here and on the night screen, and a soft splash when you let a worry go. If you can't hear anything, check that your phone isn't on silent.</p></div>
-        <div id="voiceBox" hidden><div class="set" style="margin-top:22px"><h2>Read aloud</h2><button class="btn" type="button" id="voiceBtn" aria-pressed="false" aria-label="Read aloud">Turn on</button></div><p class="quiet" style="margin-top:10px">Close your eyes and listen. This uses your device's own voice.</p></div>
+      <div class="panel sounds"><h2>Sounds</h2>
+        <div class="sound" id="hymnBox"><div><strong>Soft hymns</strong><small>Slow and gentle</small></div><button class="btn" type="button" id="hymnBtn" aria-pressed="false" aria-label="Soft hymns">Play</button></div>
+        <div class="sound" id="waterBox"><div><strong>Water</strong><small>Waves while you breathe</small></div><button class="btn" type="button" id="waterBtn" aria-pressed="false" aria-label="Water sound">Turn on</button></div>
+        <div class="sound" id="voiceBox" hidden><div><strong>Read aloud</strong><small>Listen with your eyes closed</small></div><button class="btn" type="button" id="voiceBtn" aria-pressed="false" aria-label="Read aloud">Turn on</button></div>
+        <p class="quiet">Can't hear anything? Check that your phone isn't on silent.</p>
       </div>
       <div id="noteSlot"></div>
+      <div class="panel group">
       <details class="panel" id="dPeople"><summary><span class="ic rose" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg></span><span><strong>People I'm praying for</strong><small id="peopleCount"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="inner" id="peopleBox"></div></details>
-      <details class="panel" id="dPray"><summary><span class="ic dusk" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-cross"/></svg></span><span><strong>Pray it through</strong><small>Four short steps to give it to Jesus</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="inner" id="prayBox"></div></details>
+      <details class="panel" id="dPray"><summary><span class="ic dusk" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-cross"/></svg></span><span><strong>Pray it through</strong><small>Give it to Jesus in four steps</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="inner" id="prayBox"></div></details>
       <details class="panel" id="dStory"><summary><span class="ic sea" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg></span><span><strong>Sit with Jesus</strong><small>Short stories for a worried heart</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="inner" id="storyBox"></div></details>
-      <details class="panel" id="dSense"><summary><span class="ic moss" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg></span><span><strong>Come back to the room</strong><small>For when your mind is racing ahead</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="inner" id="sense"></div></details>
+      <details class="panel" id="dSense"><summary><span class="ic moss" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg></span><span><strong>Come back to the room</strong><small>For when your mind is racing</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="inner" id="sense"></div></details>
       <details class="panel" id="dBody"><summary><span class="ic clay" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-feather"/></svg></span><span><strong>Let your body go loose</strong><small>For a tight jaw, neck or stomach</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="inner" id="loose"></div></details>
-      <p class="foot" style="margin:6px 0 0">If worry gets in the way of sleep, food or things you enjoy most days, talk to your doctor, and to your pastor if you have one. It's common and treatable, and needing help doesn't mean your faith is weak. In the US you can call or text 988 at any hour.</p>
+      </div>
+      <p class="foot" style="margin:6px 0 0">If worry gets in the way of sleep, food or things you enjoy most days, talk to your doctor or your pastor. Needing help doesn't mean your faith is weak. In the US you can call or text 988 at any hour.</p>
     </div>
   </section>
 
@@ -536,13 +595,14 @@ try { var q = JSON.parse(localStorage.getItem("set-it-down.v1")||"null")||{}; if
       <div class="panel" id="art-gallery" tabindex="-1"></div>
     </div>
     <div class="stack">
-      <div class="panel" id="idea"></div>
-      <div class="panel" id="rule"></div>
-      <details class="panel" id="dVerse"><summary><span class="ic dusk" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-page"/></svg></span><span><strong>Paint a Bible verse</strong><small>A page of words to copy and hang up</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="inner" id="verseBox"></div></details>
-      <details class="panel" id="dStudy"><summary><span class="ic sea" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-photo"/></svg></span><span><strong>Turn a photo into something to paint</strong><small>A pet, a garden, a favorite place</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="inner" id="studyBox"></div></details>
-      <details class="panel" id="dMakes"><summary><span class="ic rose" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg></span><span><strong>Small things to make</strong><small>Cards, bookmarks, painted stones</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="inner" id="makesBox"></div></details>
-      <details class="panel"><summary><span class="ic clay" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-drop"/></svg></span><span><strong>What do these colors make?</strong><small>Try a mix before you use up paint</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="inner" id="mixBox"></div></details>
-      <details class="panel"><summary><span class="ic moss" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-jar"/></svg></span><span><strong id="tipTitle">Paint basics</strong><small>Setting up, painting and cleaning up</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="inner" id="tips"></div></details>
+      <div class="panel group">
+      <details class="panel" id="dIdea"><summary><span class="ic moss" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-brush"/></svg></span><span><strong>What should I paint?</strong><small>Ideas for how you feel today</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="inner"><div id="idea"></div><div id="rule"></div></div></details>
+      <details class="panel" id="dVerse"><summary><span class="ic dusk" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-page"/></svg></span><span><strong>Paint a Bible verse</strong><small>A page to copy and hang up</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="inner" id="verseBox"></div></details>
+      <details class="panel" id="dStudy"><summary><span class="ic sea" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-photo"/></svg></span><span><strong>Paint from a photo</strong><small>A pet, a garden, a favorite place</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="inner" id="studyBox"></div></details>
+      <details class="panel" id="dMakes"><summary><span class="ic rose" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg></span><span><strong>Small things to make</strong><small>Cards, bookmarks, stones</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="inner" id="makesBox"></div></details>
+      <details class="panel"><summary><span class="ic clay" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-drop"/></svg></span><span><strong>Mix colors</strong><small>See what two colors make</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="inner" id="mixBox"></div></details>
+      <details class="panel" id="dTips"><summary><span class="ic sea" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-jar"/></svg></span><span><strong id="tipTitle">Your paint</strong><small>Change it, set up and clean up</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="inner" id="tips"></div></details>
+      </div>
     </div>
   </section>
 
@@ -755,7 +815,7 @@ function nextWorry(now, hhmm){
   if (d.getTime() <= now) d.setDate(d.getDate()+1);
   return d.getTime();
 }
-const clock = t => new Date(t).toLocaleTimeString([], {hour:"numeric",minute:"2-digit"});
+const clock = t => new Date(t).toLocaleTimeString([], {hour:"numeric",minute:"2-digit"}).replace(/:00(?=\s?[AP]M)/i,"");
 function whenLabel(t, now){
   if (dayKey(t) === dayKey(now)) return clock(t);
   if (dayKey(t) === dayKey(addDays(now,1))) return "tomorrow at "+clock(t);
@@ -1150,7 +1210,7 @@ function renderHead(){
   }[view];
   $("head").textContent = t[0]; $("sub").textContent = t[1]; fitLake();
   const park = $("goPark"), sort = $("goSort");
-  park.textContent = "Park it until "+whenLabel(nextWorry(now,data.worryTime),now);
+  park.textContent = "Save it for "+whenLabel(nextWorry(now,data.worryTime),now);
   park.classList.toggle("main", night); sort.classList.toggle("main", !night);
   $("composeBtns").prepend(night ? park : sort);
 }
@@ -1366,7 +1426,7 @@ function homeTip(){
   const steps = isApple ? ["Tap the Share button, a square with an arrow. If you don't see it, tap the three dots first.","Scroll down and tap Add to Home Screen, then Add.","From now on, open it from that picture."]
     : ["Tap the three dots at the top right.","Tap Add to Home screen, then confirm.","From now on, open it from that picture."];
   const later = btn("Not now", () => { data.homeTip = "no"; save(); homeTip(); draft.focus({preventScroll:true}); });
-  if (!tipOpen) return box.replaceChildren(el("h2",{},"Put this on your home screen first"), el("p",{}, "Then it opens with one tap and your phone is more likely to keep what you write."),
+  if (!tipOpen) return box.replaceChildren(el("h2",{},"Put this on your home screen"), el("p",{}, "Then it opens with one tap, and what you write is safer."),
     el("div",{class:"row"}, installAsk ? btn("Add it now", async () => { const p = installAsk; installAsk = null; try { await p.prompt(); } catch(e){} homeTip(); }) : btn("Show me how", () => { tipOpen = true; homeTip(); $("tipHead").focus({preventScroll:true}); }), later));
   box.replaceChildren(...[el("h2",{id:"tipHead",tabIndex:-1},"Put this on your home screen"),
     insideApp ? el("p",{}, el("strong",{}, "You're looking at this inside another app. Open the link in "+own+" first.")) : null,
@@ -1390,7 +1450,7 @@ $("goPark").addEventListener("click", () => {
   const now = Date.now(), until = nextWorry(now, data.worryTime);
   data.items.push({id:uid(), text:t, at:now, kind:"parked", until, outcome:null}); save();
   draft.value = ""; keepDraft(); renderCards();
-  say.textContent = "Parked until "+whenLabel(until,now)+". It will keep. You can stop thinking about it.";
+  say.textContent = "Saved for "+whenLabel(until,now)+". You can stop thinking about it.";
 });
 
 /* ---------- today: cards ---------- */
@@ -1399,7 +1459,7 @@ const toCheck = now => data.items.filter(i => (i.kind === "theirs" || i.kind ===
 function focusCard(id){ const n = $(id); if (n) n.focus({preventScroll:true}); }
 
 function renderCards(focus){
-  const now = Date.now(), box = $("cards"), out = [];
+  const now = Date.now(), box = $("cards"), out = []; $("micTip").hidden = data.items.length > 0;
   if (session) out.push(sessionCard());
   const due = toCheck(now);
   if (due.length) out.push(checkCard(due, now));
@@ -1408,16 +1468,22 @@ function renderCards(focus){
   if (steps.length) out.push(stepsCard(steps, now));
   const wk = new Date(now).getDay() === 0 && data.weekSeen !== dayKey(now) && weekLines(now);
   if (wk) out.push(card("c-week","Your week", weekList(wk), el("div",{class:"row"}, btn("Got it", () => { data.weekSeen = dayKey(Date.now()); save(); renderCards("c-prac"); }))));
-  out.push(verseCard(now), practiceCard(now), fineCard(now));
-  if (!data.items.length) out.push(howCard());
+  out.push(verseCard(now), practiceCard(now)); const fine = fineCard(now), how = data.items.length ? null : howCard();
+  if (fine.tagName === "DETAILS") out.push(group(fine, how)); else out.push(fine, ...(how ? [group(how)] : []));
   box.replaceChildren(...out);
   if (focus) focusCard(focus);
 }
+/* a folded row; rows that belong together share one card */
+function fold(key, icon, title, small, ...kids){
+  const d = el("details",{class:"panel",id:key,tabIndex:-1,on:{toggle(){ d.open ? openBits.add(key) : openBits.delete(key); }}}, el("summary",{}, icon, el("span",{}, el("strong",{},title), small && typeof small === "string" ? el("small",{},small) : null), typeof small === "number" ? el("b",{class:"n"},String(small)) : null, chev()), el("div",{class:"inner"}, ...kids));
+  d.open = openBits.has(key); return d;
+}
+const group = (...rows) => el("div",{class:"panel group"}, ...rows);
 const card = (id, title, ...kids) => el("section", {class:"panel", id, tabIndex:-1, "aria-label":title}, el("h2",{},title), ...kids);
 
 function howCard(){
   const li = (n,a,b) => el("li",{}, el("span",{},n), el("div",{}, el("strong",{},a), el("br"), b));
-  return el("section",{class:"panel"}, el("h2",{},"How this works"), el("ol",{class:"how"},
+  return fold("c-how", ico("page","dusk"), "How this works", "Three short steps", el("ol",{class:"how"},
     li("1","Write the worry down.","Getting it out of your head is half of it."),
     li("2","Decide whose it is.","Yours, someone else's, or nobody's."),
     li("3","See how it turned out.","In a week this page asks you what really happened.")));
@@ -1458,11 +1524,11 @@ function parkedCard(now){
   const all = parked(), ready = all.filter(i => i.until <= now), n = all.length;
   const start = list => () => { session = {start:Date.now(), end:Date.now()+15*60e3, ids:list.map(i => i.id), over:false}; renderCards("c-session"); };
   if (ready.length) return card("c-park","It's worry time",
-    el("p",{}, "You have 15 minutes and "+(ready.length === 1 ? "1 parked worry." : ready.length+" parked worries.")+" When the time is up, you're done until tomorrow."),
+    el("p",{}, "You have 15 minutes and "+(ready.length === 1 ? "1 saved worry." : ready.length+" saved worries.")+" After that, you're done until tomorrow."),
     el("div",{class:"row"}, btn("Start my 15 minutes", start(ready), true)));
   const next = Math.min(...all.map(i => i.until));
-  return card("c-park", n === 1 ? "1 worry is parked" : n+" worries are parked",
-    el("p",{}, "You'll look at "+(n === 1 ? "it" : "them")+" "+(dayKey(next) === dayKey(now) ? "at " : "")+whenLabel(next,now)+". Until then there's nothing you need to do."),
+  return card("c-park", n === 1 ? "1 worry is waiting" : n+" worries are waiting",
+    el("p",{}, "You'll look at "+(n === 1 ? "it" : "them")+" "+(dayKey(next) === dayKey(now) ? "at " : "")+whenLabel(next,now)+". There's nothing to do until then."),
     el("button",{type:"button",class:"link",on:{click:start(all)}}, "Look now instead"));
 }
 function sessionCard(){
@@ -1477,7 +1543,7 @@ function sessionCard(){
     const used = Math.max(1, Math.round((Date.now()-session.start)/60e3));
     return card("c-session","That was all of them", el("p",{}, used >= 15 ? "You used your 15 minutes. You're done for today." : "You used "+used+" of your 15 minutes. The rest are yours."), el("div",{class:"row"}, btn("Finish worry time", finish, true)));
   }
-  if (session.over) return card("c-session","Time's up", el("p",{}, "Anything left stays parked until "+whenLabel(nextWorry(Date.now(),data.worryTime),Date.now())+"."), el("div",{class:"row"}, btn("Finish worry time", finish, true)));
+  if (session.over) return card("c-session","Time's up", el("p",{}, "Anything left is saved for "+whenLabel(nextWorry(Date.now(),data.worryTime),Date.now())+"."), el("div",{class:"row"}, btn("Finish worry time", finish, true)));
   return card("c-session","Does this one still matter?",
     el("p",{class:"clock",id:"clock",role:"timer"}, leftText()),
     el("p",{class:"quote overwrap"}, i.text),
@@ -1499,9 +1565,9 @@ function stepWhen(i, now){
   return d === dayKey(now) ? "Today" : d === dayKey(addDays(now,1)) ? "Tomorrow" : d < dayKey(now) ? "Whenever you're ready" : longDay(i.dueOn);
 }
 const nivLink = ref => el("a",{class:"niv",href:"https://www.biblegateway.com/passage/?search="+encodeURIComponent(ref)+"&version=NIV",target:"_blank",rel:"noopener noreferrer","aria-label":"Read "+ref+" in the NIV"}, "Read it in the NIV");
-const refLine = ref => el("p",{class:"quiet"}, ref, el("br"), nivLink(ref));
+const refLine = ref => el("p",{class:"quiet ref"}, el("span",{},ref), nivLink(ref));
 const verse = ref => BIBLE[ref][data.bible === "kjv" ? 1 : 0];
-const scripture = ref => [el("p",{class:"quote"}, "“"+verse(ref)+"”"), refLine(ref)];
+const scripture = ref => [el("p",{class:verse(ref).length > 130 ? "quote long" : "quote"}, "“"+verse(ref)+"”"), refLine(ref)];
 function verseCard(now){
   const [y,m,d] = dayKey(now).split("-").map(Number), special = DAY_VERSE[m+"-"+d], v = special || VERSES[Math.round(Date.UTC(y,m-1,d)/DAY)%VERSES.length];
   return card("c-verse","Today's verse", ...scripture(v[0]), el("p",{style:{marginTop:"12px"}}, data.bible === "kjv" && v[2] || v[1]), el("div",{class:"row"}, btn("Send this verse", () => sendVerse(v[0]))));
@@ -1518,14 +1584,15 @@ function practiceCard(now){
 
 function fineCard(now){
   const k = dayKey(now), got = data.fine[k];
-  if (got) return card("c-fine","It went fine without you", el("p",{class:"quote overwrap"}, got), el("p",{class:"quiet"}, "You didn't have to manage that one. It's saved on your shore."));
+  if (got) return card("c-fine","It went fine without you", el("p",{class:"quote overwrap"}, got), el("p",{class:"quiet"}, "It's saved on your shore."));
   const note = el("p",{class:"say",role:"status"});
   const input = el("input",{type:"text",id:"fineText",maxLength:120,autocomplete:"off",placeholder:"Dinner got made and I didn't plan it",on:{input(){ fineDraft = input.value; note.textContent = ""; }}});
   input.value = fineDraft;
-  return card("c-fine","What went fine without your help today?", el("form",{style:{marginTop:"14px"},on:{submit(e){ e.preventDefault();
+  if (fineDraft) openBits.add("c-fine");
+  return fold("c-fine", ico("sprout","moss"), "What went fine today?", "Something you didn't have to fix", el("form",{on:{submit(e){ e.preventDefault();
       const t = input.value.trim(); if (!t){ note.textContent = "Anything counts, even something small."; input.focus(); return; }
       data.fine[dayKey(Date.now())] = t; fineDraft = ""; save(); renderCards("c-fine"); }}},
-    el("label",{for:"fineText",class:"quiet",style:{display:"block",marginBottom:"10px"}}, "One thing you didn't fix, check or arrange."), input, note,
+    el("label",{for:"fineText",class:"quiet",style:{display:"block",marginBottom:"10px"}}, "One thing that worked out without you"), input, note,
     el("div",{class:"row"}, el("button",{class:"btn"}, "Save it"))));
 }
 
@@ -1547,7 +1614,8 @@ function commit(patch){
   Object.assign(i, patch); save(); return i;
 }
 function pills(name, legend, opts, cur, fn){
-  return el("fieldset",{class:"pills"}, el("legend",{},legend), opts.map(([v,l]) => el("label",{},
+  const n = opts.length, wide = name === "fix" ? " one" : n === 3 || n === 5 || ["easel","mixa","mixb"].includes(name) ? " three" : "";
+  return el("fieldset",{class:"pills"+wide}, el("legend",{},legend), opts.map(([v,l]) => el("label",{},
     el("input",{type:"radio",name,id:name+"-"+v,value:v,checked:v === cur,on:{change(){ fn(v); }}}), el("span",{},l))));
 }
 function renderFlow(){
@@ -1597,7 +1665,7 @@ function renderFlow(){
       choice("Mine, and I can do something","Pick one small step and leave the rest.", go("mine")),
       choice("Someone else's","It's their life, their job or their choice.", () => { f.phrase = Math.floor(Math.random()*LISTEN.length); go("theirs")(); }),
       choice("Nobody's","The past, the weather, what other people think.", go("nobody")),
-      choice("I can't tell yet","Park it until "+whenLabel(until,now)+".", () => { commit({kind:"parked", until}); if (session) session.ids = session.ids.filter(x => x !== f.id); closeFlow(); say.textContent = "Parked until "+whenLabel(until,now)+"."; })),
+      choice("I can't tell yet","Save it for "+whenLabel(until,now)+".", () => { commit({kind:"parked", until}); if (session) session.ids = session.ids.filter(x => x !== f.id); closeFlow(); say.textContent = "Saved for "+whenLabel(until,now)+"."; })),
       el("button",{type:"button",class:"link",style:{display:"block",marginTop:"10px"},on:{click:go("likely")}}, f.likely || f.worst ? "Change my two guesses" : "What's most likely to happen?"),
       el("button",{type:"button",class:"link",style:{display:"block"},on:{click(){ f.end = null; f.q = 0; go("stepin")(); }}}, "Should I step in?"));
   }
@@ -1626,12 +1694,17 @@ function renderFlow(){
   }
   if (f.step === "after"){
     const it = byId(f.id);
-    kids.push(head("You gave it to God."), el("p",{}, "You don't have to keep checking on it. This page will ask you once how it turned out."));
+    const ASK = {"1":"tomorrow","7":"in a week","30":"in a month"}, asks = el("span",{}, ASK[f.ask || "7"]), under = el("small",{}), sum = () => { asks.textContent = ASK[f.ask || "7"]; under.textContent = "Change when to ask, or what it was about"; }; sum();
+    kids.push(head("You gave it to God."), el("p",{}, "You don't have to keep checking on it. This page will ask how it turned out ", asks, "."));
     if (f.before) kids.push(pills("now","How heavy is it now?", WEIGHTS.map((w,i) => [String(i+1),w]), String(f.after||""), v => { f.after = +v; if (it){ it.after = +v; save(); } $("eased").textContent = +v < f.before ? "Lighter than when you started." : "That's all right. It can take a few tries."; }), el("p",{class:"say",id:"eased",role:"status"}));
-    kids.push(pills("ask","Ask me",[["1","Tomorrow"],["7","In a week"],["30","In a month"]], f.ask || "7", v => { f.ask = v; if (it){ it.checkOn = addDays(Date.now(), +v); save(); } }));
-    const tv = TOPIC_VERSE[it ? topicOf(it) : "other"];
+    /* a verse one time, a note the next */
+    const verseTurn = data.items.length%2 === 0;
+    kids.push(verseTurn ? el("div",{class:"before",style:{marginTop:"22px"}}, ...scripture(TOPIC_VERSE[it ? topicOf(it) : "other"])) : noteBox());
     if (it && it.kind === "theirs") kids.push(keepPraying(it));
-    kids.push(el("div",{class:"before",style:{marginTop:"22px"}}, ...scripture(tv)), about(), noteBox(), el("div",{class:"row"}, btn("Done", closeFlow, true)));
+    kids.push(el("div",{class:"row"}, btn("Done", closeFlow, true)),
+      el("details",{class:"panel more"}, el("summary",{}, el("span",{}, el("strong",{},"More choices"), under), chev()), el("div",{class:"inner"},
+        pills("ask","Ask me how it turned out",[["1","Tomorrow"],["7","In a week"],["30","In a month"]], f.ask || "7", v => { f.ask = v; if (it){ it.checkOn = addDays(Date.now(), +v); save(); } sum(); }),
+        it ? pills("topic","What was it about?", Object.entries(TOPICS), topicOf(it), v => { it.topic = v; f.topic = v; save(); }) : null)));
   }
   box.replaceChildren(...kids.filter(Boolean));
   dlg.scrollTop = 0;
@@ -1672,7 +1745,7 @@ function renderNight(){
     const until = whenLabel(nextWorry(Date.now(),data.worryTime),Date.now());
     const t = el("textarea",{id:"nightText",rows:3,maxLength:280,"aria-label":"What's on your mind",placeholder:"What's on your mind",on:{input(){ nightDraft = t.value; }}}); t.value = nightDraft;
     box.replaceChildren(head("Nothing has to be solved tonight."), el("p",{}, "Write it down and it waits until "+until+"."), el("div",{class:"field"}, t),
-      el("div",{class:"row"}, btn("Park it and breathe", () => { const v = t.value.trim().replace(/\s+/g," "); if (v){ const n = Date.now(); data.items.push({id:uid(),text:v,at:n,kind:"parked",until:nextWorry(n,data.worryTime),outcome:null}); save(); draft.value = ""; keepDraft(); say.textContent = ""; } nightDraft = ""; openNight("breathe"); }, true)), leave());
+      el("div",{class:"row"}, btn("Save it and breathe", () => { const v = t.value.trim().replace(/\s+/g," "); if (v){ const n = Date.now(); data.items.push({id:uid(),text:v,at:n,kind:"parked",until:nextWorry(n,data.worryTime),outcome:null}); save(); draft.value = ""; keepDraft(); say.textContent = ""; } nightDraft = ""; openNight("breathe"); }, true)), leave());
   } else if (nightStep === "breathe"){
     const word = el("h2",{id:"nHead",tabIndex:-1,style:{textAlign:"center"}}), moon = el("div",{class:"moon","aria-hidden":"true"}), label = () => data.water ? "Turn off the water sound" : "Turn on the water sound", wbtn = el("button",{type:"button",class:"link",on:{click(){ data.water = !data.water; save(); wbtn.textContent = label(); data.water ? seaOn() : seaOff(); }}}, label()), ends = Date.now()+5*60e3;
     box.replaceChildren(moon, word, el("p",{class:"quiet",style:{textAlign:"center"}}, (data.pray ? "Breathe in as the circle grows, out as it shrinks." : "In for 4, out for 6.")+" Five minutes, or until you're sleepy."), el("div",{class:"row",style:{justifyContent:"center"}}, btn("That's enough", () => openNight("end"))),
@@ -1713,7 +1786,7 @@ const praying = () => data.people.filter(p => !p.ans), prayedToday = p => p.last
 function addPerson(name, ask){ data.people.push({id:uid(), name:name.trim().slice(0,60), ask:(ask||"").trim().slice(0,280), at:Date.now(), last:"", ans:0}); save(); }
 function renderPeople(focus){
   const list = praying().sort((a,b) => prayedToday(a)-prayedToday(b) || a.at-b.at), n = list.length, done = list.filter(prayedToday).length;
-  $("peopleCount").textContent = !n ? "For when you want to fix it for them" : (n === 1 ? "1 person" : n+" people")+(done === n ? ", all prayed for today" : done ? ", "+done+" prayed for today" : "");
+  $("peopleCount").textContent = !n ? "Hand them to God, one day at a time" : (n === 1 ? "1 person" : n+" people")+(done === n ? ", all prayed for today" : done ? ", "+done+" prayed for today" : "");
   const note = el("p",{class:"say",role:"status"});
   const name = el("input",{type:"text",id:"pName",maxLength:60,autocomplete:"off",placeholder:"A name",on:{input(){ personName = name.value; note.textContent = ""; }}}); name.value = personName;
   const ask = el("input",{type:"text",id:"pAsk",maxLength:140,autocomplete:"off",placeholder:"The new job",on:{input(){ personAsk = ask.value; }}}); ask.value = personAsk;
@@ -1723,7 +1796,7 @@ function renderPeople(focus){
       prayedToday(p) ? el("span",{class:"did"},"Prayed today") : btn("I prayed today", () => { p.last = dayKey(Date.now()); save(); renderPeople("next"); }),
       link("God answered this","God answered this: "+p.name,() => { p.ans = Date.now(); save(); renderPeople("said"); }),
       link(dropPerson === p.id ? "Tap again to remove" : "Remove",(dropPerson === p.id ? "Tap again to remove " : "Remove ")+p.name,() => { if (dropPerson !== p.id){ dropPerson = p.id; return renderPeople("sure"); } dropPerson = null; data.people = data.people.filter(x => x.id !== p.id); save(); renderPeople("gone"); })))))
-      : el("p",{}, "You can't fix everything for the people you love, and you can always pray for them. Add someone here and hand them to God, one day at a time."),
+      : el("p",{}, "You can't fix everything for the people you love, but you can always pray for them."),
     focus === "said" ? el("p",{class:"quote",role:"status",tabIndex:-1,style:{margin:"6px 0 18px"}}, "Thank you, Lord. It's saved on your shore.") : null,
     el("form",{style:{marginTop:"14px"},on:{submit(e){ e.preventDefault(); if (!name.value.trim()){ note.textContent = "Write a name first."; name.focus(); return; } addPerson(name.value, ask.value); personName = personAsk = ""; renderPeople("added"); }}},
       el("label",{for:"pName",class:"quiet",style:{display:"block",marginBottom:"8px"}}, n ? "Add someone else" : "Who is on your mind?"), name,
@@ -1733,11 +1806,12 @@ function renderPeople(focus){
   if (to) to.focus({preventScroll:true});
 }
 function keepPraying(it){
-  const box = el("div",{class:"before",style:{marginTop:"22px"}}), note = el("p",{class:"say",role:"status"});
+  const box = el("div",{style:{marginTop:"10px"}}), note = el("p",{class:"say",role:"status"});
   const name = el("input",{type:"text",id:"kName",maxLength:60,autocomplete:"off",placeholder:"Their name",on:{input(){ note.textContent = ""; }}});
-  box.append(el("form",{on:{submit(e){ e.preventDefault(); const v = name.value.trim(); if (!v){ note.textContent = "Write their name first."; name.focus(); return; }
+  const form = el("form",{class:"before",style:{margin:"8px 0 0"},on:{submit(e){ e.preventDefault(); const v = name.value.trim(); if (!v){ note.textContent = "Write their name first."; name.focus(); return; }
       addPerson(v, it.text); box.replaceChildren(el("p",{role:"status"}, el("strong",{class:"overwrap"},v), " is on your prayer list. You'll find it on the Calm page.")); }}},
-    el("label",{for:"kName",style:{display:"block",marginBottom:"10px"}}, "Want to keep praying for them instead?"), name, note, el("div",{class:"row"}, el("button",{class:"btn"}, "Add to my prayer list"))));
+    el("label",{for:"kName",class:"quiet",style:{display:"block",marginBottom:"10px"}}, "Who would you like to pray for?"), name, note, el("div",{class:"row"}, el("button",{class:"btn"}, "Add to my prayer list")));
+  box.append(el("button",{type:"button",class:"link",on:{click(){ box.replaceChildren(form); name.focus(); }}}, "Keep praying for them"));
   return box;
 }
 
@@ -2129,40 +2203,39 @@ function paintAlong(focus){
   const box = $("along"), a = data.art, p = PAINTINGS[a.p];
   awake(p && a.s < p.steps.length && view === "paint" ? 30*60e3 : 0);
   if (!p){
-    const set = EASELS[easelSet][1], most = allEasels || easelSet !== "all" ? 99 : 6;
-    box.replaceChildren(el("h2",{},"Follow along, step by step"), el("p",{class:"quiet"}, "Pick one. Each has five steps, with a picture for every step."),
+    const set = EASELS[easelSet][1], most = allEasels || easelSet !== "all" ? 99 : 4;
+    box.replaceChildren(el("h2",{},"Pick a painting"), el("p",{class:"quiet"}, "Five easy steps, each with a picture."),
       (() => { const i = dayPainting(), q = PAINTINGS[i], cv = el("canvas",{"aria-hidden":"true"}); drawPainting(cv,q,9,2.5); return el("button",{type:"button",class:"hero",on:{click(){ setArt({p:i,s:0}); paintAlong(true); }}}, cv, el("span",{}, el("small",{},"Today's painting"), el("strong",{},q.name), el("small",{}, [q.note,q.time].filter(Boolean).join(". ")))); })(),
-      pills("easel","What sounds good?", Object.entries(EASELS).map(([k,v]) => [k,v[0]]), easelSet, v => { easelSet = v; allEasels = false; paintAlong(); $("easel-"+v).focus({preventScroll:true}); }),
+      pills("easel","Or choose another", Object.entries(EASELS).map(([k,v]) => [k,v[0]]), easelSet, v => { easelSet = v; allEasels = false; paintAlong(); $("easel-"+v).focus({preventScroll:true}); }),
       el("div",{class:"easels"}, set.filter(i => easelSet !== "all" || i !== dayPainting()).slice(0,most).map(i => { const q = PAINTINGS[i], cv = el("canvas",{"aria-hidden":"true"}); drawPainting(cv,q,9,1.25);
         return el("button",{type:"button",on:{click(){ setArt({p:i,s:0}); paintAlong(true); }}}, cv, el("strong",{},q.name), el("small",{}, easelSet === "quick" || !q.note ? q.time : q.note)); })),
-      el("div",{class:"row"}, set.length > most ? btn("Show "+(set.length-most-1)+" more", () => { allEasels = true; paintAlong(); const b = box.querySelectorAll(".easels button")[6]; if (b) b.focus({preventScroll:true}); }) : null,
-        btn("Pick one for me", () => { const l = set.filter(i => i !== 10); setArt({p:l[Math.floor(Math.random()*l.length)],s:0}); paintAlong(true); })),
-      pills("medium","What kind of paint do you have?", Object.entries(MEDIUM).map(([k,v]) => [k,v[0]]), a.medium, v => { setArt({medium:v}); paintTips(); }));
+      el("div",{class:"row"}, set.length > most ? btn("Show "+(set.length-most-1)+" more", () => { allEasels = true; paintAlong(); const b = box.querySelectorAll(".easels button")[most]; if (b) b.focus({preventScroll:true}); }) : null,
+        btn("Pick one for me", () => { const l = set.filter(i => i !== 10); setArt({p:l[Math.floor(Math.random()*l.length)],s:0}); paintAlong(true); })));
   } else {
     const last = p.steps.length, done = a.s >= last, s = Math.min(a.s,last-1), cv = el("canvas",{class:"canvas",role:"img","aria-label":done ? "The finished painting: "+p.name : p.name+" after step "+(s+1)});
     const again = () => replay(cv,p,-1,last-1,820);
     if (done && focus) again(); else if (focus && stepFrom !== null && stepFrom === s-1) replay(cv,p,s-1,s,950); else drawPainting(cv,p,s); stepFrom = null;
     const move = n => () => { stepFrom = n > a.s ? a.s : null; setArt({s:n}); paintAlong(true); };
-    const leave = el("button",{type:"button",class:"link",style:{display:"block",marginTop:"8px"},on:{click(){ setArt({p:null,s:0}); hush(); paintAlong(true); }}}, "Choose a different painting");
+    const leave = el("button",{type:"button",class:"link",on:{click(){ setArt({p:null,s:0}); hush(); paintAlong(true); }}}, "Change painting");
     box.replaceChildren(...[el("h2",{},p.name), done ? el("div",{class:"wallpaper"}, cv) : cv,
       done ? el("p",{class:"quote"}, "You made that. Yours won't look like this one, and it isn't supposed to.") : el("p",{class:"quiet",style:{marginTop:"14px"}}, "Step "+(s+1)+" of "+last+(s ? "" : ". "+p.time)),
       done ? el("p",{}, "Leave it somewhere you'll see it tomorrow, and don't touch it up tonight.") : el("p",{style:{fontSize:"1.25rem",marginTop:"6px"}}, stepWords(p,s)),
       !done && s === 0 ? el("ul",{class:"tubes","aria-label":"Colors you'll need"}, p.colors.map(([n,h]) => el("li",{}, el("i",{style:{background:h}}), n))) : null,
       el("div",{class:"row"}, done ? btn("Add a photo of mine", () => { const g = $("art-gallery"); g.scrollIntoView({block:"start"}); g.focus({preventScroll:true}); }, true) : btn(s === last-1 ? "I'm finished" : "Next step", move(s+1), true),
-        done && !calmMotion.matches ? btn("Watch it come together", () => { cv.scrollIntoView({block:"center",behavior:"smooth"}); again(); }) : null, a.s > 0 ? btn("Go back a step", move(a.s-1)) : null),
-      done ? null : el("div",{style:{marginTop:"8px"}}, tuneLink("Play soft hymns while you paint")), leave].filter(Boolean));
+        done && !calmMotion.matches ? btn("Watch it come together", () => { cv.scrollIntoView({block:"center",behavior:"smooth"}); again(); }) : null, a.s > 0 && !done ? btn("Go back a step", move(a.s-1)) : null),
+      el("div",{class:"links"}, done ? el("button",{type:"button",class:"link",on:{click:move(a.s-1)}}, "Go back a step") : tuneLink("Play soft hymns"), leave)].filter(Boolean));
     if (focus && !done) speak(stepWords(p,s));
   }
   if (focus){ box.scrollIntoView({block:"start"}); box.focus({preventScroll:true}); }
 }
 function paintIdea(){
   const l = MOODS[artMood][1];
-  $("idea").replaceChildren(el("h2",{},"What should I paint?"), pills("mood","How are you feeling?", Object.entries(MOODS).map(([k,v]) => [k,v[0]]), artMood, v => { artMood = v; artIdea = 0; $("ideaText").textContent = MOODS[v][1][0]; }),
+  $("idea").replaceChildren(pills("mood","How are you feeling?", Object.entries(MOODS).map(([k,v]) => [k,v[0]]), artMood, v => { artMood = v; artIdea = 0; $("ideaText").textContent = MOODS[v][1][0]; }),
     el("p",{class:"quote",id:"ideaText",role:"status",style:{marginTop:"18px"}}, l[artIdea%l.length]), el("div",{class:"row"}, btn("Another idea", () => { const m = MOODS[artMood][1]; artIdea++; $("ideaText").textContent = m[artIdea%m.length]; })));
 }
 function paintRule(){
   const [y,m,d] = dayKey(Date.now()).split("-").map(Number);
-  $("rule").replaceChildren(el("h2",{},"Today's painting rule"), el("p",{class:"quote"}, PAINT_RULES[Math.round(Date.UTC(y,m-1,d)/DAY)%PAINT_RULES.length]), el("p",{class:"quiet"}, "It's good practice for everything else."));
+  $("rule").replaceChildren(el("h3",{style:{marginTop:"28px",fontSize:"1.3125rem"}},"Today's painting rule"), el("p",{style:{marginTop:"8px"}}, PAINT_RULES[Math.round(Date.UTC(y,m-1,d)/DAY)%PAINT_RULES.length]));
 }
 function paintMix(){
   const spot = h => el("i",{class:"spot",style:{background:h}}), opts = Object.entries(TUBES).map(([k,v]) => [k,v[0]]), out = el("div",{role:"status"});
@@ -2177,8 +2250,8 @@ function paintMix(){
 }
 function paintTips(){
   const k = MEDIUM[data.art.medium] ? data.art.medium : "unsure", list = l => el("div",{class:"fine"}, el("ul",{}, l.map(x => el("li",{},x))));
-  $("tipTitle").textContent = k === "unsure" ? "Which paint do I have?" : MEDIUM[k][0]+" basics";
-  $("tips").replaceChildren(el("h3",{},"Set out"), list(SETUP[k][0]), el("h3",{}, k === "unsure" ? "Find out which it is" : "While you paint"), list(MEDIUM[k][1]), el("h3",{},"Clean up"), list(SETUP[k][1]));
+  $("tipTitle").textContent = k === "unsure" ? "Which paint do I have?" : "Your paint: "+MEDIUM[k][0].toLowerCase();
+  $("tips").replaceChildren(pills("medium","What kind do you have?", Object.entries(MEDIUM).map(([a,v]) => [a,v[0]]), k, v => { setArt({medium:v}); paintTips(); paintAlong(); $("medium-"+v).focus({preventScroll:true}); }), el("h3",{},"Set out"), list(SETUP[k][0]), el("h3",{}, k === "unsure" ? "Find out which it is" : "While you paint"), list(MEDIUM[k][1]), el("h3",{},"Clean up"), list(SETUP[k][1]));
 }
 
 /* photos of paintings: kept in this browser, separate from the worries */
@@ -2308,7 +2381,7 @@ function paintStudy(){
 }
 async function addPhoto(file){
   let src; try { src = await shrink(file); } catch(e){ artNote = "That file didn't open as a picture. Try a photo from your camera roll."; return paintGallery(); }
-  try { await artStore("readwrite", s => s.put({id:uid(), at:Date.now(), title:paintTitle.trim(), src})); paintTitle = ""; artNote = "Saved. You made that."; }
+  const x = {id:uid(), at:Date.now(), title:paintTitle.trim(), src}; try { await artStore("readwrite", s => s.put(x)); paintTitle = artNote = ""; await paintGallery(); return openPicture(x, "Saved. You made that."); }
   catch(e){ artNote = "This browser couldn't keep the photo. The original is still in your camera roll."; }
   return paintGallery();
 }
@@ -2316,11 +2389,10 @@ async function paintGallery(){
   let list = [], ok = true; try { list = await artStore("readonly", s => s.getAll()); } catch(e){ ok = false; }
   hasArt = list.length > 0;
   list.sort((a,b) => b.at-a.at);
-  const title = el("input",{type:"text",id:"paintTitle",maxLength:60,autocomplete:"off",placeholder:"My first pear",on:{input(){ paintTitle = title.value; }}}); title.value = paintTitle;
   const file = el("input",{type:"file",id:"paintFile",accept:"image/*",class:"hide",tabIndex:-1,"aria-hidden":"true",on:{change(){ if (file.files[0]) addPhoto(file.files[0]); }}});
   $("art-gallery").replaceChildren(...[el("h2",{}, list.length ? (list.length === 1 ? "1 painting so far" : list.length+" paintings so far") : "Your paintings"),
-    el("p",{class:"quiet"}, ok ? "Take a photo of each one, even the ones you don't love. In a few months you'll want to see where you started." : "This browser won't keep photos. A regular (not private) window usually fixes that."),
-    ok ? el("div",{class:"field"}, el("label",{for:"paintTitle",class:"quiet",style:{display:"block",marginBottom:"10px"}}, "Name it, if you like"), title, el("div",{class:"row"}, file, btn("Add a photo", () => file.click(), true))) : null,
+    el("p",{class:"quiet"}, ok ? "Keep a photo of each one, even the ones you don't love." : "This browser won't keep photos. A regular (not private) window usually fixes that."),
+    ok ? el("div",{class:"row"}, file, btn("Add a photo", () => file.click())) : null,
     el("p",{class:"say",role:"status"}, artNote),
     list.length > 2 ? el("div",{class:"pair"}, [["Your first",list[list.length-1]],["Your latest",list[0]]].map(([w,x]) => el("figure",{}, el("img",{src:x.src,alt:w+" painting"}), el("figcaption",{}, w+", "+longDay(x.at))))) : null,
     list.length ? el("ul",{class:"wall"}, list.map(x => el("li",{}, el("button",{type:"button","aria-label":"See "+(x.title || "the painting from "+longDay(x.at))+" larger",on:{click(){ openPicture(x); }}}, el("img",{src:x.src,alt:""}), x.title ? el("strong",{class:"overwrap"},x.title) : null, el("small",{},longDay(x.at)))))) : null].filter(Boolean));
@@ -2328,11 +2400,11 @@ async function paintGallery(){
 const pdlg = $("pdlg");
 function closePicture(){ dropping = null; if (pdlg.open) pdlg.close(); paintGallery(); }
 pdlg.addEventListener("cancel", e => { e.preventDefault(); closePicture(); });
-function openPicture(x){
+function openPicture(x, msg){
   const name = el("input",{type:"text",id:"reName",maxLength:60,autocomplete:"off",placeholder:"My first pear",on:{async change(){ x.title = name.value.trim(); $("pHead").textContent = x.title || "Your painting"; try { await artStore("readwrite", s => s.put(x)); note.textContent = "Saved."; } catch(e){ note.textContent = "That name couldn't be saved."; } }}}); name.value = x.title || "";
-  const note = el("p",{class:"say",role:"status"});
+  const note = el("p",{class:"say",role:"status"}, msg || "");
   $("picture").replaceChildren(el("div",{class:"top"}, el("button",{type:"button",class:"link",on:{click:closePicture}}, "Close")), el("h2",{id:"pHead",class:"overwrap",tabIndex:-1}, x.title || "Your painting"), el("p",{class:"quiet"}, longDay(x.at)),
-    el("img",{src:x.src,alt:x.title || "Painting from "+longDay(x.at)}), el("label",{for:"reName",class:"quiet",style:{display:"block",marginBottom:"10px"}}, "Its name"), name, note,
+    el("img",{src:x.src,alt:x.title || "Painting from "+longDay(x.at)}), el("label",{for:"reName",class:"quiet",style:{display:"block",marginBottom:"10px"}}, "Give it a name, if you like"), name, note,
     el("button",{type:"button",class:"link",on:{async click(e){ if (dropping !== x.id){ dropping = x.id; e.target.textContent = "Tap again to remove this painting"; return; } artNote = ""; try { await artStore("readwrite", s => s.delete(x.id)); } catch(err){} closePicture(); }}}, "Remove this painting"));
   if (!pdlg.open) pdlg.showModal(); pdlg.scrollTop = 0; $("pHead").focus({preventScroll:true});
 }
@@ -2379,53 +2451,53 @@ function renderShore(focus){
         fixing ? pills("fix","What really happened?", answers(sel), kindOf(sel), v => { reAnswer(sel,v); again(sel.id); }) : null,
         el("div",{class:"row",style:{marginTop:"6px",gap:"0 22px"}}, !fixing && answers(sel) ? el("button",{type:"button",class:"link",on:{click(){ fixing = true; renderShore(); const n = box.querySelector(".pick input:checked"); if (n) n.focus({preventScroll:true}); }}}, "Change the answer") : null,
           el("button",{type:"button",class:"link",on:{click(e){ if (dropStone !== sel.id){ dropStone = sel.id; e.target.textContent = "Tap again to remove it for good"; return; } data.items = data.items.filter(x => x.id !== sel.id); picked = dropStone = null; fixing = false; save(); renderShore("s-top"); }}}, "Remove this stone")))
-        : el("p",{class:"quiet",style:{marginTop:"16px"}}, "Tap a stone to read it, or open a line below to read them all."),
+        : el("p",{class:"quiet",style:{marginTop:"16px"}}, "Tap a stone to read it."),
       items.length > 24 && !allStones ? el("button",{type:"button",class:"link",on:{click(){ allStones = true; renderShore("s-top"); }}}, "These are your latest 24. Show all "+items.length) : null,
       el("ul",{class:"key"}, Object.keys(KINDS).filter(k => c[k]).map(k => { const d = el("details",{on:{toggle(){ d.open ? openBits.add("k-"+k) : openBits.delete("k-"+k); }}}, el("summary",{}, el("span",{class:"peb k-"+k}), el("span",{},KINDS[k]), el("b",{},String(c[k])), chev()),
         el("ul",{class:"said"}, items.filter(i => kindOf(i) === k).reverse().slice(0,40).map(i => el("li",{class:"overwrap"}, i.text, el("small",{}, longDay(i.at)))))); d.open = openBits.has("k-"+k); return el("li",{},d); }))));
   }
-  kids.push(ownPanel("notes","Notes from people who love you","They show up on the Calm page, the night screen and after you let a worry go.","Write another note here"));
+  kids.push(notesPanel()); const back = [];
   const said = data.people.filter(p => p.ans).sort((a,b) => b.ans-a.ans);
-  if (said.length) kids.push(el("div",{class:"panel people",id:"s-ans",tabIndex:-1}, el("h2",{}, said.length === 1 ? "1 prayer God answered" : said.length+" prayers God answered"), el("ul",{style:{marginTop:"12px"}}, said.slice(0,20).map(p => el("li",{}, el("strong",{class:"overwrap"},p.name), p.ask ? el("p",{class:"overwrap"},p.ask) : null, el("p",{class:"quiet"}, longDay(p.ans)),
+  if (said.length) back.push(fold("s-ans", ico("cross","dusk"), "Prayers God answered", said.length, el("ul",{class:"people"}, said.slice(0,20).map(p => el("li",{}, el("strong",{class:"overwrap"},p.name), p.ask ? el("p",{class:"overwrap"},p.ask) : null, el("p",{class:"quiet"}, longDay(p.ans)),
     el("button",{type:"button",class:"link","aria-label":"Put back on my prayer list: "+p.name,on:{click(){ p.ans = 0; save(); renderShore("s-ans"); }}}, "Put it back on my list"))))));
-  if (left) kids.push(el("div",{class:"panel"}, el("h2",{}, left === 1 ? "1 thing left alone" : left+" things left alone"), el("p",{class:"quote"}, data.done[Object.keys(data.done).sort().pop()]), el("p",{class:"quiet"}, "That was the most recent one.")));
+  if (left) back.push(fold("s-left", ico("feather","clay"), "Things you left alone", left, el("p",{class:"quiet"}, "The most recent one"), el("p",{class:"quote",style:{marginTop:"4px"}}, data.done[Object.keys(data.done).sort().pop()])));
 
   const fine = Object.keys(data.fine).sort().reverse();
-  if (fine.length) kids.push(el("div",{class:"panel fine"}, el("h2",{}, fine.length === 1 ? "1 thing went fine without you" : fine.length+" things went fine without you"),
-    el("ul",{}, fine.slice(0,7).map(k => el("li",{class:"overwrap"}, data.fine[k]))), fine.length > 7 ? el("p",{class:"quiet"}, "These are the 7 most recent.") : null));
+  if (fine.length) back.push(fold("s-fine", ico("sprout","moss"), "Went fine without you", fine.length, el("div",{class:"fine"}, el("ul",{style:{marginTop:"0"}}, fine.slice(0,7).map(k => el("li",{class:"overwrap"}, data.fine[k])))), fine.length > 7 ? el("p",{class:"quiet"}, "These are the 7 most recent.") : null));
 
   const wk = weekLines(Date.now());
-  if (wk) kids.push(el("div",{class:"panel"}, el("h2",{},"Your last 7 days"), weekList(wk)));
+  if (wk) back.push(fold("s-week", ico("waves","sea"), "Your last 7 days", "", weekList(wk)));
   if (items.length >= 3){
     const by = {}; items.forEach(i => { const t = topicOf(i); (by[t] = by[t] || []).push(i); });
     const rows = Object.entries(by).sort((a,b) => b[1].length-a[1].length);
     const rated = items.filter(i => i.before && i.after), easier = rated.filter(i => i.after < i.before).length;
     const guessed = items.filter(i => i.closer && i.worst && i.likely), calm = guessed.filter(i => i.closer === "likely").length;
-    kids.push(el("div",{class:"panel"}, el("h2",{},"What you worry about most"), el("ul",{class:"topics",style:{marginTop:"12px"}}, rows.map(([k,l]) => {
-      const never = l.filter(i => i.outcome === "never").length, seen = never+l.filter(i => i.outcome === "through").length;
-      return el("li",{}, el("strong",{}, TOPICS[k]+": "+l.length), el("small",{}, seen ? never+" of the "+seen+" you looked back on never happened" : "None looked back on yet")); })),
+    back.push(fold("s-topics", ico("eye","rose"), "What you worry about most", "", el("ul",{class:"topics"}, rows.map(([k,l]) => {
+      const never = l.filter(i => i.outcome === "never").length;
+      return el("li",{}, el("strong",{}, TOPICS[k]), el("b",{}, String(l.length)), never ? el("small",{}, never+" never happened") : null); })),
       rated.length ? el("p",{}, easier+" of "+rated.length+" felt lighter after you let go.") : null,
       guessed.length ? el("p",{}, "Your calmer guess was closer "+calm+" of "+guessed.length+(guessed.length === 1 ? " time." : " times.")) : null));
   }
+  if (back.length) kids.push(group(...back));
 
   const time = el("input",{type:"time",id:"worryTime",on:{change(){ if (!time.value) { time.value = data.worryTime; return; }
     const now = Date.now(); data.worryTime = time.value; parked().forEach(i => { if (i.until > now) i.until = nextWorry(now, data.worryTime); }); save(); renderHead(); }}});
   time.value = data.worryTime;
-  kids.push(ownPanel("own","Your own things to leave alone","These take turns with the daily ones on the Today page.","Let everyone pack their own bag"));
   const sect = (title, ...k) => el("div",{class:"sect"}, title ? el("h3",{},title) : null, ...k);
-  const set = el("details",{class:"panel",id:"p-settings",tabIndex:-1,on:{toggle(){ set.open ? openBits.add("settings") : openBits.delete("settings"); }}}, el("summary",{}, ico("sliders","sea"), el("span",{}, el("strong",{},"Settings and backup"), el("small",{},"Worry time, text size, Bible wording")), chev()),
+  const set = el("details",{class:"panel",id:"p-settings",tabIndex:-1,on:{toggle(){ set.open ? openBits.add("settings") : openBits.delete("settings"); }}}, el("summary",{}, ico("sliders","sea"), el("span",{}, el("strong",{},"Settings and backup"), el("small",{},"Text size, worry time and more")), chev()),
     el("div",{class:"inner"},
-      sect(null, el("div",{class:"set"}, el("h3",{}, el("label",{for:"worryTime"},"Daily worry time")), time), el("p",{class:"quiet",style:{marginTop:"12px"}}, "Parked worries wait until then. Pick a time that isn't close to bedtime. This page can't send reminders, so set an alarm on your phone if you'd like a nudge.")),
+      sect(null, el("div",{class:"set"}, el("h3",{}, el("label",{for:"worryTime"},"Daily worry time")), time), el("p",{class:"quiet",style:{marginTop:"12px"}}, "Saved worries wait until then. This page can't remind you, so set a phone alarm if you'd like one.")),
       sect(null, pills("size","Text size",[["std","Standard"],["big","Larger"]], data.big ? "big" : "std", v => { data.big = v === "big"; save(); applyBig(); })),
-      sect(null, pills("theme","Light or dark",[["auto","Match my device"],["light","Light"],["dark","Dark"]], data.theme || "auto", v => { data.theme = v; save(); applyBig(); })),
+      sect(null, pills("theme","Light or dark",[["auto","Automatic"],["light","Light"],["dark","Dark"]], data.theme || "auto", v => { data.theme = v; save(); applyBig(); })),
       sect(null, pills("opening","Opening scene",[["day","Once a day"],["off","Skip it"]], data.opening === "off" ? "off" : "day", v => { data.opening = v; save(); }), calmMotion.matches ? el("p",{class:"quiet",style:{marginTop:"12px"}}, "Your phone is set to reduce motion, so the short scenes stay off.") : el("div",{class:"row",style:{gap:"0 24px",marginTop:"8px"}},
         el("button",{type:"button",class:"link",on:{click:playOpening}}, "Watch it now"), el("button",{type:"button",class:"link",on:{click:openWelcome}}, "Watch the Christmas one"))),
-      sect(null, pills("bible","Bible wording",[["bsb","Modern English"],["kjv","King James"]], data.bible === "kjv" ? "kjv" : "bsb", v => { data.bible = v; save(); story(storyAt); pray(0); $("s-bible").textContent = bibleLine(); }), el("p",{class:"quiet",style:{marginTop:"12px"}}, "Every verse also has a link to read it in the NIV.")),
-      backupPart()));
-  set.open = openBits.has("settings"); kids.push(set);
-  kids.push(el("div",{class:"foot",id:"s-foot",tabIndex:-1}, el("p",{}, el("span",{id:"s-bible"}, bibleLine()), " The NIV links open Bible Gateway. What you write stays in this browser on this device. Nobody else can read it, and clearing your browser's data erases it."),
+      sect(null, pills("bible","Bible wording",[["bsb","Modern English"],["kjv","King James"]], data.bible === "kjv" ? "kjv" : "bsb", v => { data.bible = v; save(); story(storyAt); pray(0); $("s-bible").textContent = bibleLine(); }), el("p",{class:"quiet",style:{marginTop:"12px"}}, "Every verse also has a link to the NIV.")),
+      backupPart(),
+      el("div",{class:"sect",id:"s-foot",tabIndex:-1}, el("h3",{},"Start over"), el("p",{class:"quiet"}, "Clearing your browser's data erases everything here too."),
     erasing ? el("div",{class:"row"}, btn("Erase everything for good, photos too", () => { artStore("readwrite", s => s.clear()).catch(() => {}); data = Object.assign(blank(),{big:data.big,theme:data.theme,bible:data.bible,welcomed:data.welcomed,homeTip:data.homeTip,opening:data.opening}); session = null; picked = null; erasing = hasArt = false; draft.value = ""; keepDraft(); save(); renderShore("s-foot"); }), btn("Keep it", () => { erasing = false; renderShore("s-foot"); }))
-      : (data.items.length || left || hasArt || fine.length || data.notes.length || data.own.length || data.people.length) ? el("button",{type:"button",class:"link",on:{click(){ erasing = true; renderShore("s-foot"); }}}, "Erase everything") : null));
+      : (data.items.length || left || hasArt || fine.length || data.notes.length || data.own.length || data.people.length) ? el("button",{type:"button",class:"link",on:{click(){ erasing = true; renderShore("s-foot"); }}}, "Erase everything") : null)));
+  set.open = openBits.has("settings"); kids.push(group(ownPanel("own","Your own things to leave alone","These take turns with the daily ones on the Today page.","Let everyone pack their own bag"), set));
+  kids.push(el("p",{class:"foot"}, "What you write stays on this device, and nobody else can read it. ", el("span",{id:"s-bible"}, bibleLine())));
   box.replaceChildren(...kids);
   if (focus === "s-restored"){ box.prepend(el("div",{class:"panel",id:"s-restored",tabIndex:-1}, el("h2",{},"Your backup is restored"))); scrollTo(0,0); }
   if (focus) focusCard(focus);
@@ -2436,35 +2508,42 @@ function applyBig(){
   const r = document.documentElement; r.classList.toggle("big", !!data.big); fitLake();
   if (data.theme === "light" || data.theme === "dark"){ r.dataset.theme = data.theme; themed = true; } else if (themed){ delete r.dataset.theme; themed = false; }
 }
-function ownPanel(key, title, why, ph){
+/* writing or listing her own lines: notes from others, and things to leave alone */
+function ownForm(key, why, ph, label){
   const drafts = {notes:() => noteDraft, own:() => ownDraft}, note = el("p",{class:"say",role:"status"});
   const setDraft = v => { if (key === "notes") noteDraft = v; else ownDraft = v; };
-  const given = key === "notes" ? GIFT_NOTES : [], count = given.length+data[key].length;
   const t = el("textarea",{id:"new-"+key,rows:2,maxLength:240,placeholder:ph,style:{minHeight:"84px"},on:{input(){ setDraft(t.value); note.textContent = ""; }}}); t.value = drafts[key]();
-  const d = el("details",{class:"panel",id:"p-"+key,tabIndex:-1,on:{toggle(){ d.open ? openBits.add(key) : openBits.delete(key); }}}, el("summary",{}, key === "notes" ? ico("letter","rose") : ico("sprout","moss"), el("span",{}, el("strong",{},title), el("small",{}, given.length ? count+(count === 1 ? " note" : " notes") : count ? count+" added" : "None added yet")), chev()),
-    el("div",{class:"inner"}, given.map(x => el("p",{class:"quote overwrap",style:{margin:"0 0 20px"}}, x)), el("label",{for:"new-"+key,class:"quiet",style:{display:"block",marginBottom:"10px"}}, why), t, note,
-      el("div",{class:"row"}, btn("Add it", () => { const v = t.value.trim(); if (!v){ note.textContent = "Write something first."; t.focus(); return; } data[key].push(v); setDraft(""); save(); renderShore("p-"+key); })),
-      data[key].length ? el("ul",{class:"list"}, data[key].map((x,i) => el("li",{}, el("span",{class:"overwrap"},x), el("button",{type:"button",class:"link","aria-label":"Remove: "+x,on:{click(){ data[key].splice(i,1); save(); renderShore("p-"+key); }}}, "Remove")))) : null));
-  d.open = openBits.has(key); return d;
+  return [el("label",{for:"new-"+key,class:"quiet",style:{display:"block",marginBottom:"10px"}}, why), t, note,
+    el("div",{class:"row"}, btn(label, () => { const v = t.value.trim(); if (!v){ note.textContent = "Write something first."; t.focus(); return; } data[key].push(v); setDraft(""); openBits.delete("addnote"); save(); renderShore("p-"+key); }))];
+}
+const ownList = key => data[key].length ? el("ul",{class:"list"}, data[key].map((x,i) => el("li",{}, el("span",{class:"overwrap"},x), el("button",{type:"button",class:"link","aria-label":"Remove: "+x,on:{click(){ data[key].splice(i,1); save(); renderShore("p-"+key); }}}, "Remove")))) : null;
+function notesPanel(){
+  const add = el("details",{class:"unfold",on:{toggle(){ add.open ? openBits.add("addnote") : openBits.delete("addnote"); }}}, el("summary",{},"Write a note"), el("div",{style:{paddingTop:"8px"}}, ownForm("notes","It will show up on other pages too, now and then.","I'm proud of you","Add this note")));
+  if (noteDraft) openBits.add("addnote"); add.open = openBits.has("addnote");
+  return el("div",{class:"panel letter keepsake",id:"p-notes",tabIndex:-1}, el("h2",{},"Notes from people who love you"), GIFT_NOTES.map(x => el("p",{class:"quote overwrap"}, x)), ownList("notes"), add);
+}
+function ownPanel(key, title, why, ph){
+  const n = data[key].length; return fold("p-"+key, ico("sprout","moss"), title, n ? n+" added" : "None added yet", ...ownForm(key,why,ph,"Add it"), ownList(key));
 }
 const bibleLine = () => data.bible === "kjv" ? "Verses shown here are from the King James Version." : "Verses shown here are from the Berean Standard Bible.";
 function backupPart(){
   const note = el("p",{class:"say",role:"status"});
   const box = el("textarea",{id:"restoreText",rows:3,placeholder:"Paste a backup code here",autocomplete:"off",spellcheck:false,on:{input(){ restoreDraft = box.value; note.textContent = ""; }}});
   box.value = restoreDraft;
-  return el("div",{class:"sect"}, el("h3",{},"Back up or change phones"),
-    el("p",{class:"quiet"}, "Copy a code and keep it somewhere private, like your notes. Anyone who has the code can read your worries and your prayer list. Photos of your paintings aren't in the code."),
-    el("div",{class:"row"}, btn("Copy my backup code", async () => {
-      const code = makeCode();
-      try { await navigator.clipboard.writeText(code); note.textContent = "Copied. Paste it into your notes to keep it."; }
-      catch(e){ box.value = code; box.focus(); box.select(); note.textContent = "Copying was blocked, so the code is in the box below. Select it and copy it from there."; }
-    })),
-    el("label",{for:"restoreText",class:"quiet",style:{display:"block",margin:"20px 0 10px"}}, "Have a code already? Paste it to add those stones here."), box,
+  const have = el("details",{class:"unfold"}, el("summary",{},"I have a code"), el("div",{}, el("label",{for:"restoreText",class:"quiet",style:{display:"block",margin:"8px 0 10px"}}, "Paste it to add those stones here."), box,
     el("div",{class:"row"}, btn("Restore from code", () => {
       const n = restore(box.value);
       if (n < 0){ note.textContent = "That code didn't work. Copy the whole thing, starting with SID1, and try again."; return; }
       restoreDraft = ""; renderShore("s-restored");
-    })), note);
+    })))); have.open = !!restoreDraft;
+  return el("div",{class:"sect"}, el("h3",{},"Back up or change phones"),
+    el("p",{class:"quiet"}, "Copy a code and keep it somewhere private. Anyone who has it can read your worries and prayers. Photos aren't included."),
+    el("div",{class:"row"}, btn("Copy my backup code", async () => {
+      const code = makeCode();
+      try { await navigator.clipboard.writeText(code); note.textContent = "Copied. Paste it into your notes to keep it."; }
+      catch(e){ have.open = true; box.value = code; box.focus(); box.select(); note.textContent = "Copying was blocked, so the code is in the box below. Select it and copy it from there."; }
+    })),
+    have, note);
 }
 
 /* ---------- keep the page honest while it stays open ---------- */
