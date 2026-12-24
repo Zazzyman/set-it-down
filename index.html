@@ -371,7 +371,7 @@ dialog[open]{display:flex;flex-direction:column;animation:fade .4s ease}
 #wdlg.film #wlake{height:100vh;height:100svh;transition:none}
 #wdlg.film #welcome{opacity:0;transform:translateY(40px);transition:none}
 #wNote{position:absolute;left:0;right:0;top:36vh;top:36svh;padding:0 30px;text-align:center;font:400 clamp(2.125rem,10.2vw,4.25rem)/1.12 var(--display);text-wrap:balance;text-shadow:0 2px 30px rgba(4,12,26,.8);opacity:0;transition:opacity .6s;pointer-events:none;z-index:2}
-#wdlg.film #wNote{opacity:1;animation:bloom 2.2s 1.9s ease-out backwards}
+#wdlg.film #wNote{opacity:1;animation:bloom 2.2s 3.7s ease-out backwards}
 
 /* The opening, and letting go */
 #intro{display:none;position:fixed;z-index:40;left:0;right:0;top:0;height:100%;overflow:hidden;background:#071320;color:var(--sky-ink);cursor:pointer}
@@ -1101,7 +1101,7 @@ const welcomeLake = Lake($("wlake"), {hz:.7,sky:"eve",snow:true,pace:16});
 let starTimer = 0;
 function welcomeFilm(long){
   let t0 = 0; clearTimeout(starTimer); wdlg.classList.add("film"); welcomeLake.star = 0; $("wNote").textContent = GIFT_NOTES[0];
-  const up = t => { if (!t0){ t0 = t; if (wdlg.classList.contains("film")) starTimer = setTimeout(settleWelcome,long || 6200); } welcomeLake.star = glide((t-t0-700)/2100); if (welcomeLake.star < 1 && wdlg.open) requestAnimationFrame(up); }; requestAnimationFrame(up);
+  const up = t => { if (!t0){ t0 = t; if (wdlg.classList.contains("film")) starTimer = setTimeout(settleWelcome,long || 6200); } welcomeLake.star = glide((t-t0-2300)/2300); if (welcomeLake.star < 1 && wdlg.open) requestAnimationFrame(up); }; requestAnimationFrame(up);
 }
 function settleWelcome(){ clearTimeout(starTimer); if (!wdlg.classList.contains("film")) return; wdlg.classList.remove("film"); $("welcome").inert = false; const h = $("wHead"); if (h) h.focus({preventScroll:true}); }
 
@@ -1194,7 +1194,7 @@ const wdlg = $("wdlg");
 function closeWelcome(){ if (!data.welcomed){ scrollTo(0,0); uncover(); if (!calmMotion.matches) enterView(); } data.welcomed = dayKey(Date.now()); save(); wrapUp(); if (wdlg.open) wdlg.close(); homeTip(); renderHead(); }
 wdlg.addEventListener("cancel", e => { e.preventDefault(); gift && !gift.open ? openGift() : wdlg.classList.contains("film") ? settleWelcome() : closeWelcome(); });
 wdlg.addEventListener("close", () => { if (!data.welcomed) closeWelcome(); });
-wdlg.addEventListener("click", () => { if (gift && !gift.open) openGift(); else if (!gift || performance.now()-gift.open > 1800) settleWelcome(); });
+wdlg.addEventListener("click", () => { if (gift && !gift.open) openGift(); else if (!gift || performance.now()-gift.open > 2900) settleWelcome(); });
 function openWelcome(){
   if (!wdlg.open) wdlg.showModal(); if (!calmMotion.matches) giftFilm();
   $("welcome").replaceChildren(el("h2",{id:"wHead",tabIndex:-1}, GIFT_NOTES[0]),
@@ -1288,21 +1288,21 @@ function plop(wait){
 
 /* ---------- the gift: a stone tied with ribbon, waiting on the water ---------- */
 function drawBow(c, x, y, w, turn, gone){
-  const h = w*.7, a = 1-glide(gone*1.25); if (a <= 0) return; const band = w*.075;
+  if (gone >= 1) return; const h = w*.7, loose = glide(near01(gone/.62)), off = glide(near01((gone-.42)/.58)), band = w*.075, trail = n => c.setLineDash([n*(1-off)/2,n*off,n*(1-off)/2,9999]);
   const gold = (x0,y0,x1,y1) => { const g = c.createLinearGradient(x0,y0,x1,y1); g.addColorStop(0,"#FBEFC9"); g.addColorStop(.45,"#E0BC6C"); g.addColorStop(1,"#A97C31"); return g; };
-  c.save(); c.globalAlpha *= a; c.translate(x,y); c.rotate(turn); c.lineCap = "butt";
+  c.save(); c.translate(x,y); c.rotate(turn); c.lineCap = "butt";
   c.save(); stonePath(c,w,h); c.clip();
   for (const [dy,col] of [[2.4,"rgba(4,14,18,.42)"],[0,null]]){
-    c.lineWidth = band; c.strokeStyle = col || gold(-w*.5,-h*.3,w*.5,h*.35); c.beginPath(); c.moveTo(-w*.62,-h*.06+dy); c.quadraticCurveTo(0,h*.2+dy,w*.62,-h*.1+dy); c.stroke();
-    c.strokeStyle = col || gold(-band,-h*.5,band*1.2,h*.5); c.beginPath(); c.moveTo(-w*.03+dy,-h*.62); c.quadraticCurveTo(w*.045+dy,0,-w*.02+dy,h*.62); c.stroke();
+    c.lineWidth = band; trail(w*1.28); c.strokeStyle = col || gold(-w*.5,-h*.3,w*.5,h*.35); c.beginPath(); c.moveTo(-w*.62,-h*.06+dy); c.quadraticCurveTo(0,h*.2+dy,w*.62,-h*.1+dy); c.stroke();
+    trail(h*1.27); c.strokeStyle = col || gold(-band,-h*.5,band*1.2,h*.5); c.beginPath(); c.moveTo(-w*.03+dy,-h*.62); c.quadraticCurveTo(w*.045+dy,0,-w*.02+dy,h*.62); c.stroke();
   }
-  c.restore();
-  const s = w*(1-.35*gone); c.translate(w*.008,h*.055+gone*w*.05);
+  c.restore(); c.setLineDash([]); c.globalAlpha *= 1-glide(near01((gone-.34)/.3));
+  const s = w, slip = 1-.62*loose; c.translate(w*.008,h*.055+loose*w*.035);
   for (const k of [-1,1]){ /* tails, then loops */
-    c.save(); c.scale(k,1); c.rotate(gone*.7); c.fillStyle = gold(0,0,s*.16,s*.26); c.beginPath(); c.moveTo(0,0); c.quadraticCurveTo(s*.05,s*.13,s*.15,s*.22); c.lineTo(s*.155,s*.16); c.lineTo(s*.21,s*.175); c.quadraticCurveTo(s*.1,s*.09,s*.035,-s*.01); c.fill(); c.restore();
+    c.save(); c.scale(k,1+loose*.4); c.rotate(-loose*.35); c.fillStyle = gold(0,0,s*.16,s*.26); c.beginPath(); c.moveTo(0,0); c.quadraticCurveTo(s*.05,s*.13,s*.15,s*.22); c.lineTo(s*.155,s*.16); c.lineTo(s*.21,s*.175); c.quadraticCurveTo(s*.1,s*.09,s*.035,-s*.01); c.fill(); c.restore();
   }
   for (const k of [-1,1]){
-    c.save(); c.scale(k,1); c.rotate(-.1-gone*.6); c.fillStyle = gold(0,-s*.2,s*.3,s*.06); c.beginPath(); c.moveTo(0,0); c.bezierCurveTo(s*.05,-s*.17,s*.24,-s*.25,s*.3,-s*.13); c.bezierCurveTo(s*.34,-s*.03,s*.16,s*.07,0,0); c.fill();
+    c.save(); c.scale(k*(1-.3*loose),1); c.rotate(-.1+loose*.75); c.scale(slip,slip); c.fillStyle = gold(0,-s*.2,s*.3,s*.06); c.beginPath(); c.moveTo(0,0); c.bezierCurveTo(s*.05,-s*.17,s*.24,-s*.25,s*.3,-s*.13); c.bezierCurveTo(s*.34,-s*.03,s*.16,s*.07,0,0); c.fill();
     c.fillStyle = "rgba(112,76,20,.62)"; c.beginPath(); c.moveTo(s*.05,-s*.022); c.bezierCurveTo(s*.1,-s*.11,s*.2,-s*.165,s*.245,-s*.105); c.bezierCurveTo(s*.265,-s*.045,s*.15,.004*s,s*.05,-s*.022); c.fill(); c.restore();
   }
   c.fillStyle = gold(-s*.04,-s*.05,s*.04,s*.05); c.beginPath(); c.ellipse(0,-s*.006,s*.05,s*.043,0,0,6.29); c.fill(); c.strokeStyle = "rgba(112,76,20,.4)"; c.lineWidth = 1; c.stroke(); c.restore();
@@ -1311,17 +1311,17 @@ let gift = null;
 function giftFilm(){
   clearTimeout(starTimer); welcomeLake.star = 0; gift = {next:0, open:0, hit:0, spray:[]}; wdlg.classList.add("film","gift");
   welcomeLake.after = (c,t,w,h,hz) => {
-    const me = gift; if (!me) return; const x = w/2, y = hz+(h-hz)*.05, big = Math.min(210,w*.5), T = me.open ? t-me.open : 0, sink = glide((T-650)/1000);
+    const me = gift; if (!me) return; const x = w/2, y = hz+(h-hz)*.05, big = Math.min(210,w*.5), T = me.open ? t-me.open : 0, sink = glide((T-1700)/1100);
     if (!me.open && t > me.next){ if (me.next) welcomeLake.drop(x,y+big*.2,.55); me.next = t+3600; }
-    if (T > 700 && !me.hit){ me.hit = t; welcomeLake.drop(x,y+big*.2,1.2); me.spray = makeSplash(x,y+big*.12,.8); }
+    if (T > 1780 && !me.hit){ me.hit = t; welcomeLake.drop(x,y+big*.2,1.2); me.spray = makeSplash(x,y+big*.12,.8); }
     if (sink < 1){ const by = y+(me.open ? 0 : Math.sin(t/1250)*2.6)+sink*big*.75, line = y+big*.27;
-      c.save(); c.beginPath(); c.rect(0,0,w,line); c.clip(); drawStone(c,x,by,big,-.05+Math.sin(t/1900)*.012,.05); drawBow(c,x,by,big,-.05+Math.sin(t/1900)*.012,near01(T/700)); c.restore();
+      c.save(); c.beginPath(); c.rect(0,0,w,line); c.clip(); drawStone(c,x,by,big,-.05+Math.sin(t/1900)*.012,.05); drawBow(c,x,by,big,-.05+Math.sin(t/1900)*.012,near01(T/1700)); c.restore();
       c.strokeStyle = "rgba(255,255,255,"+(.34*(1-sink)).toFixed(3)+")"; c.lineWidth = 1.6; c.beginPath(); c.ellipse(x,line-2,big*.43*(1-sink*.6),big*.05,0,.1,3.04); c.stroke(); }
     if (me.hit) drawSplash(c,me.spray,(t-me.hit)/1000,y+big*.27);
     if (T > 6000){ gift = null; welcomeLake.after = null; }
   };
 }
-function openGift(){ if (!gift || gift.open) return; gift.open = performance.now(); wdlg.classList.remove("gift"); tuneOn([2],"box",false); welcomeFilm(9000); }
+function openGift(){ if (!gift || gift.open) return; gift.open = performance.now(); wdlg.classList.remove("gift"); tuneOn([2],"box",false); welcomeFilm(10600); }
 const wrapUp = () => { gift = null; welcomeLake.after = null; clearTimeout(starTimer); wdlg.classList.remove("film","gift"); };
 
 /* ---------- a verse as a picture to send ---------- */
