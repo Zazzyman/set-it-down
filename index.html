@@ -451,7 +451,7 @@ html.opening{background:#071320}
 @media (min-width:780px) and (max-width:1120px){#tuneBtn span{display:none}}
 @media (min-width:780px) and (max-width:900px){.bar{padding-right:460px}.lake h1{font-size:3.7rem}}
 /* a phone on its side: a shorter lake, and a painting step beside its picture */
-@media (orientation:landscape) and (max-height:500px){
+@media (orientation:landscape) and (max-height:500px) and (min-width:560px){
   .lake,html.big .lake{height:224px}
   .lake h1{margin-top:26px;font-size:2.6rem}
   .cols:has(>.stack>.going){grid-template-columns:minmax(0,1fr)}
@@ -644,7 +644,7 @@ try { var q = JSON.parse(localStorage.getItem("set-it-down.v1")||"null")||{}; if
 
 <dialog id="ndlg" aria-labelledby="nHead"><div class="flow" id="night"></div></dialog>
 
-<dialog id="wdlg" aria-labelledby="wHead"><canvas id="wlake" aria-hidden="true"></canvas><div class="shade"></div><div class="flow" id="welcome"></div><div id="wNote" aria-hidden="true"></div><div id="wGift"><p>A gift for you</p><div><button class="btn main" type="button" id="giftBtn">Open it</button></div></div><button class="tune" type="button" id="wTune" hidden><svg class="i" aria-hidden="true"><use href="#i-note"/></svg><span></span></button></dialog>
+<dialog id="wdlg" aria-labelledby="wHead" aria-label="A gift for you"><canvas id="wlake" aria-hidden="true"></canvas><div class="shade"></div><div class="flow" id="welcome"></div><div id="wNote" aria-hidden="true"></div><div id="wGift"><p>A gift for you</p><div><button class="btn main" type="button" id="giftBtn">Open it</button></div></div><button class="tune" type="button" id="wTune" hidden><svg class="i" aria-hidden="true"><use href="#i-note"/></svg><span></span></button></dialog>
 <dialog id="vdlg" aria-labelledby="vHead"><div class="flow" id="vcard"></div></dialog>
 
 <dialog id="film" aria-label="Letting it go"><canvas id="filmc" aria-hidden="true"></canvas><div class="words" id="filmWords" role="status"></div><button class="ghost" type="button" id="filmSkip">Go on</button></dialog>
@@ -2213,7 +2213,7 @@ const MIXES = {
   "red+yellow":["Orange","#E5792B","Start with the yellow and add red a little at a time. Red takes over quickly."],
   "blue+yellow":["Green","#4C8C4A","Start with the yellow. For a softer, more natural green, add a tiny bit of red."],
   "blue+red":["Purple","#5E3A73","If it looks brown, your red has some orange in it. A pinker red makes a cleaner purple."],
-  "red+white":["Pink","#E8949A","Add the red to the white, not the other way round."],
+  "red+white":["Pink","#E8949A","Add the red to the white, not the other way around."],
   "white+yellow":["Pale yellow","#F9E6A0","Good for sunlight and the glow around a window."],
   "blue+white":["Sky blue","#8FB2DA","Add the blue to the white in tiny amounts. It's a good start for most skies."],
   "black+red":["Deep maroon","#5B1F1F","Use only a speck of black."],
