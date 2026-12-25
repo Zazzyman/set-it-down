@@ -717,7 +717,7 @@ const VERSES = [
   ["Psalm 56:3","You can be afraid and trust him at the same time."],
   ["Psalm 94:19","Even the Psalms know about a crowded mind."],
   ["Matthew 6:26","If he looks after the birds, he's looking after you."],
-  ["Lamentations 3:22-23","His mercy starts fresh tomorrow, so you can stop for today."],
+  ["Lamentations 3:22-23","There's new mercy for today. Yesterday is already finished."],
   ["Psalm 23:1-2","Sheep don't plan the route. The shepherd does."],
   ["Psalm 46:1","He's already here. You don't have to go and find him."],
   ["Psalm 34:4","You can tell him every fear, one at a time."],
@@ -822,6 +822,8 @@ function nextWorry(now, hhmm){
   if (d.getTime() <= now) d.setDate(d.getDate()+1);
   return d.getTime();
 }
+/* worry time lasts four hours. Miss it and the worry waits for the next one, not for breakfast or bedtime. */
+const worryOpen = (now, hhmm) => now-addDays(nextWorry(now,hhmm),-1) < 4*36e5;
 const clock = t => new Date(t).toLocaleTimeString([], {hour:"numeric",minute:"2-digit"}).replace(/:00(?=\s?[AP]M)/i,"");
 function whenLabel(t, now){
   if (dayKey(t) === dayKey(now)) return clock(t);
@@ -1540,10 +1542,10 @@ function checkCard(due, now){
 function parkedCard(now){
   const all = parked(), ready = all.filter(i => i.until <= now), n = all.length;
   const start = list => () => { session = {start:Date.now(), end:Date.now()+15*60e3, ids:list.map(i => i.id), over:false}; renderCards("c-session"); };
-  if (ready.length) return card("c-park","It's worry time",
+  if (ready.length && worryOpen(now,data.worryTime)) return card("c-park","It's worry time",
     el("p",{}, "You have 15 minutes and "+(ready.length === 1 ? "1 saved worry." : ready.length+" saved worries.")+" After that, you're done until tomorrow."),
     el("div",{class:"row"}, btn("Start my 15 minutes", start(ready), true)));
-  const next = Math.min(...all.map(i => i.until));
+  const next = ready.length ? nextWorry(now,data.worryTime) : Math.min(...all.map(i => i.until));
   return card("c-park", n === 1 ? "1 worry is waiting" : n+" worries are waiting",
     el("p",{}, "You'll look at "+(n === 1 ? "it" : "them")+" "+(dayKey(next) === dayKey(now) ? "at " : "")+whenLabel(next,now)+". There's nothing to do until then."),
     el("button",{type:"button",class:"link",on:{click:start(all)}}, "Look now instead"));
@@ -1567,7 +1569,7 @@ function sessionCard(){
     el("div",{class:"row"},
       btn("Yes, sort it", () => openFlow({step:"whose", text:i.text, id:i.id, before:i.before, worst:i.worst, likely:i.likely, topic:i.topic}), true),
       btn("Not any more", () => canUndo("Taken off your list.", () => { i.kind = "faded"; i.outcome = "faded"; i.closedAt = Date.now(); }, () => renderCards("c-session"))),
-      btn("Keep it for tomorrow", () => { i.until = nextWorry(Date.now(), data.worryTime); session.ids.shift(); save(); renderCards("c-session"); })));
+      btn("Keep it for "+(dayKey(nextWorry(Date.now(),data.worryTime)) === dayKey(Date.now()) ? "later" : "tomorrow"), () => { i.until = nextWorry(Date.now(), data.worryTime); session.ids.shift(); save(); renderCards("c-session"); })));
 }
 function leftText(){ const s = Math.max(0, Math.ceil((session.end-Date.now())/1000)); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
 function stepsCard(list, now){
@@ -2576,7 +2578,7 @@ function backupPart(){
 
 /* ---------- keep the page honest while it stays open ---------- */
 let stamp = "";
-const signature = () => { const n = Date.now(); return dayKey(n)+isNight(n)+parked().filter(i => i.until <= n).length+"/"+toCheck(n).length+whenLabel(nextWorry(n,data.worryTime),n); };
+const signature = () => { const n = Date.now(); return dayKey(n)+isNight(n)+worryOpen(n,data.worryTime)+parked().filter(i => i.until <= n).length+"/"+toCheck(n).length+whenLabel(nextWorry(n,data.worryTime),n); };
 setInterval(() => {
   if (session && !session.over){ const c = $("clock"); if (c) c.textContent = leftText(); if (Date.now() >= session.end){ session.over = true; renderCards(); } }
   if (lockUntil && Date.now() > lockUntil) awake(0);
