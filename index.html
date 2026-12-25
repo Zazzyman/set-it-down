@@ -351,6 +351,7 @@ dialog[open]{display:flex;flex-direction:column;animation:fade .4s ease}
 .people .row{margin-top:12px;align-items:center;gap:6px 18px}
 .people .btn{min-height:48px;padding:10px 20px}
 .did{font-weight:600;padding:10px 0}
+#noSave{margin:0 0 16px}
 .nudge{box-shadow:var(--lift),inset 0 0 0 1.5px var(--lichen)}
 .wall button{display:block;width:100%;background:none;border:0;padding:0;text-align:left}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:24px 0 30px}
@@ -558,6 +559,7 @@ try { var q = JSON.parse(localStorage.getItem("set-it-down.v1")||"null")||{}; if
 </nav>
 
 <main>
+  <p class="panel nudge" id="noSave" role="alert" hidden><strong>This isn't being saved.</strong> What you write now will be gone when you close this. Free up some space on the phone, or open it in a regular (not private) window.</p>
   <section id="v-today" class="cols">
     <div class="stack">
       <div class="panel nudge" id="tipSlot" hidden></div>
@@ -577,7 +579,6 @@ try { var q = JSON.parse(localStorage.getItem("set-it-down.v1")||"null")||{}; if
         <button type="button" id="goStep"><span class="ic moss" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-sign"/></svg></span>Should I step in?</button>
         <button type="button" id="goNight"><span class="ic dusk" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg></span>I can't sleep</button>
       </div>
-      <p class="quiet" id="noSave" hidden>This browser isn't saving anything, so what you write here will be gone when you close the page. Opening it in a regular (not private) window usually fixes that.</p>
     </div>
     <div class="stack" id="cards"></div>
   </section>
@@ -885,9 +886,10 @@ let undoTimer = 0;
 function putAway(){ clearTimeout(undoTimer); $("undo").replaceChildren(); }
 function canUndo(said, act, redraw){
   const was = JSON.stringify(data), at = session && {...session, ids:[...session.ids]}; act(); save(); redraw();
-  $("undo").replaceChildren(el("span",{},said), el("button",{type:"button",on:{click(){ data = JSON.parse(was); if (at && session) session = Object.assign(at,{over:session.over}); save(); redraw(); }}}, "Undo"));
+  $("undo").replaceChildren(el("span",{},canSave ? said : "That didn't save."), el("button",{type:"button",on:{click(){ data = JSON.parse(was); if (at && session) session = Object.assign(at,{over:session.over}); save(); redraw(); }}}, "Undo"));
   undoTimer = setTimeout(putAway, 9000);
 }
+const savedFor = (until,now) => canSave ? "Saved for "+whenLabel(until,now)+"." : "That didn't save. The note at the top says why.";
 const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const byId = id => data.items.find(i => i.id === id);
 
@@ -1493,7 +1495,7 @@ $("goPark").addEventListener("click", () => {
   const id = uid(), help = helpFor(t);
   data.items.push({id, text:t, at:now, kind:"parked", until, outcome:null}); save();
   draft.value = ""; keepDraft(); renderCards();
-  say.textContent = "Saved for "+whenLabel(until,now)+"."+(help ? "" : " You can stop thinking about it.");
+  say.textContent = savedFor(until,now)+(help || !canSave ? "" : " You can stop thinking about it.");
   if (help) openFlow({step:"care", text:t, id});
 });
 
@@ -1725,7 +1727,7 @@ function renderFlow(){
       choice("Mine, and I can do something","Pick one small step and leave the rest.", go("mine")),
       choice("Someone else's","It's their life, their job or their choice.", () => { f.phrase = Math.floor(Math.random()*LISTEN.length); go("theirs")(); }),
       choice("Nobody's","The past, the weather, what other people think.", go("nobody")),
-      choice("I can't tell yet","Save it for "+whenLabel(until,now)+".", () => { commit({kind:"parked", until}); if (session) session.ids = session.ids.filter(x => x !== f.id); closeFlow(); say.textContent = "Saved for "+whenLabel(until,now)+"."; })),
+      choice("I can't tell yet","Save it for "+whenLabel(until,now)+".", () => { commit({kind:"parked", until}); if (session) session.ids = session.ids.filter(x => x !== f.id); closeFlow(); say.textContent = savedFor(until,now); })),
       el("button",{type:"button",class:"link",style:{display:"block",marginTop:"10px"},on:{click:go("likely")}}, f.likely || f.worst ? "Change my two guesses" : "What's most likely to happen?"),
       el("button",{type:"button",class:"link",style:{display:"block"},on:{click(){ f.end = null; f.q = 0; go("stepin")(); }}}, "Should I step in?"));
   }
