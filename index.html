@@ -1013,7 +1013,8 @@ function Lake(canvas, opt){
   const me = {hz:opt.hz, zoom:1, from:null, to:opt.sky || "day", p:1, rise:1, shine:1, sunAt:null, disc:true, star:1, after:null,
     touch(){ dirty = true; }, sky(k){ if (!opt.sky && me.to !== k){ me.to = k; dirty = true; } if (w) paint(performance.now()); }, drop(x,y,a){ rings.push({x,y,a:a||1,t:performance.now()}); }, size, get w(){ return w; }, get h(){ return h; }};
   const land = k => lands[k] || (lands[k] = drawLand(k,w,d));
-  function sunXY(hz){ return me.sunAt ? [me.sunAt.x,me.sunAt.y] : [P.sx*w, hz*(P.sy+(1-me.rise)*(1.22-P.sy))]; }
+  /* at the top of a page a high sun or moon hangs to the right of the title, clear of the music button */
+  function sunXY(hz){ if (me.sunAt) return [me.sunAt.x,me.sunAt.y]; const q = opt.under ? near01((.3-P.sy)/.13) : 0, X = P.sx+(.91-P.sx)*q, Y = P.sy+(.5-P.sy)*q; return [X*w, hz*(Y+(1-me.rise)*(1.22-Y))]; }
   function paintSky(hz){
     const W = Math.ceil(w*d), H = Math.max(1,Math.ceil(hz*d)); if (up.width !== W || up.height !== H){ up.width = W; up.height = H; } ux.setTransform(d,0,0,d,0,0);
     let g = ux.createLinearGradient(0,0,0,hz); [0,.5,.82,1].forEach((q,i) => g.addColorStop(q,rgba(ints(P.sky[i])))); ux.fillStyle = g; ux.fillRect(0,0,w,hz+1);
