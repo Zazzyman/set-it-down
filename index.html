@@ -153,9 +153,13 @@ textarea:focus,input:focus{outline:none;border-color:var(--btn-hi);background:va
 .steps li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;padding:16px 0;border-top:1px solid var(--hair)}
 .steps ul{margin-top:16px}
 .steps li:last-child{padding-bottom:0}
-.tick{width:40px;height:40px;border-radius:50%;border:2px solid var(--btn-hi);background:var(--well);display:grid;place-items:center;padding:0;transition:transform .2s var(--ease),background-color .2s}
+.tick{width:46px;height:46px;border-radius:50%;border:2px solid var(--btn-hi);background:var(--well);display:grid;place-items:center;padding:0;transition:transform .2s var(--ease),background-color .2s}
 .tick:hover{background:var(--tint)}
 .tick svg{width:18px;height:18px;fill:none;stroke:var(--muted);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#undo{position:fixed;z-index:7;left:50%;bottom:calc(98px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:6px;width:max-content;max-width:calc(100% - 28px);padding:4px 8px 4px 22px;border-radius:28px;background:var(--ink);color:var(--mist);box-shadow:0 18px 40px -16px rgba(8,30,38,.6);animation:rise .35s var(--ease)}
+#undo:empty{display:none}
+#undo button{min-height:48px;padding:0 16px;border:0;background:none;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+@media (min-width:780px){#undo{bottom:28px}}
 .steps small{display:block;font-size:1rem;color:var(--muted)}
 .clock{font:400 3rem/1 var(--display);font-variant-numeric:tabular-nums;margin-top:12px}
 .overwrap{overflow-wrap:anywhere}
@@ -279,6 +283,7 @@ dialog[open]{display:flex;flex-direction:column;animation:fade .4s ease}
 .stone.held{transform:scale(.94) translateY(7px)}
 .stone.gone{color:transparent;text-shadow:none}
 .hint{font-weight:600;min-height:4.5em}
+@media (max-height:740px) and (max-width:560px){.flow .hint{min-height:3.1em;margin-top:12px!important}.flow:has(.hint){padding-bottom:0}.water{flex-basis:290px}.water::before{height:48px}.stone{margin-top:26px;width:256px;min-height:170px;padding:26px 34px}}
 
 .before{background:var(--card);border-radius:24px;padding:18px 20px;margin-bottom:22px;box-shadow:var(--lift),var(--edge)}
 .before p+p{margin-top:6px}
@@ -609,6 +614,8 @@ try { var q = JSON.parse(localStorage.getItem("set-it-down.v1")||"null")||{}; if
   <section id="v-shore" class="stack shore" hidden></section>
 </main>
 
+<div id="undo" role="status"></div>
+
 <dialog id="dlg" aria-labelledby="flowHead">
   <div class="flow" id="flow"></div>
   <div class="water" id="water" hidden><canvas id="deep" aria-hidden="true"></canvas><button class="stone" id="stone" type="button"></button></div>
@@ -834,7 +841,7 @@ function load(){
   return blank();
 }
 function save(){
-  try { localStorage.setItem(KEY, JSON.stringify(data)); canSave = true; } catch(e){ canSave = false; }
+  putAway(); try { localStorage.setItem(KEY, JSON.stringify(data)); canSave = true; } catch(e){ canSave = false; }
   $("noSave").hidden = canSave;
   if (HOSTED && !askedToKeep && navigator.storage && navigator.storage.persist && !/Firefox/.test(navigator.userAgent)){ askedToKeep = true; navigator.storage.persist().catch(() => {}); }
 }
@@ -848,6 +855,14 @@ const short = (t,n) => t.length > n ? t.slice(0,n).replace(/\s+\S*$/,"")+"…" :
 let data = load(), askedToKeep = false;
 let view = "today", flow = null, session = null, picked = null, erasing = false, fineDraft = "", restoreDraft = "", noteDraft = "", ownDraft = "", nightDraft = "";
 const openBits = new Set(["notes"]);
+/* a moment to take back a tap: any other change, or nine seconds, and the chance is gone */
+let undoTimer = 0;
+function putAway(){ clearTimeout(undoTimer); $("undo").replaceChildren(); }
+function canUndo(said, act, redraw){
+  const was = JSON.stringify(data), at = session && {...session, ids:[...session.ids]}; act(); save(); redraw();
+  $("undo").replaceChildren(el("span",{},said), el("button",{type:"button",on:{click(){ data = JSON.parse(was); if (at && session) session = Object.assign(at,{over:session.over}); save(); redraw(); }}}, "Undo"));
+  undoTimer = setTimeout(putAway, 9000);
+}
 const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const byId = id => data.items.find(i => i.id === id);
 
@@ -1183,7 +1198,7 @@ function enterView(){
   clearTimeout(enterTimer); enterTimer = setTimeout(() => document.querySelectorAll(".enter,.fresh").forEach(n => n.classList.remove("enter","fresh")), 1200);
 }
 function show(v){
-  view = ["today","calm","paint","shore"].includes(v) ? v : "today"; awake(0);
+  view = ["today","calm","paint","shore"].includes(v) ? v : "today"; awake(0); if (shown !== view) putAway();
   document.querySelector("nav").style.setProperty("--at", ["today","calm","paint","shore"].indexOf(view));
   for (const k of ["today","calm","paint","shore"]) $("v-"+k).hidden = k !== view;
   document.querySelectorAll("nav a").forEach(a => a.dataset.v === view ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
@@ -1398,7 +1413,8 @@ async function verseCanvas(ref){
     c.fillStyle = ink; lines.forEach((l,i) => c.fillText(l,w/2,top+px*.9+i*px*1.24)); c.font = "500 21px 'Atkinson Hyperlegible Next', Verdana, sans-serif"; c.fillStyle = pale ? "#EBC468" : ink; c.fillText(ref,w/2,top+tall+32);
     c.font = "400 17px Marcellus, Georgia, serif"; c.fillStyle = "rgba(255,255,255,.78)"; c.fillText("Set it down",w/2,h-26); cardLake.fit = {px, lines:lines.length, bottom:top+tall+32, hz};
   };
-  cardLake.touch(); cardLake.sky(k); return cardLake.cv;
+  cardLake.disc = false; cardLake.touch(); cardLake.sky(k); const S = SKIES[k], f = cardLake.fit;
+  if (S.sy*f.hz-S.sr > f.bottom+14){ cardLake.disc = true; cardLake.touch(); cardLake.sky(k); } return cardLake.cv;
 }
 async function sendVerse(ref){
   const cv = await verseCanvas(ref), blob = await new Promise(ok => cv.toBlob(ok,"image/jpeg",.92)); if (!blob) return;
@@ -1509,7 +1525,7 @@ function closerAsk(i){
 const weekList = l => el("div",{class:"fine"}, el("ul",{}, l.map(x => el("li",{},x))));
 function checkCard(due, now){
   const i = due[0];
-  const answer = o => () => { i.outcome = o; i.closedAt = Date.now(); save(); renderCards();
+  const answer = o => () => { let back = false; canUndo("Saved.", () => { i.outcome = o; i.closedAt = Date.now(); }, () => { renderCards(back ? "c-check" : undefined); back = true; });
     const left = toCheck(Date.now()).length, line = o === "never" ? "It never happened. You can thank God for that, and remember it next time." : "It happened, and God brought you through it. That counts too.";
     $("cards").prepend(el("section",{class:"panel",id:"c-answer",tabIndex:-1}, el("p",{class:"quote",style:{marginTop:"0"}}, line), i.likely || i.worst ? closerAsk(i) : null, left ? null : el("div",{class:"row"}, btn("See your shore", () => { location.hash = "shore"; }))));
     focusCard("c-answer"); };
@@ -1549,15 +1565,15 @@ function sessionCard(){
     el("p",{class:"quote overwrap"}, i.text),
     el("div",{class:"row"},
       btn("Yes, sort it", () => openFlow({step:"whose", text:i.text, id:i.id, before:i.before, worst:i.worst, likely:i.likely, topic:i.topic}), true),
-      btn("Not any more", () => { i.kind = "faded"; i.outcome = "faded"; i.closedAt = Date.now(); save(); renderCards("c-session"); }),
+      btn("Not any more", () => canUndo("Taken off your list.", () => { i.kind = "faded"; i.outcome = "faded"; i.closedAt = Date.now(); }, () => renderCards("c-session"))),
       btn("Keep it for tomorrow", () => { i.until = nextWorry(Date.now(), data.worryTime); session.ids.shift(); save(); renderCards("c-session"); })));
 }
 function leftText(){ const s = Math.max(0, Math.ceil((session.end-Date.now())/1000)); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
 function stepsCard(list, now){
   return el("section",{class:"panel steps",id:"c-steps",tabIndex:-1}, el("h2",{}, list.length === 1 ? "Your one step" : "Your steps"),
     el("ul",{}, list.map(i => el("li",{},
-      el("button",{type:"button",class:"tick","aria-label":"Mark done: "+i.stepText,on:{click(){ i.outcome = "handled"; i.closedAt = Date.now(); save(); renderCards("c-steps"); }}}, tickIcon()),
-      el("div",{class:"overwrap"}, el("strong",{}, i.stepText), el("small",{}, stepWhen(i,now)), el("button",{type:"button",class:"link",style:{padding:"8px 0 0"},"aria-label":"Not needed any more: "+i.stepText,on:{click(){ i.outcome = "faded"; i.closedAt = Date.now(); save(); renderCards("c-steps"); }}}, "Not needed any more"))))));
+      el("button",{type:"button",class:"tick","aria-label":"Mark done: "+i.stepText,on:{click(){ canUndo("Marked done.", () => { i.outcome = "handled"; i.closedAt = Date.now(); }, () => renderCards("c-steps")); }}}, tickIcon()),
+      el("div",{class:"overwrap"}, el("strong",{}, i.stepText), el("small",{}, stepWhen(i,now)), el("button",{type:"button",class:"link",style:{padding:"9px 0"},"aria-label":"Not needed any more: "+i.stepText,on:{click(){ canUndo("Taken off your list.", () => { i.outcome = "faded"; i.closedAt = Date.now(); }, () => renderCards("c-steps")); }}}, "Not needed any more"))))));
 }
 function stepWhen(i, now){
   if (i.when === "week") return "Some time this week";
@@ -1743,7 +1759,7 @@ function renderNight(){
   const box = $("night"), head = t => el("h2",{id:"nHead",tabIndex:-1},t), leave = () => el("button",{type:"button",class:"link",on:{click:closeNight}}, "Leave the night screen");
   if (nightStep === "write"){
     const until = whenLabel(nextWorry(Date.now(),data.worryTime),Date.now());
-    const t = el("textarea",{id:"nightText",rows:3,maxLength:280,"aria-label":"What's on your mind",placeholder:"What's on your mind",on:{input(){ nightDraft = t.value; }}}); t.value = nightDraft;
+    const t = el("textarea",{id:"nightText",rows:3,maxLength:280,"aria-label":"What's on your mind",placeholder:"What's on your mind",on:{input(){ nightDraft = draft.value = t.value; keepDraft(); }}}); t.value = nightDraft;
     box.replaceChildren(head("Nothing has to be solved tonight."), el("p",{}, "Write it down and it waits until "+until+"."), el("div",{class:"field"}, t),
       el("div",{class:"row"}, btn("Save it and breathe", () => { const v = t.value.trim().replace(/\s+/g," "); if (v){ const n = Date.now(); data.items.push({id:uid(),text:v,at:n,kind:"parked",until:nextWorry(n,data.worryTime),outcome:null}); save(); draft.value = ""; keepDraft(); say.textContent = ""; } nightDraft = ""; openNight("breathe"); }, true)), leave());
   } else if (nightStep === "breathe"){
@@ -2192,8 +2208,19 @@ function drawPainting(cv, p, upto, size = 2){
   const c = cv.getContext("2d"); c.scale(size,size); c.fillStyle = "#FBF8F0"; c.fillRect(0,0,320,220);
   for (let i = 0; i <= upto && i < p.steps.length; i++){ c.save(); p.steps[i][1]({c, r:seeded(31+i*7)}); c.restore(); }
 }
+/* the small pictures are drawn one at a time, so the page opens at once, and kept for the next visit */
+const smalls = new Map(); let toDraw = [];
+function drawNext(){ const go = toDraw.shift(); if (go) go(); if (toDraw.length) requestAnimationFrame(drawNext); }
+function smallPicture(i, size){
+  const key = i+"/"+size; let cv = smalls.get(key); if (cv) return cv;
+  cv = el("canvas",{"aria-hidden":"true",style:{background:"#FBF8F0"}}); cv.width = 320*size; cv.height = 220*size; smalls.set(key,cv);
+  if (toDraw.push(() => drawPainting(cv,PAINTINGS[i],9,size)) === 1) requestAnimationFrame(drawNext); return cv;
+}
 const stepWords = (p,i) => (data.art.medium === "water" && p.steps[i][2]) || p.steps[i][0];
 const setArt = o => { data.art = Object.assign({}, data.art, o); save(); };
+/* each painting remembers its place, so she can start another and come back */
+const placeOf = i => { const s = (data.art.at || {})[i]; return s > 0 && s < PAINTINGS[i].steps.length ? s : 0; };
+const beginArt = i => { setArt({p:i, s:placeOf(i)}); stepFrom = null; paintAlong(true); };
 let artMood = "worried", artIdea = Math.floor(Math.random()*20), mixA = "blue", mixB = "yellow", paintTitle = "", dropping = null, artNote = "", allEasels = false;
 
 let stepFrom = null;
@@ -2205,23 +2232,23 @@ function paintAlong(focus){
   if (!p){
     const set = EASELS[easelSet][1], most = allEasels || easelSet !== "all" ? 99 : 4;
     box.replaceChildren(el("h2",{},"Pick a painting"), el("p",{class:"quiet"}, "Five easy steps, each with a picture."),
-      (() => { const i = dayPainting(), q = PAINTINGS[i], cv = el("canvas",{"aria-hidden":"true"}); drawPainting(cv,q,9,2.5); return el("button",{type:"button",class:"hero",on:{click(){ setArt({p:i,s:0}); paintAlong(true); }}}, cv, el("span",{}, el("small",{},"Today's painting"), el("strong",{},q.name), el("small",{}, [q.note,q.time].filter(Boolean).join(". ")))); })(),
+      (() => { const i = dayPainting(), q = PAINTINGS[i], cv = smallPicture(i,2.5); return el("button",{type:"button",class:"hero",on:{click(){ beginArt(i); }}}, cv, el("span",{}, el("small",{},"Today's painting"), el("strong",{},q.name), el("small",{}, placeOf(i) ? "You're on step "+(placeOf(i)+1) : [q.note,q.time].filter(Boolean).join(". ")))); })(),
       pills("easel","Or choose another", Object.entries(EASELS).map(([k,v]) => [k,v[0]]), easelSet, v => { easelSet = v; allEasels = false; paintAlong(); $("easel-"+v).focus({preventScroll:true}); }),
-      el("div",{class:"easels"}, set.filter(i => easelSet !== "all" || i !== dayPainting()).slice(0,most).map(i => { const q = PAINTINGS[i], cv = el("canvas",{"aria-hidden":"true"}); drawPainting(cv,q,9,1.25);
-        return el("button",{type:"button",on:{click(){ setArt({p:i,s:0}); paintAlong(true); }}}, cv, el("strong",{},q.name), el("small",{}, easelSet === "quick" || !q.note ? q.time : q.note)); })),
+      el("div",{class:"easels"}, set.filter(i => easelSet !== "all" || i !== dayPainting()).slice(0,most).map(i => { const q = PAINTINGS[i], cv = smallPicture(i,1.25);
+        return el("button",{type:"button",on:{click(){ beginArt(i); }}}, cv, el("strong",{},q.name), el("small",{}, placeOf(i) ? "You're on step "+(placeOf(i)+1) : easelSet === "quick" || !q.note ? q.time : q.note)); })),
       el("div",{class:"row"}, set.length > most ? btn("Show "+(set.length-most-1)+" more", () => { allEasels = true; paintAlong(); const b = box.querySelectorAll(".easels button")[most]; if (b) b.focus({preventScroll:true}); }) : null,
-        btn("Pick one for me", () => { const l = set.filter(i => i !== 10); setArt({p:l[Math.floor(Math.random()*l.length)],s:0}); paintAlong(true); })));
+        btn("Pick one for me", () => { const l = set.filter(i => i !== 10); beginArt(l[Math.floor(Math.random()*l.length)]); })));
   } else {
     const last = p.steps.length, done = a.s >= last, s = Math.min(a.s,last-1), cv = el("canvas",{class:"canvas",role:"img","aria-label":done ? "The finished painting: "+p.name : p.name+" after step "+(s+1)});
     const again = () => replay(cv,p,-1,last-1,820);
     if (done && focus) again(); else if (focus && stepFrom !== null && stepFrom === s-1) replay(cv,p,s-1,s,950); else drawPainting(cv,p,s); stepFrom = null;
-    const move = n => () => { stepFrom = n > a.s ? a.s : null; setArt({s:n}); paintAlong(true); };
+    const move = n => () => { stepFrom = n > a.s ? a.s : null; setArt({s:n, at:Object.assign({}, a.at, {[a.p]:n < last ? n : 0})}); paintAlong(true); };
     const leave = el("button",{type:"button",class:"link",on:{click(){ setArt({p:null,s:0}); hush(); paintAlong(true); }}}, "Change painting");
     box.replaceChildren(...[el("h2",{},p.name), done ? el("div",{class:"wallpaper"}, cv) : cv,
       done ? el("p",{class:"quote"}, "You made that. Yours won't look like this one, and it isn't supposed to.") : el("p",{class:"quiet",style:{marginTop:"14px"}}, "Step "+(s+1)+" of "+last+(s ? "" : ". "+p.time)),
       done ? el("p",{}, "Leave it somewhere you'll see it tomorrow, and don't touch it up tonight.") : el("p",{style:{fontSize:"1.25rem",marginTop:"6px"}}, stepWords(p,s)),
       !done && s === 0 ? el("ul",{class:"tubes","aria-label":"Colors you'll need"}, p.colors.map(([n,h]) => el("li",{}, el("i",{style:{background:h}}), n))) : null,
-      el("div",{class:"row"}, done ? btn("Add a photo of mine", () => { const g = $("art-gallery"); g.scrollIntoView({block:"start"}); g.focus({preventScroll:true}); }, true) : btn(s === last-1 ? "I'm finished" : "Next step", move(s+1), true),
+      el("div",{class:"row"}, done ? btn("Add a photo of mine", () => { const f = $("paintFile"), g = $("art-gallery"); if (f){ paintTitle = p.name; return f.click(); } g.scrollIntoView({block:"start"}); g.focus({preventScroll:true}); }, true) : btn(s === last-1 ? "I'm finished" : "Next step", move(s+1), true),
         done && !calmMotion.matches ? btn("Watch it come together", () => { cv.scrollIntoView({block:"center",behavior:"smooth"}); again(); }) : null, a.s > 0 && !done ? btn("Go back a step", move(a.s-1)) : null),
       el("div",{class:"links"}, done ? el("button",{type:"button",class:"link",on:{click:move(a.s-1)}}, "Go back a step") : tuneLink("Play soft hymns"), leave)].filter(Boolean));
     if (focus && !done) speak(stepWords(p,s));
@@ -2392,7 +2419,7 @@ async function paintGallery(){
   const file = el("input",{type:"file",id:"paintFile",accept:"image/*",class:"hide",tabIndex:-1,"aria-hidden":"true",on:{change(){ if (file.files[0]) addPhoto(file.files[0]); }}});
   $("art-gallery").replaceChildren(...[el("h2",{}, list.length ? (list.length === 1 ? "1 painting so far" : list.length+" paintings so far") : "Your paintings"),
     el("p",{class:"quiet"}, ok ? "Keep a photo of each one, even the ones you don't love." : "This browser won't keep photos. A regular (not private) window usually fixes that."),
-    ok ? el("div",{class:"row"}, file, btn("Add a photo", () => file.click())) : null,
+    ok ? el("div",{class:"row"}, file, btn("Add a photo", () => { paintTitle = ""; file.click(); })) : null,
     el("p",{class:"say",role:"status"}, artNote),
     list.length > 2 ? el("div",{class:"pair"}, [["Your first",list[list.length-1]],["Your latest",list[0]]].map(([w,x]) => el("figure",{}, el("img",{src:x.src,alt:w+" painting"}), el("figcaption",{}, w+", "+longDay(x.at))))) : null,
     list.length ? el("ul",{class:"wall"}, list.map(x => el("li",{}, el("button",{type:"button","aria-label":"See "+(x.title || "the painting from "+longDay(x.at))+" larger",on:{click(){ openPicture(x); }}}, el("img",{src:x.src,alt:""}), x.title ? el("strong",{class:"overwrap"},x.title) : null, el("small",{},longDay(x.at)))))) : null].filter(Boolean));
@@ -2516,7 +2543,7 @@ function ownForm(key, why, ph, label){
   return [el("label",{for:"new-"+key,class:"quiet",style:{display:"block",marginBottom:"10px"}}, why), t, note,
     el("div",{class:"row"}, btn(label, () => { const v = t.value.trim(); if (!v){ note.textContent = "Write something first."; t.focus(); return; } data[key].push(v); setDraft(""); openBits.delete("addnote"); save(); renderShore("p-"+key); }))];
 }
-const ownList = key => data[key].length ? el("ul",{class:"list"}, data[key].map((x,i) => el("li",{}, el("span",{class:"overwrap"},x), el("button",{type:"button",class:"link","aria-label":"Remove: "+x,on:{click(){ data[key].splice(i,1); save(); renderShore("p-"+key); }}}, "Remove")))) : null;
+const ownList = key => data[key].length ? el("ul",{class:"list"}, data[key].map((x,i) => el("li",{}, el("span",{class:"overwrap"},x), el("button",{type:"button",class:"link","aria-label":"Remove: "+x,on:{click(){ canUndo("Removed.", () => data[key].splice(i,1), () => renderShore("p-"+key)); }}}, "Remove")))) : null;
 function notesPanel(){
   const add = el("details",{class:"unfold",on:{toggle(){ add.open ? openBits.add("addnote") : openBits.delete("addnote"); }}}, el("summary",{},"Write a note"), el("div",{style:{paddingTop:"8px"}}, ownForm("notes","It will show up on other pages too, now and then.","I'm proud of you","Add this note")));
   if (noteDraft) openBits.add("addnote"); add.open = openBits.has("addnote");
