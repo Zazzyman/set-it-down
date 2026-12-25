@@ -2228,6 +2228,8 @@ const beginArt = i => { setArt({p:i, s:placeOf(i)}); stepFrom = null; paintAlong
 let artMood = "worried", artIdea = Math.floor(Math.random()*20), mixA = "blue", mixB = "yellow", paintTitle = "", dropping = null, artNote = "", allEasels = false;
 
 let stepFrom = null;
+/* painting over a wet layer makes mud. Oils stay wet for days, and the warm-up page has nothing to wait for. */
+const waitWords = (p,i) => i && data.art.medium !== "oil" && p !== PAINTINGS[10] && !/\bdr(?:y|ies|ied)\b/i.test(stepWords(p,i)) ? ". Let step "+i+" dry first." : "";
 /* one painting picked for each day; Christmas ones through December */
 function dayPainting(){ const [y,m,d] = dayKey(Date.now()).split("-").map(Number), l = m === 12 && d < 27 ? EASELS.winter[1] : EASELS.all[1].filter(i => i !== 10); return l[Math.round(Date.UTC(y,m-1,d)/DAY)%l.length]; }
 function paintAlong(focus){
@@ -2249,7 +2251,7 @@ function paintAlong(focus){
     const move = n => () => { stepFrom = n > a.s ? a.s : null; setArt({s:n, at:Object.assign({}, a.at, {[a.p]:n < last ? n : 0})}); paintAlong(true); };
     const leave = el("button",{type:"button",class:"link",on:{click(){ setArt({p:null,s:0}); hush(); paintAlong(true); }}}, "Change painting");
     box.replaceChildren(...[el("h2",{},p.name), done ? el("div",{class:"wallpaper"}, cv) : cv,
-      done ? el("p",{class:"quote"}, "You made that. Yours won't look like this one, and it isn't supposed to.") : el("p",{class:"quiet",style:{marginTop:"14px"}}, "Step "+(s+1)+" of "+last+(s ? "" : ". "+p.time)),
+      done ? el("p",{class:"quote"}, "You made that. Yours won't look like this one, and it isn't supposed to.") : el("p",{class:"quiet",style:{marginTop:"14px"}}, "Step "+(s+1)+" of "+last+(s ? waitWords(p,s) : ". "+p.time)),
       done ? el("p",{}, "Leave it somewhere you'll see it tomorrow, and don't touch it up tonight.") : el("p",{style:{fontSize:"1.25rem",marginTop:"6px"}}, stepWords(p,s)),
       !done && s === 0 ? el("ul",{class:"tubes","aria-label":"Colors you'll need"}, p.colors.map(([n,h]) => el("li",{}, el("i",{style:{background:h}}), n))) : null,
       el("div",{class:"row"}, done ? btn("Add a photo of mine", () => { const f = $("paintFile"), g = $("art-gallery"); if (f){ paintTitle = p.name; return f.click(); } g.scrollIntoView({block:"start"}); g.focus({preventScroll:true}); }, true) : btn(s === last-1 ? "I'm finished" : "Next step", move(s+1), true),
