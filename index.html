@@ -98,6 +98,7 @@ html.big .lake{height:clamp(432px,58vh,500px);height:clamp(432px,58svh,500px)}
 .lake-in{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) max(22px,env(safe-area-inset-right)) 0 max(22px,env(safe-area-inset-left))}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:40px}
 .brand{font:400 1.1875rem/1 var(--display);letter-spacing:.015em}
+@media (max-width:779px){#sub{max-width:calc(100% - 40px)}}
 .lake h1{font-size:clamp(2.5rem,11.2vw,4.25rem);letter-spacing:-.012em;margin-top:20px;line-height:1.03}
 .lake p{margin-top:12px;max-width:32ch;text-wrap:balance;font-size:1.125rem;line-height:1.42}
 
@@ -959,13 +960,13 @@ const calmMotion = matchMedia("(prefers-reduced-motion: reduce)");
 /* ---------- topics, weight, notes, voice ---------- */
 const TOPICS = {family:"Family",health:"Health",money:"Money",home:"Home",work:"Work",people:"Other people",travel:"Travel and weather",other:"Something else"};
 const HINTS = {
-  health:/\b(sick|ill|doctor|hospital|test results?|pain|cancer|health|medicine|surgery|heart|fever|cough)\b/i,
-  money:/\b(money|bills?|rent|mortgage|afford|bank|debt|tax(es)?|insurance|pay|cost)\b/i,
-  travel:/\b(driv\w*|roads?|flights?|plane|airport|snow\w*|icy?|storm|weather|rain|trip|traffic)\b/i,
-  work:/\b(work|job|boss|office|meeting|deadline|coworkers?)\b/i,
-  family:/\b(sons?|daughters?|kids?|child(ren)?|grand\w+|husband|wife|sister|brother|mom|mum|dad|mother|father|family)\b/i,
-  home:/\b(house|home|kitchen|clean\w*|dish\w*|door|locked|stove|oven|roof|leak|dinner|cake)\b/i,
-  people:/\b(friends?|neighbou?rs?|upset|mad|angry|think of me|people|party|guests?)\b/i
+  health:/\b(sick|ill|illness|doctors?|dentist|nurse|hospital|test results?|results|tests? (?:came|come) back|pain|hurts|cancer|health|healthy|medicines?|medication|meds|pills|surgery|operation|heart(?! ?broken)|fever|cough\w*|flu|covid|virus|infection|biopsy|lump|scan|x-?ray|mri|blood (?:pressure|sugar|work|test)|cholesterol|diabetes|diabetic|stroke|knees?|hips?|my back|headaches?|migraines?|dizzy|allerg\w+|appointment|memory|dementia|alzheimer\S*|sleep(?:ing)?|weight|teeth|tooth|eyes|pregnan\w+)\b/i,
+  money:/\b(money|bills?|rent|mortgage|afford|bank|debt|tax(?:es)?|insurance|pay|paying|paid|payments?|cost|costs|expensive|savings?|retire|retirement|pension|social security|loans?|credit|prices|budget|spend(?:ing)?|spent|broke)\b/i,
+  travel:/\b(driv\w*|roads?|highway|flights?|flying|fly|plane|airport|snow\w*|ice(?! cream)|icy|storms?|tornado\w*|hurricane|flood\w*|weather|rain\w*|trip|travel\w*|traffic|car|truck|wreck|crash|accident)\b/i,
+  work:/\b(work(?! out| itself| things)|jobs?|boss|office|meetings?|deadline|coworkers?|laid off|fired|interview|shift)\b/i,
+  family:/\b(sons?|daughters?|kids?|child(?:ren)?|baby|babies|grand\w+|husband|wife|spouse|marriage|divorce|sisters?|brothers?|mom|mum|mama|dad|daddy|parents?|mother|father|aunts?|uncles?|cousins?|nieces?|nephews?|in-?laws?|family|step(?:son|daughter|mom|dad|kids))\b/i,
+  home:/\b(house|home|kitchen|clean\w*|mess|messy|laundry|dish\w*|door|locked|stove|oven|roof|leak\w*|furnace|heater|plumb\w+|pipes?|toilet|sink|yard|garden|repairs?|broken|dinner|cook\w*|cake|turkey|dogs?|cats?|puppy|kitten)\b/i,
+  people:/\b(friends?|friendship|neighbou?rs?|upset|mad|angry|argu\w+|fight|rude|gossip|like me|hate me|think of me|thinks? (?:about|of) me|what i said|said something|call(?:ed)? (?:me )?back|text(?:ed)? (?:me )?back|people|party|guests?|company|church|pastor)\b/i
 };
 const guessTopic = t => Object.keys(HINTS).find(k => HINTS[k].test(t)) || "other";
 const topicOf = i => i.topic || guessTopic(i.text);
@@ -1038,7 +1039,7 @@ function Lake(canvas, opt){
     touch(){ dirty = true; }, sky(k){ if (!opt.sky && me.to !== k){ me.to = k; dirty = true; } if (w) paint(performance.now()); }, drop(x,y,a){ rings.push({x,y,a:a||1,t:performance.now()}); }, size, get w(){ return w; }, get h(){ return h; }};
   const land = k => lands[k] || (lands[k] = drawLand(k,w,d));
   /* at the top of a page a high sun or moon hangs to the right of the title, clear of the music button */
-  function sunXY(hz){ if (me.sunAt) return [me.sunAt.x,me.sunAt.y]; const q = opt.under ? near01((.3-P.sy)/.13) : 0, X = P.sx+(.91-P.sx)*q, Y = P.sy+(.5-P.sy)*q; return [X*w, hz*(Y+(1-me.rise)*(1.22-Y))]; }
+  function sunXY(hz){ if (me.sunAt) return [me.sunAt.x,me.sunAt.y]; const q = opt.under ? near01((.3-P.sy)/.13) : 0, X = P.sx+(.91-P.sx)*q, Y = P.sy+((w < 780 ? .57 : .5)-P.sy)*q; return [X*w, hz*(Y+(1-me.rise)*(1.22-Y))]; }
   function paintSky(hz){
     const W = Math.ceil(w*d), H = Math.max(1,Math.ceil(hz*d)); if (up.width !== W || up.height !== H){ up.width = W; up.height = H; } ux.setTransform(d,0,0,d,0,0);
     let g = ux.createLinearGradient(0,0,0,hz); [0,.5,.82,1].forEach((q,i) => g.addColorStop(q,rgba(ints(P.sky[i])))); ux.fillStyle = g; ux.fillRect(0,0,w,hz+1);
@@ -1246,9 +1247,9 @@ function renderHead(){
     today: night ? ["What's keeping you up?","Write it here. It will keep until daylight."] : ["What are you carrying?","Write one worry. Decide whose it is. Give God the rest."],
     calm: ["Be still","“"+verse("Psalm 46:10")+"” Psalm 46:10"],
     paint: ["Make something","It doesn't have to be good. Nobody is grading it."],
-    shore: ["Your shore","Stones to remember what God has brought you through, like the ones in Joshua 4."]
+    shore: ["Your shore","Stones to remember what God brought you through, like in Joshua 4."]
   }[view];
-  $("head").textContent = t[0]; $("sub").textContent = t[1]; fitLake();
+  $("head").textContent = t[0]; $("sub").textContent = t[1]; $("sub").style.maxWidth = view === "today" ? "none" : ""; fitLake();
   const park = $("goPark"), sort = $("goSort");
   park.textContent = "Save it for "+whenLabel(nextWorry(now,data.worryTime),now);
   park.classList.toggle("main", night); sort.classList.toggle("main", !night);
