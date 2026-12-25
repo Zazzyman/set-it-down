@@ -129,6 +129,7 @@ textarea:focus,input:focus{outline:none;border-color:var(--btn-hi);background:va
 .mic .i{width:21px;height:21px;margin-top:1px}
 
 .btn{min-height:54px;padding:12px 22px;text-wrap:balance;border-radius:27px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;line-height:1.2;box-shadow:0 1px 2px rgba(16,48,58,.06);transition:transform .22s var(--ease),box-shadow .25s,background-color .2s,border-color .2s,filter .2s}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 .btn.main{border-color:transparent;background:var(--btn);background:linear-gradient(172deg,var(--btn-hi),var(--btn) 78%);background-origin:border-box;color:var(--btn-ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 14px 24px -14px rgba(12,58,68,.85)}
 .btn:active,.tiles button:active,.choices button:active,.weigh button:active,.tick:active{transform:scale(.97)}
 @media (hover:hover){
@@ -1483,14 +1484,16 @@ function takeDraft(){
   if (!t){ say.textContent = "Write the worry first. Two words is enough."; draft.focus(); }
   return t;
 }
-$("goSort").addEventListener("click", () => { const t = takeDraft(); if (t) openFlow({step:"weigh", text:t}); });
+$("goSort").addEventListener("click", () => { const t = takeDraft(); if (t) openFlow({step:helpFor(t) ? "care" : "weigh", text:t}); });
 $("goStep").addEventListener("click", () => openFlow({step:"stepin", q:0}));
 $("goPark").addEventListener("click", () => {
   const t = takeDraft(); if (!t) return;
   const now = Date.now(), until = nextWorry(now, data.worryTime);
-  data.items.push({id:uid(), text:t, at:now, kind:"parked", until, outcome:null}); save();
+  const id = uid(), help = helpFor(t);
+  data.items.push({id, text:t, at:now, kind:"parked", until, outcome:null}); save();
   draft.value = ""; keepDraft(); renderCards();
-  say.textContent = "Saved for "+whenLabel(until,now)+". You can stop thinking about it.";
+  say.textContent = "Saved for "+whenLabel(until,now)+"."+(help ? "" : " You can stop thinking about it.");
+  if (help) openFlow({step:"care", text:t, id});
 });
 
 /* ---------- today: cards ---------- */
@@ -1636,6 +1639,18 @@ function fineCard(now){
     el("div",{class:"row"}, el("button",{class:"btn"}, "Save it"))));
 }
 
+/* ---------- the few things that shouldn't be set down alone. Checked here on the phone; nothing is sent. ---------- */
+const HELP = {
+  talk:{re:/\bsuicid|\bkill(?:ing)? (?:my|him|her|them)sel(?:f|ves)\b|\b(?:ends?|ending|takes?|taking|took) (?:my|his|her|their) own li(?:fe|ves)\b|\bend (?:my|it) (?:life|all)\b(?! alone)|\b(?:want|wants|wanted|wanting|ready) to (?:just )?(?:die|be dead)\b(?! alone)|\bwish(?:es|ed)? (?:i|he|she|they) (?:was|were|wasn't|weren't|had never been) (?:dead|born|alive|here anymore)\b|\b(?:want|wants|wanted|wanting|thinking|thinks|keeps?) (?:to|about|of) (?:hurt|hurting|harm|harming|cut|cutting) (?:my|him|her|them)sel(?:f|ves)\b|\b(?:hurting|harming|cutting) (?:my|him|her|them)sel(?:f|ves) (?:again|on purpose)\b|\bself[- ]harm|\b(?:don't|doesn't|do not) want to (?:live|be alive|be here|wake up|go on)(?: any ?more| any longer)?(?=$|[.,!?])|\bbetter off (?:without me|dead|if i (?:was|were|died))|\b(?:no|not any) (?:reason|point) (?:to|in) liv/i,
+    head:"Please don't carry this one alone.", text:"You can call or text 988 at any hour, for yourself or for someone you love. It's free, and someone kind will listen.", under:"If anyone is in danger right now, call 911.", go:[["Call 988","tel:988"],["Text 988","sms:988"]], verse:"Psalm 46:1"},
+  body:{re:/\bchest pains?\b|\bchest (?:hurts|is hurting|is (?:really )?tight|feels (?:really )?tight|is heavy|feels heavy)\b|\b(?:can't|cannot|can not) (?:breathe|catch (?:my|his|her) breath)\b(?! a word)|\b(?:i'm|i am|he's|she's|is|be|am i) having a (?:heart attack|stroke)\b/i,
+    head:"This one can't wait. Call 911.", text:"Chest pain or trouble breathing needs a person who can check on it now, even if it might only be worry. Nobody will mind that you called.", go:[["Call 911","tel:911"]]},
+  safe:{re:/\b(?:he|she|husband|wife|boyfriend|girlfriend|partner|ex) (?:hits|beats|chokes|choked|threatens|threatened to (?:hurt|kill)) me\b|\b(?:husband|wife|boyfriend|girlfriend|partner|ex) hit me\b/i,
+    head:"You deserve to be safe.", text:"You can call 1-800-799-7233 at any hour. It's free and private, and they'll help you think it through.", under:"If you're in danger right now, call 911.", go:[["Call them","tel:18007997233"],["Call 911","tel:911"]]}
+};
+const helpFor = text => { const t = String(text).replace(/[\u2018\u2019]/g,"'").replace(/\b(?:don't|doesn't|do not|not) want (?:\w+ )?to die\b/gi,""); return Object.keys(HELP).find(k => HELP[k].re.test(t)) || ""; };
+const helpBits = k => { const h = HELP[k]; return [el("p",{},h.text), h.under ? el("p",{},h.under) : null, el("div",{class:"row"}, h.go.map(([l,u],i) => el("a",{class:i ? "btn" : "btn main",href:u},l))), ...(h.verse ? [el("div",{class:"before",style:{marginTop:"22px"}}, ...scripture(h.verse))] : [])]; };
+
 /* ---------- setting one down ---------- */
 const dlg = $("dlg"), stone = $("stone");
 function openFlow(f){ flow = f; if (!dlg.open) dlg.showModal(); renderFlow(); }
@@ -1673,6 +1688,10 @@ function renderFlow(){
   const about = () => { const it = byId(f.id); if (!it) return null;
     const name = el("span",{}, "Filed under "+TOPICS[topicOf(it)]+". ", el("u",{},"Change"));
     return el("details",{class:"filed"}, el("summary",{}, name), pills("topic","What was it about?", Object.entries(TOPICS), topicOf(it), v => { it.topic = v; f.topic = v; save(); name.firstChild.textContent = "Filed under "+TOPICS[v]+". "; })); };
+  if (f.step === "care"){
+    const k = helpFor(f.text) || "talk";
+    kids.push(carried, head(HELP[k].head), ...helpBits(k), f.id ? null : el("button",{type:"button",class:"link",style:{display:"block",marginTop:"14px"},on:{click:go("weigh")}}, "Go on with this worry"));
+  }
   if (f.step === "weigh"){
     kids.push(carried, head("How heavy does it feel?"), weigh(v => { f.before = v; go("whose")(); }), el("button",{type:"button",class:"link",on:{click:go("whose")}}, "Skip this"));
   }
@@ -1684,7 +1703,7 @@ function renderFlow(){
   if (f.step === "stepin"){
     const qs = [["Could someone get badly hurt, or lose something they can't get back, if you wait a day?","urgent"],["Did they ask you for help?","asked"],["Is it your job, or yours to decide?","yours"]];
     const ends = {
-      urgent:["This one may need you now.","Do the one thing that keeps people safe. If someone is in danger, call emergency services."],
+      urgent:["This one may need you now.","Do the one thing that keeps people safe. If someone is in danger, call 911."],
       asked:["They asked, so you can help.","Help with the part they asked for, and stop there."],
       yours:["Then this part is yours.","Pick one small step and leave the rest."],
       no:["You can leave this with them.","They didn't ask, it isn't yours, and it can wait a day. If they bring it up, you could say:"]
@@ -1773,7 +1792,7 @@ stone.addEventListener("keyup", e => { if ((e.key === " " || e.key === "Enter") 
 stone.addEventListener("click", () => { if (!held) letGo(); });
 
 /* ---------- the night screen ---------- */
-const ndlg = $("ndlg"); let nightTimer = 0, nightStep = null;
+const ndlg = $("ndlg"); let nightTimer = 0, nightStep = null, nightHelp = "";
 function closeNight(){ clearTimeout(nightTimer); hush(); seaOff(); awake(0); nightStep = null; if (ndlg.open) ndlg.close(); renderHead(); renderCards(); }
 ndlg.addEventListener("cancel", e => { e.preventDefault(); closeNight(); });
 $("goNight").addEventListener("click", () => { nightDraft = draft.value; openNight("write"); });
@@ -1785,7 +1804,10 @@ function renderNight(){
     const until = whenLabel(nextWorry(Date.now(),data.worryTime),Date.now());
     const t = el("textarea",{id:"nightText",rows:3,maxLength:280,"aria-label":"What's on your mind",placeholder:"What's on your mind",on:{input(){ nightDraft = draft.value = t.value; keepDraft(); }}}); t.value = nightDraft;
     box.replaceChildren(head("Nothing has to be solved tonight."), el("p",{}, "Write it down and it waits until "+until+"."), el("div",{class:"field"}, t),
-      el("div",{class:"row"}, btn("Save it and breathe", () => { const v = t.value.trim().replace(/\s+/g," "); if (v){ const n = Date.now(); data.items.push({id:uid(),text:v,at:n,kind:"parked",until:nextWorry(n,data.worryTime),outcome:null}); save(); draft.value = ""; keepDraft(); say.textContent = ""; } nightDraft = ""; openNight("breathe"); }, true)), leave());
+      el("div",{class:"row"}, btn("Save it and breathe", () => { const v = t.value.trim().replace(/\s+/g," "); if (v){ const n = Date.now(); data.items.push({id:uid(),text:v,at:n,kind:"parked",until:nextWorry(n,data.worryTime),outcome:null}); save(); draft.value = ""; keepDraft(); say.textContent = ""; } nightDraft = ""; nightHelp = helpFor(v); openNight(nightHelp ? "care" : "breathe"); }, true)), leave());
+  } else if (nightStep === "care"){
+    const k = nightHelp || "talk";
+    box.replaceChildren(...[head(HELP[k].head), ...helpBits(k), el("button",{type:"button",class:"link",style:{display:"block",marginTop:"14px"},on:{click(){ openNight("breathe"); }}}, "Go on to the breathing"), leave()].filter(Boolean));
   } else if (nightStep === "breathe"){
     const word = el("h2",{id:"nHead",tabIndex:-1,style:{textAlign:"center"}}), moon = el("div",{class:"moon","aria-hidden":"true"}), label = () => data.water ? "Turn off the water sound" : "Turn on the water sound", wbtn = el("button",{type:"button",class:"link",on:{click(){ data.water = !data.water; save(); wbtn.textContent = label(); data.water ? seaOn() : seaOff(); }}}, label()), ends = Date.now()+5*60e3;
     box.replaceChildren(moon, word, el("p",{class:"quiet",style:{textAlign:"center"}}, (data.pray ? "Breathe in as the circle grows, out as it shrinks." : "In for 4, out for 6.")+" Five minutes, or until you're sleepy."), el("div",{class:"row",style:{justifyContent:"center"}}, btn("That's enough", () => openNight("end"))),
