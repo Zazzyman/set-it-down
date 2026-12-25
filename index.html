@@ -449,7 +449,27 @@ html.opening{background:#071320}
 #vdlg .flow{text-align:center}
 #vdlg img{display:block;width:auto;height:auto;max-width:100%;max-height:60vh;margin:20px auto 4px;border-radius:18px;box-shadow:0 0 0 1px var(--hair),0 28px 44px -22px rgba(8,28,34,.6)}
 @media (min-width:780px) and (max-width:1120px){#tuneBtn span{display:none}}
-@media (min-width:780px) and (max-width:900px){.bar{padding-right:460px}}
+@media (min-width:780px) and (max-width:900px){.bar{padding-right:460px}.lake h1{font-size:3.7rem}}
+/* a phone on its side: a shorter lake, and a painting step beside its picture */
+@media (orientation:landscape) and (max-height:500px){
+  .lake,html.big .lake{height:224px}
+  .lake h1{margin-top:26px;font-size:2.6rem}
+  .cols:has(>.stack>.going){grid-template-columns:minmax(0,1fr)}
+  #along.going{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:repeat(6,auto) 1fr;column-gap:30px;align-items:start;padding:20px 24px}
+  #along.going>*{grid-column:2}
+  #along.going>.canvas{grid-column:1;grid-row:1/-1;margin:8px auto 0}
+  #dlg[open]:has(>.water:not([hidden])){flex-direction:row;align-items:flex-start}
+  #dlg:has(>.water:not([hidden])) .flow{flex:1 1 0;min-width:0;margin:0;max-width:none;padding-right:10px}
+  #dlg .water{flex:0 0 46%;position:sticky;top:0;height:100vh;height:100svh;align-items:center}
+  #dlg .water::before{right:auto;bottom:0;width:70px;height:auto;background:linear-gradient(90deg,var(--mist),transparent)}
+  #dlg .stone{margin-top:0}
+  #dlg .flow{padding-top:max(10px,env(safe-area-inset-top))}
+  #dlg .flow .top{margin-bottom:4px}
+  #dlg .flow h2{font-size:1.9rem;margin-top:4px}
+  #wGift p{top:9vh;top:9svh}
+  #wGift div{left:calc(50% + 150px);right:auto;bottom:21vh;bottom:21svh}
+  #wGift .btn{min-width:130px}
+}
 .brand{white-space:nowrap}
 @media (max-width:359px){#tuneBtn.on span{display:none}}
 @media (max-width:480px){html.big #tuneBtn.on span{display:none}}
@@ -753,7 +773,7 @@ const PRAYER = [
 const STORIES = [
   ["Jesus calms the storm","Mark 4:35-41","The storm was filling the boat, and Jesus was asleep on a cushion. His friends woke him and asked if he even cared. He got up and spoke to the wind and the water.","Mark 4:39","He was in the boat the whole time. Where might he be in yours?"],
   ["Martha and Mary","Luke 10:38-42","Martha had a house full of guests and too much to do. Her sister Mary sat listening to Jesus. Martha asked him to make Mary help, and he answered her gently, using her name twice.","Luke 10:41-42","What could stay undone today so you can sit down with him?"],
-  ["Peter on the water","Matthew 14:22-33","Peter got out of the boat and walked toward Jesus. Then he noticed the wind, got scared and began to sink. He called out, and Jesus reached out his hand straight away and caught him.",null,"Peter's prayer was only three words: “Lord, save me.” A short prayer is enough."],
+  ["Peter on the water","Matthew 14:22-33","Peter got out of the boat and walked toward Jesus. Then he noticed the wind, got scared and began to sink. He called out, and Jesus reached out his hand right away and caught him.",null,"Peter's prayer was only three words: “Lord, save me.” A short prayer is enough."],
   ["Jesus in the garden","Matthew 26:36-46","The night before he died, Jesus was deeply troubled. He asked his friends to stay close, asked his Father if it could go another way, and then left it in his Father's hands.",null,"Jesus knows what dread feels like. You can tell him about yours."],
   ["The shepherds at night","Luke 2:8-14","Shepherds were out in the fields one night, watching their sheep. Suddenly an angel stood in front of them with light all around, and they were terrified. This is the first thing the angel said.","Luke 2:10","If an angel said that to you tonight, which worry would you think of first?"],
   ["One boy's lunch","John 6:5-13","Thousands of people were hungry, and all anyone could find was a boy's lunch: five loaves and two small fish. Andrew couldn't see how it would help. Jesus took it, thanked God for it, and everybody ate until they were full.","John 6:9","You don't have to have enough. What small thing could you hand him today?"],
@@ -767,7 +787,7 @@ const PRACTICE = [
   "When someone tells you a problem, say “That sounds hard,” and stop there.",
   "Let someone else load the dishwasher, and don't rearrange it.",
   "Skip checking the weather today.",
-  "Let one call go to voicemail and ring back when it suits you.",
+  "Let one call go to voicemail and call back when it suits you.",
   "Let somebody be ten minutes late without texting to ask where they are.",
   "Take the first parking spot you see.",
   "Let someone else choose dinner, and eat what they choose.",
@@ -795,7 +815,7 @@ const LISTEN = [
 const SENSES = [
   {n:5,t:"5 things you can see",h:"Small ones count. A light switch is fine."},
   {n:4,t:"4 things you can feel",h:"Your sleeve, the chair, the floor under your feet."},
-  {n:3,t:"3 things you can hear",h:"Listen for the furthest one away."},
+  {n:3,t:"3 things you can hear",h:"Listen for the one that's farthest away."},
   {n:2,t:"2 things you can smell",h:"Or two smells you like."},
   {n:1,t:"1 thing you can taste",h:"A sip of water works."}
 ];
@@ -2235,6 +2255,7 @@ function dayPainting(){ const [y,m,d] = dayKey(Date.now()).split("-").map(Number
 function paintAlong(focus){
   const box = $("along"), a = data.art, p = PAINTINGS[a.p];
   awake(p && a.s < p.steps.length && view === "paint" ? 30*60e3 : 0);
+  box.classList.toggle("going", !!p && a.s < p.steps.length);
   if (!p){
     const set = EASELS[easelSet][1], most = allEasels || easelSet !== "all" ? 99 : 4;
     box.replaceChildren(el("h2",{},"Pick a painting"), el("p",{class:"quiet"}, "Five easy steps, each with a picture."),
